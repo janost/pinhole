@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No flies on the Dean</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%233F6F5E'/><circle cx='16' cy='17' r='10' fill='%23EFB295'/><circle cx='16' cy='18' r='4' fill='%23E2674F'/><path d='M8 14h5M19 14h5' stroke='%23241A1C' stroke-width='2' stroke-linecap='round'/></svg>">
+<style>
+  html, body { margin: 0; height: 100%; background: #120d0b; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; cursor: none; touch-action: none; }
+  #m { position: fixed; inset: 0; display: grid; place-content: center; margin: 0; padding: 2rem; color: #b98f6e; font: 20px/1.5 Georgia, serif; text-align: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A clay animation. A Dean is pretending to be dead, and his funeral procession keeps growing. The pointer is a fly: when it moves, everyone stops and looks."></canvas>
+<p id="m">Warming the clay</p>
+<noscript>This piece is drawn with JavaScript and WebGL2.</noscript>
+<script src="js/shaders.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/story.js"></script>
+<script src="js/music.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
