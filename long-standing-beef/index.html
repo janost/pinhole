@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long-standing beef</title>
+<meta name="description" content="Two people, one cheeseburger and seventy years, kept in a stick of glass. Every slice is a frame.">
+<link rel="stylesheet" href="type.css">
+<style>
+  :root { --ink: #2a1a2c; --murray: #b3122a; --dale: #1a449f; --paper: #f7ead0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); font-family: 'Beef Schola', 'Century Schoolbook', C059, Georgia, serif; }
+  canvas { display: block; }
+  #glass { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  #glass.held { cursor: grabbing; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  button:focus-visible, #stick:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; border-radius: 3px; }
+  .off { opacity: 0 !important; pointer-events: none !important; visibility: hidden; }
+  #title { position: fixed; left: clamp(20px, 5vw, 84px); top: clamp(18px, 6vh, 64px); max-width: 95vw; transition: opacity .6s, visibility .6s; pointer-events: none; }
+  h1 { margin: 0; font-size: clamp(40px, 7.6vw, 118px); line-height: .92; letter-spacing: -.035em; font-weight: 700; white-space: nowrap; }
+  #title p { margin: .9em 0 0; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.4; max-width: 34em; }
+  #start { position: fixed; left: calc(50% - 18vh); transform: translateX(-50%); white-space: nowrap; bottom: clamp(24px, 7vh, 76px); font-size: clamp(20px, 2vw, 28px); font-weight: 700; line-height: 1; transition: opacity .4s, visibility .4s; }
+  #start button { background: var(--ink); color: #fff6e4; padding: .62em 1.05em .66em; border-radius: 3px; transition: transform .15s; }
+  #start button:hover { transform: skewX(-10deg); }
+  #start span { font-weight: 400; font-variant-numeric: tabular-nums lining-nums; }
+  #say { position: fixed; right: clamp(16px, 4vw, 72px); top: 41%; width: min(27vw, 430px); transform: translateY(-50%); transition: opacity .35s; pointer-events: none; }
+  #say b { display: block; font-size: clamp(25px, 2.9vw, 48px); line-height: 1.04; letter-spacing: -.022em; text-wrap: balance; }
+  #say i { display: block; margin-top: .75em; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.38; text-wrap: pretty; }
+  #say.up { right: auto; left: clamp(20px, 5vw, 84px); top: clamp(18px, 6vh, 64px); width: min(60vw, 900px); transform: none; }
+  #desk { position: fixed; left: 50%; bottom: clamp(12px, 3vh, 28px); width: min(1080px, calc(100vw - 40px)); transform: translateX(-50%); transition: opacity .6s, visibility .6s; }
+  #dates { display: flex; justify-content: space-between; gap: 16px; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.2; margin-bottom: 7px; font-variant-numeric: tabular-nums lining-nums; }
+  #dates b { font-size: 1.12em; } #dm { color: var(--murray); } #dd { color: var(--dale); text-align: right; }
+  #stick { display: block; width: 100%; height: 52px; touch-action: none; cursor: ew-resize; }
+  #tools { position: fixed; right: clamp(16px, 4vw, 72px); top: clamp(16px, 3.4vh, 34px); display: flex; gap: 22px; font-size: 16px; font-style: italic; transition: opacity .6s, visibility .6s; }
+  #tools button { padding: 6px 0; border-bottom: 1.5px solid currentColor; }
+  #tools button:hover { border-bottom-width: 3px; margin-bottom: -1.5px; }
+  @media (max-aspect-ratio: 1/1) {
+    #say { left: 20px; right: 20px; width: auto; top: auto; bottom: 146px; transform: none; }
+    #say.up { left: 20px; right: 20px; width: auto; top: 76px; bottom: auto; }
+    h1 { font-size: 9.4vw; }
+    #say b { font-size: clamp(24px, 6.4vw, 40px); } #say i { margin-top: .4em; }
+    #tools { font-size: 15px; gap: 16px; }
+    #start { left: 50%; }
+  }
+</style>
+</head>
+<body>
+<canvas id="glass" aria-label="A stick of clear glass with a picture inside it. The cut end shows one moment of a film about two people and a cheeseburger."></canvas>
+
+<header id="title">
+  <h1>Long-standing beef</h1>
+  <p id="lede">A stick of glass with a film inside it. Every slice is a frame.</p>
+</header>
+<div id="start"><span id="year"></span><button id="go" class="off">Cut it</button></div>
+
+<div id="say" class="off" role="status"><b></b><i></i></div>
+
+<div id="tools" class="off">
+  <button id="side" aria-pressed="false">See the whole stick</button>
+  <button id="hush" aria-pressed="false">Sound off</button>
+</div>
+
+<div id="desk" class="off">
+  <div id="dates"><div id="dm"><b>Murray</b> <span></span></div><div id="dd"><b>Dale</b> <span></span></div></div>
+  <canvas id="stick" tabindex="0" role="slider" aria-label="Where the stick is cut" aria-valuemin="1949" aria-valuemax="2023"></canvas>
+</div>
+
+<script src="film.js"></script>
+<script src="scene.glsl.js"></script>
+<script src="glass.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
