@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Let stand overnight</title>
+<meta name="description" content="A quince jelly with a working cloverleaf interchange set inside it.">
+<meta name="theme-color" content="#f2bf35">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-104 -104 208 208'><rect x='-104' y='-104' width='208' height='208' rx='40' fill='%23f2bf35'/><path d='M-50 6L50 6A44 44 0 1 1 6 50L6-50A44 44 0 1 1 50-6L-50-6A44 44 0 1 1-6-50L-6 50A44 44 0 1 1-50 6Z' fill='none' stroke='%23bf2f1b' stroke-width='16'/></svg>">
+<link rel="preload" href="fonts/yellowtail.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="A wobbling amber jelly on a china plate. Inside it, tiny cars circle a cloverleaf interchange."></canvas>
+
+<div id="page">
+  <button id="photo" aria-label="Unmold the jelly" tabindex="-1"></button>
+  <article id="recipe">
+    <header>
+      <p class="chapter">Gelatins and interchanges</p>
+      <svg class="shield" viewBox="0 0 60 60" role="img" aria-label="Page 41"><path d="M30 3c4 4 10 5 16 2l9 9c-3 6-2 11 0 16 3 11-4 19-13 22-5 2-9 3-12 6-3-3-7-4-12-6C9 49 2 41 5 30c2-5 3-10 0-16l9-9c6 3 12 2 16-2z"/><text x="30" y="40">41</text></svg>
+    </header>
+    <h1>Let stand <span>overnight</span></h1>
+    <p class="lede">Quince mold with cloverleaf, four small towns and the evening rush. Serves 411, none of them home yet.</p>
+    <div class="cols">
+      <ul class="ingredients">
+        <li><b>3</b> quinces, gone yellow</li>
+        <li><b>1 cup</b> sugar</li>
+        <li><b>2 envelopes</b> gelatin</li>
+        <li><b>1</b> interchange, rinsed</li>
+        <li><b>4</b> small towns</li>
+        <li><b>1</b> motel, any</li>
+        <li><b>411</b> commuters, tired</li>
+      </ul>
+      <ol class="method">
+        <li>Stew the quinces until they are the color of brake lights. Strain through a stocking.</li>
+        <li>Set the interchange in a wet mold, one town to each loop. The towns will ask about an exit. Keep pouring.</li>
+        <li>Fold in commuters two at a time. They collaborate best if nobody explains it to them.</li>
+        <li>Chill. Unmold onto the good plate while it is still light out.</li>
+      </ol>
+    </div>
+    <footer>
+      <button id="unmold" disabled>
+        <svg viewBox="-104 -104 208 208" aria-hidden="true"><path class="bed" pathLength="100" d="M-50 6L50 6A44 44 0 1 1 6 50L6-50A44 44 0 1 1 50-6L-50-6A44 44 0 1 1-6-50L-6 50A44 44 0 1 1-50 6Z"/><path id="setting" pathLength="100" d="M-50 6L50 6A44 44 0 1 1 6 50L6-50A44 44 0 1 1 50-6L-50-6A44 44 0 1 1-6-50L-6 50A44 44 0 1 1-50 6Z"/></svg>
+        <span id="unmoldText">Chilling</span>
+      </button>
+      <p class="aside">A good mold shivers when you touch it and then goes on with its evening.</p>
+    </footer>
+  </article>
+</div>
+
+<div id="hud" inert>
+  <p id="hint" class="sign off" aria-live="polite"></p>
+  <figure id="thought" aria-live="polite"><blockquote></blockquote><figcaption></figcaption></figure>
+  <div id="clock">
+    <output id="time" class="sign">4:54 pm</output>
+    <label class="road"><span class="vh">Time of day</span><input id="hour" type="range" min="0" max="24" step="0.02" value="16.9"></label>
+  </div>
+  <nav aria-label="Things to do">
+    <button id="bSpoon" class="sign" aria-pressed="false">Take a spoonful</button>
+    <button id="bRide" class="sign" aria-pressed="false">Ride along</button>
+    <button id="bSound" class="sign" aria-pressed="true">Sound</button>
+    <button id="bBack" class="sign">Recipe</button>
+  </nav>
+</div>
+
+<p id="nogl">The photograph for this recipe needs WebGL 2 with float render targets, and this browser would not hand them over.</p>
+
+<script src="js/gl.js"></script>
+<script src="js/world.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/paint.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/copy.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

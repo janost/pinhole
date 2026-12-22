@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>An oyster objects</title>
+<meta name="description" content="Put a grain of mud in an oyster. She answers with one sentence, a clause at a time.">
+<meta name="theme-color" content="#0a0a07">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><radialGradient id='g' cx='.36' cy='.3' r='.8'><stop offset='0' stop-color='%23fff'/><stop offset='.5' stop-color='%23dcd3c4'/><stop offset='1' stop-color='%236c6a78'/></radialGradient></defs><rect width='32' height='32' rx='7' fill='%23140f0a'/><circle cx='16' cy='16' r='9' fill='url(%23g)'/></svg>">
+<style>
+  @font-face { font-family: FellCanon; src: url(fonts/fell-roman.woff) format("woff"); font-display: block; }
+  @font-face { font-family: FellCanon; font-style: italic; src: url(fonts/fell-italic.woff) format("woff"); font-display: block; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: #0a0a07; overflow: hidden; overscroll-behavior: none; }
+  body { font-family: FellCanon, "Iowan Old Style", Palatino, serif; color: #e9e2d2; -webkit-font-smoothing: antialiased; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; -webkit-tap-highlight-color: transparent; }
+  h1 { position: fixed; left: 0; right: 0; top: 13vh; margin: 0; text-align: center; font-weight: 400; font-size: clamp(40px, 8.4vmin + 2vw, 150px); line-height: .95; letter-spacing: -.012em; pointer-events: none; opacity: 0; transition: opacity 1.6s; text-shadow: 0 0 .6em rgba(6,6,3,.8); }
+  h1.on { opacity: 1; }
+  #aside { position: fixed; left: 50%; bottom: max(5.2vh, env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 88vw; margin: 0; padding: .3em .7em; border: 0; background: none; color: inherit; text-align: center; font: italic clamp(20px, 1.1vw + 12px, 32px)/1.25 FellCanon, Palatino, serif; opacity: 0; transition: opacity .7s, color .8s; pointer-events: none; text-shadow: 0 0 .5em rgba(6,6,3,.95), 0 0 1.2em rgba(6,6,3,.8); }
+  #aside.on { opacity: .95; }
+  body.page #aside { color: #35261a; text-shadow: none; pointer-events: auto; cursor: pointer; }
+  #mute { position: fixed; right: max(18px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); padding: 8px; border: 0; background: none; color: inherit; font: italic 18px/1 FellCanon, Palatino, serif; opacity: .5; cursor: pointer; transition: opacity .3s, color .8s; }
+  #mute:hover, #mute:focus-visible { opacity: 1; }
+  #mute:focus-visible, #aside:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+  body.page #mute { color: #35261a; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #fail { position: fixed; inset: 0; display: none; place-content: center; padding: 10vw; font-size: 26px; line-height: 1.4; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="sea" tabindex="0" aria-label="An oyster on the sea bed. Press Enter to knock, to drop the mud in, and later to cut the pearl. Hold the right arrow key to stroke."></canvas>
+<h1 id="title">An oyster objects</h1>
+<button id="aside" tabindex="-1"></button>
+<button id="mute" aria-pressed="false">(hush)</button>
+<div class="sr" id="said" aria-live="polite"></div>
+<div id="fail">(she needs WebGL 2 to come out of her shell)</div>
+<script src="js/gl.js"></script>
+<script src="js/glsl.js"></script>
+<script src="js/type.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

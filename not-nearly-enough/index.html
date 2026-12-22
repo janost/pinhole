@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Not Nearly Enough of It</title>
+<meta name="description" content="A brass squid, made of hinges, would like to draw a straight line.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bcc8ce'/%3E%3Cpath d='M16 4L25 15 16 28 7 15zM16 4v10M2 28h28' fill='none' stroke='%231b3fc4' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #bcc8ce; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #type { cursor: none; }
+  #say { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #plain { position: fixed; inset: 0; display: none; place-content: center; padding: 8vw; font: 18px/1.5 system-ui, sans-serif; color: #15131c; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="type" tabindex="0" role="application" aria-label="A brass squid. Move the pointer in circles to turn its clockwork. Space also turns it, Enter tries to take the linkage back, M mutes, R starts again."></canvas>
+<div id="say" aria-live="polite"></div>
+<div id="plain"></div>
+<script src="shaders.js"></script>
+<script src="parts.js"></script>
+<script src="engine.js"></script>
+<script src="squid.js"></script>
+<script src="type.js"></script>
+<script src="score.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Everything Must Go</title>
+<meta name="description" content="An air dancer outside a car dealership. He dances for as long as you hold the button.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="A red air dancer outside a used car dealership. Hold the mouse button, a finger or the space bar to keep him inflated while time passes."></canvas>
+<p id="soon">Opening soon.</p>
+<p id="hold">Hold*</p>
+<p id="last" aria-live="polite"></p>
+<div id="base">
+  <div id="odo" role="img" aria-label="Odometer counting years"></div>
+  <p id="fine" aria-live="polite"></p>
+  <button id="brick" type="button" title="Put a brick on it (B)"><span>put a brick on it</span><i></i></button>
+</div>
+<p id="fail" hidden>This needs WebGL 2 with float render targets, which this browser or graphics card does not offer.</p>
+<script src="js/gl.js"></script>
+<script src="js/frame.js"></script>
+<script src="js/world.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/shaders-ground.js"></script>
+<script src="js/shaders-props.js"></script>
+<script src="js/shaders-post.js"></script>
+<script src="js/meshes.js"></script>
+<script src="js/props.js"></script>
+<script src="js/art.js"></script>
+<script src="js/dancer.js"></script>
+<script src="js/render.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

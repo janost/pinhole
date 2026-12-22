@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agape</title>
+<meta name="description" content="A bathhouse inside a chest, three hundred limewood bathers, and one breath to share.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c99a5b'/><circle cx='10' cy='11' r='3' fill='%23231308'/><circle cx='22' cy='11' r='3' fill='%23231308'/><rect x='9' y='17' width='14' height='11' rx='2' fill='%23501008'/></svg>">
+<style>
+  html, body { margin: 0; height: 100%; background: #080504; overflow: hidden; color: #f3dfc2; font: 17px/1.5 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: none; touch-action: none; }
+  p { position: fixed; left: 0; right: 0; margin: 0; text-align: center; pointer-events: none; opacity: 0; transition: opacity 1.6s; text-shadow: 0 0 18px #000, 0 1px 3px #000a; }
+  #hint { bottom: 5.5vh; font-size: clamp(17px, 1.6vw, 22px); }
+  #def { bottom: 5.5vh; font-size: clamp(18px, 2vw, 26px); }
+  #def b { font-weight: 600; } #def i { opacity: .72; padding: 0 .35em; }
+  #dead { top: 45vh; }
+  .hint #hint, .def #def, .dead #dead { opacity: 1; }
+  .def #hint { opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A steaming wooden bathhouse full of carved figures who stare at your pointer"></canvas>
+<p id="hint">Hold to take their breath away.</p>
+<p id="def"></p>
+<p id="dead">This one needs WebGL 2.</p>
+<script src="limewood.js"></script>
+<script src="shaders.js"></script>
+<script src="choir.js"></script>
+<script src="agape.js"></script>
+</body>
+</html>

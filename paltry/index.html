@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paltry</title>
+<meta name="description" content="A dozen looks, cut from what you were about to throw away.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2c6 0 10 9 10 16a10 11 0 0 1-20 0C6 11 10 2 16 2z' fill='%23d9a072'/><circle cx='13' cy='18' r='1.2' fill='%23b3122a'/><circle cx='16' cy='18' r='1.2' fill='%23b3122a'/><circle cx='19' cy='18' r='1.2' fill='%23b3122a'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="lobby">
+<canvas id="stage" role="img" aria-label="A fashion show. The models are clothes with eggs for heads."></canvas>
+<button id="enter" type="button" aria-label="Paltry: a dozen looks. Admit one egg. Take your seat."></button>
+<div id="finder" class="gone" aria-hidden="true"><i></i></div>
+<div id="title" class="gone"></div>
+<div id="foot" class="gone"></div>
+<div id="live" aria-live="polite"></div>
+<div id="desk">
+  <button id="pile" type="button" hidden></button>
+  <div id="carton" role="group" aria-label="The dozen"></div>
+</div>
+<button id="mute" type="button"></button>
+<dialog id="stand" aria-label="News-stand">
+  <button id="close" type="button" aria-label="Back to the show">&times;</button>
+  <div id="rack"></div>
+</dialog>
+<p id="sorry" hidden>The runway needs WebGL 2 with float render targets, and this browser does not have it switched on.</p>
+<script src="gl.js"></script>
+<script src="body.js"></script>
+<script src="cloth.js"></script>
+<script src="glsl.js"></script>
+<script src="shade.js"></script>
+<script src="post.js"></script>
+<script src="shapes.js"></script>
+<script src="stamp.js"></script>
+<script src="pattern.js"></script>
+<script src="scene.js"></script>
+<script src="looks.js"></script>
+<script src="sound.js"></script>
+<script src="cover.js"></script>
+<script src="show.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

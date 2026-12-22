@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content">
+<title>Waiter, there's a doubt in my soup</title>
+<meta name="description" content="A bowl of black alphabet soup that disagrees with you, using your own letters.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15.5' fill='%23f3f0e4'/><circle cx='16' cy='16' r='13.2' fill='none' stroke='%231f6b48' stroke-width='1.4'/><circle cx='16' cy='16' r='10.6' fill='%23120d0b'/><path d='M12.6 13.2a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1-1.5 2.2m0 2.9v.1' fill='none' stroke='%23f0c77c' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #17120c; overscroll-behavior: none; }
+  canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; cursor: none; touch-action: none; outline: none; }
+  #in { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; font-size: 16px; caret-color: transparent; }
+  #say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #mute { position: fixed; right: 14px; bottom: 12px; padding: 7px 9px; border: 0; background: none; color: #2a2113; font: 700 14px/1 Print, "Arial Narrow", sans-serif; opacity: 0; transition: opacity .3s; cursor: pointer; text-shadow: 0 0 6px rgb(255 240 190 / .55); }
+  .on #mute { opacity: .62; } #mute:hover, #mute:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 3px; } #mute:focus-visible { outline: 2px solid #1f6b48; }
+  #msg { position: fixed; inset: 0; display: grid; place-content: center; margin: 0; padding: 2em; color: #e9d9b3; font: 700 18px/1.5 Print, "Arial Narrow", sans-serif; text-align: center; text-wrap: balance; }
+  .sad canvas, .sad #mute { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A plate of black alphabet soup on a yellow tablecloth. Type a claim and press Enter; the soup spells out a rebuttal. Hold the mouse on the soup to scoop, let go to eat."></canvas>
+<p id="msg">Heating the soup</p>
+<input id="in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Your claim">
+<div id="say" role="status" aria-live="polite"></div>
+<button id="mute" type="button" aria-pressed="false">sound is on</button>
+<script src="js/lexicon.js"></script>
+<script src="js/words.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/bill.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

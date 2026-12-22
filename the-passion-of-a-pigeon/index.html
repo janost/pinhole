@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Passion of a Pigeon</title>
+<style>
+@font-face{font-family:Fell;src:url(fell.woff) format('woff')}
+@font-face{font-family:Fell;font-style:italic;src:url(fell-italic.woff) format('woff')}
+@font-face{font-family:FellSC;src:url(fell-sc.woff) format('woff')}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100vw;height:100vh;height:100dvh;outline:none}
+#margin{position:fixed;left:0;right:0;bottom:0;height:4.5vh;display:flex;align-items:center;justify-content:center;font:14px/1 FellSC,serif;letter-spacing:.06em;color:#8d897f;opacity:0;transition:opacity 1.6s;pointer-events:none}
+#margin.on{opacity:1}
+#margin button{all:unset;cursor:pointer;padding:.6em 1em;pointer-events:auto}
+#margin button:hover,#margin button:focus-visible{color:#eee6d6}
+#margin button:focus-visible{outline:1px solid #8d897f}
+#sorry{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;color:#d8d2c4;font:24px/1.5 Fell,serif;padding:2em}
+</style>
+</head>
+<body>
+<canvas id="screen" tabindex="0" aria-label="A silent picture in which a pigeon is tried for idiocy. Press and hold to look into its eye."></canvas>
+<div id="margin"></div>
+<div id="sorry"></div>
+<script src="gl.js"></script>
+<script src="bird.js"></script>
+<script src="shaders.js"></script>
+<script src="bench.js"></script>
+<script src="sets.js"></script>
+<script src="stage.js"></script>
+<script src="mind.js"></script>
+<script src="sound.js"></script>
+<script src="cards.js"></script>
+<script src="actor.js"></script>
+<script src="film.js"></script>
+<script src="projector.js"></script>
+</body>
+</html>

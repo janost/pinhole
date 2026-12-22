@@ -1,0 +1,70 @@
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda.woff) format("woff"); font-weight: 400 900; }
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-italic.woff) format("woff"); font-weight: 400 900; font-style: italic; }
+
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
+button { appearance: none; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
+canvas { display: block; }
+.gone { opacity: 0 !important; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; user-select: none; }
+#enter { position: fixed; inset: 0; width: 100%; height: 100%; }
+#enter:focus-visible { outline: none; }
+#enter[hidden] { display: none; }
+
+/* the viewfinder is the cover, so its corners are where the magazine will be cut */
+#finder { position: fixed; left: 0; top: 0; pointer-events: none; transition: opacity .3s; --c: rgba(255, 255, 255, .85);
+  background:
+    linear-gradient(var(--c) 0 0) 0 0 / 22px 1.5px, linear-gradient(var(--c) 0 0) 0 0 / 1.5px 22px,
+    linear-gradient(var(--c) 0 0) 100% 0 / 22px 1.5px, linear-gradient(var(--c) 0 0) 100% 0 / 1.5px 22px,
+    linear-gradient(var(--c) 0 0) 0 100% / 22px 1.5px, linear-gradient(var(--c) 0 0) 0 100% / 1.5px 22px,
+    linear-gradient(var(--c) 0 0) 100% 100% / 22px 1.5px, linear-gradient(var(--c) 0 0) 100% 100% / 1.5px 22px;
+  background-repeat: no-repeat; }
+#finder i { position: absolute; left: 50%; top: 50%; width: 5px; height: 6.6px; margin: -3px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--c); }
+
+#title { position: fixed; left: clamp(16px, 3vw, 44px); bottom: clamp(18px, 3.4vw, 44px); display: grid; gap: 4px; pointer-events: none; transition: opacity .7s; filter: drop-shadow(0 0 10px rgba(0, 0, 0, .45)); }
+#title canvas, #foot canvas { max-width: calc(100vw - 32px); object-fit: contain; object-position: left; animation: print .7s steps(24) backwards; }
+@keyframes print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+#foot { position: fixed; left: 0; right: 0; bottom: 22px; display: grid; justify-content: center; pointer-events: none; transition: opacity .8s; filter: drop-shadow(0 0 8px rgba(0, 0, 0, .6)); }
+body:not(.lobby) #foot { left: clamp(16px, 3vw, 44px); right: auto; bottom: clamp(18px, 3.4vw, 44px); }
+#live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#desk { position: fixed; right: clamp(14px, 2.4vw, 32px); bottom: clamp(14px, 2.4vw, 32px); display: flex; align-items: end; gap: 26px; transition: opacity .6s; }
+#mute { position: fixed; right: clamp(14px, 2.4vw, 32px); top: clamp(14px, 2.4vw, 30px); padding: 6px; opacity: .7; transition: opacity .6s; }
+#mute:hover { opacity: 1; }
+.lobby :is(#desk, #mute), .idle :is(#desk, #mute) { opacity: 0; pointer-events: none; }
+.idle :is(#desk, #mute):focus-within, .idle #mute:focus-visible { opacity: 1; }
+
+/* a dozen, in grey pulp */
+#carton { display: grid; grid-template-columns: repeat(6, 25px); gap: 5px 4px; padding: 8px 9px 9px; border-radius: 9px; background: radial-gradient(120% 160% at 30% 0, #8d8a83, #5f5d58); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -3px 5px rgba(0, 0, 0, .35), 0 8px 26px rgba(0, 0, 0, .45); }
+#carton button { width: 25px; height: 25px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #2b2a27 0 38%, #55534e 72%, #7b7871); position: relative; }
+#carton i { position: absolute; left: 4px; bottom: 5px; width: 17px; height: 22px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(circle at 36% 26%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 34%), radial-gradient(circle at 40% 30%, transparent 40%, rgba(0, 0, 0, .5)), var(--shell); opacity: 0; transform: translateY(-6px) scale(.6); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .25s; }
+#carton .laid i { opacity: 1; transform: none; }
+#carton button:hover i { opacity: 1; transform: translateY(-2px); }
+#carton [aria-current] i { opacity: 1; transform: translateY(-6px); }
+
+#pile { position: relative; width: 54px; height: 70px; }
+#pile[hidden] { display: none; }
+#pile img { position: absolute; inset: 0; width: 100%; height: 100%; box-shadow: 0 2px 8px rgba(0, 0, 0, .5); transition: transform .3s; }
+#pile img:nth-last-child(2) { transform: rotate(-5deg) translate(-3px, 1px); } #pile img:nth-last-child(3) { transform: rotate(6deg) translate(3px, 0); }
+#pile:hover img:last-child { transform: translateY(-4px); }
+
+.card { position: fixed; right: clamp(14px, 3vw, 48px); top: 50%; height: min(74vh, 118vw); aspect-ratio: 10 / 13; pointer-events: none; transform: translateY(-52%) rotate(var(--tilt)); box-shadow: 0 20px 70px rgba(0, 0, 0, .55); animation: develop .5s cubic-bezier(.2, .9, .3, 1); transition: transform .55s cubic-bezier(.6, 0, .4, 1), opacity .5s .1s; transform-origin: 78% 96%; }
+@keyframes develop { from { transform: translate(8%, -50%) rotate(9deg) scale(1.06); filter: brightness(6) saturate(0); opacity: 0; } }
+.card.filed { transform: translateY(-40%) scale(.1); opacity: 0; }
+
+#stand { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8, 7, 7, .93); overflow: auto; touch-action: pan-y; cursor: default; }
+#rack { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 42vw), 1fr)); gap: clamp(16px, 3vw, 44px); padding: clamp(56px, 7vw, 96px) clamp(16px, 5vw, 80px); }
+#rack a { display: grid; gap: 10px; justify-items: start; text-decoration: none; }
+#rack img { width: 100%; aspect-ratio: 10 / 13; box-shadow: 0 10px 40px rgba(0, 0, 0, .6); transition: transform .3s; }
+#rack a:hover img { transform: translateY(-5px); }
+#close { position: fixed; right: 22px; top: 14px; width: 44px; height: 44px; color: #fff; font: 34px/1 "Bodoni Moda", serif; }
+
+#sorry { position: fixed; inset: 0; margin: auto; width: min(34em, 80vw); height: 4em; color: #fff; font: 20px/1.5 "Bodoni Moda", serif; }
+#sorry[hidden] { display: none; }
+
+@media (max-width: 700px) {
+  #desk { gap: 16px; } #carton { grid-template-columns: repeat(6, 21px); gap: 3px; padding: 6px; } #carton button { width: 21px; height: 21px; } #carton i { left: 3px; bottom: 4px; width: 15px; height: 19px; }
+  #title { bottom: 100px; } .card { right: 50%; margin-right: calc(min(74vh, 118vw) * -.385); }
+}
+@media (prefers-reduced-motion: reduce) { #title canvas, #foot canvas, .card { animation: none; } }

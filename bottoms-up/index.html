@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>Bottoms up</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23ff3b2a' stroke-width='2.4' stroke-linecap='round'><rect width='32' height='32' rx='7' fill='%23100' stroke='none'/><path d='M3 11H29M5 11c0 7 3 9 6 9s5-3 5-8c0 5 2 8 5 8s6-2 6-9'/></svg>">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { touch-action: none; user-select: none; -webkit-user-select: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  /* All lettering is the same bent tube as the sign. */
+  svg { display: block; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: .7; stroke-linecap: round; stroke-linejoin: round; }
+  .line { position: fixed; left: 50%; bottom: calc(6vh + env(safe-area-inset-bottom)); height: 17px; padding: 14px 18px; transform: translateX(-50%); color: #ffe9dc; opacity: 0; transition: opacity .9s;
+    background: #000000a0; border-radius: 999px; pointer-events: none; }
+  .line.on { opacity: 1; }
+  button { appearance: none; border: 0; background: none; font: inherit; cursor: pointer; }
+  #wear { position: fixed; inset: 0; width: 100%; height: 100%; padding: 0; }
+  #wear:focus-visible { outline: 2px solid #ff5a48; outline-offset: -8px; }
+  #sound { position: fixed; right: calc(14px + env(safe-area-inset-right)); top: calc(10px + env(safe-area-inset-top)); height: 38px; padding: 12px; box-sizing: border-box; color: #ffe9dc; opacity: 0; transition: opacity .4s; filter: drop-shadow(0 1px 4px #000); }
+  #sound.on { opacity: .65; } #sound.on:hover, #sound:focus-visible { opacity: 1; }
+  .worn #wear { display: none; }
+  .still { cursor: none; }
+  .nogl::after { content: "This needs WebGL 2 with float render targets, and this browser does not have it."; position: fixed; inset: 0; display: grid; place-content: center; padding: 2em; text-align: center; color: #ffe9dc; font: 18px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  .nogl button, .nogl .line { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A tumbler on a bar at four in the morning, a neon sign behind it. You sink into what is left of the drink, through crystals lit by polarised light, to an animalcule in sunglasses. In its sunglasses there is a bar."></canvas>
+<button id="wear" aria-label="Put the sunglasses on"></button>
+<div class="line" id="hint" role="status"></div>
+<button id="sound" aria-pressed="true" aria-label="Sound"></button>
+<script src="gl.js"></script>
+<script src="light.js"></script>
+<script src="neon.js"></script>
+<script src="menu.js"></script>
+<script src="paint.js"></script>
+<script src="crystals.js"></script>
+<script src="bar.js"></script>
+<script src="micro.js"></script>
+<script src="regular.js"></script>
+<script src="main.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

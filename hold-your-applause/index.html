@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hold your applause</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2c8 0 11 6 11 11 0 7-6 12-11 13-5-1-11-6-11-13C5 8 8 2 16 2z' fill='%23d3162f'/><path d='M16 26l-3 4h6z' fill='%23f7b733'/><ellipse cx='12' cy='9' rx='2.4' ry='4' fill='%23fff' opacity='.75' transform='rotate(24 12 9)'/></svg>">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; cursor: pointer; touch-action: none; }
+  #cc { position: fixed; left: 50%; bottom: max(5.2vh, env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: 86vw; padding: .18em .55em .24em; background: rgb(0 0 0 / .78); color: #fff; font: 500 clamp(17px, 2.35vmin + 3px, 30px)/1.35 "Helvetica Neue", Arial, "Liberation Sans", sans-serif; text-align: center; text-wrap: balance; pointer-events: none; user-select: none; opacity: 0; transition: opacity .12s; }
+  #cc.on { opacity: 1; }
+  #err { position: fixed; inset: 0; display: none; place-content: center; padding: 8vw; color: #fff; font: 18px/1.5 Arial, sans-serif; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="A theatre. Click, tap or press space to clap."></canvas>
+<div id="cc" class="on" role="status" aria-live="polite">[audience taking their seats]</div>
+<div id="err"></div>
+<script src="js/gl.js"></script>
+<script src="js/light.js"></script>
+<script src="js/foil.js"></script>
+<script src="js/house.js"></script>
+<script src="js/leader.js"></script>
+<script src="js/leaderdraw.js"></script>
+<script src="js/mesher.js"></script>
+<script src="js/crowd.js"></script>
+<script src="js/hands.js"></script>
+<script src="js/title.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/city.js"></script>
+<script src="js/render.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/show.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Evensong is cancelled</title>
+<meta name="description" content="A cathedral with no congregation gets up on its buttresses and goes to look for one.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231a3a8a'/><path d='M4 16c5-8 14-8 19 0c-5 8-14 8-19 0z' fill='%23fff3d6'/><path d='M22 16l7-6v12z' fill='%23ffb81c'/><circle cx='10' cy='15' r='1.8' fill='%23050308'/></svg>">
+<style>
+  @font-face { font-family: Fell; src: url(fell.woff2) format("woff2"); font-display: block; }
+  @font-face { font-family: Fell; src: url(fell-italic.woff2) format("woff2"); font-style: italic; font-display: block; }
+  @font-face { font-family: "Fell Great"; src: url(fell-great.woff2) format("woff2"); font-display: block; }
+  :root { --paper: #f3ecdc; --ink: #231d1a; --stamp: #a3123a; --sky: #cfd3d1; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--sky); color: var(--ink); font: 20px/1.35 Fell, "Iowan Old Style", Georgia, serif; -webkit-tap-highlight-color: transparent; }
+  canvas { display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #c { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; }
+  #rope { position: fixed; top: 0; z-index: 3; pointer-events: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: .2em .3em; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--stamp); outline-offset: 3px; }
+
+  #wait { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; text-align: center; background: var(--sky); font-style: italic; font-size: 24px; transition: opacity 1.8s .2s; }
+  .ready #wait { opacity: 0; pointer-events: none; }
+  #wait p { margin: 0; max-width: 32em; padding: 0 1.2em; }
+  .failed #load { display: none; }
+
+  .notice { position: fixed; z-index: 2; width: 316px; padding: 40px 26px 30px; text-align: center; background: linear-gradient(168deg, #faf5e8, var(--paper) 55%, #e6dcc6); box-shadow: 0 1px 1px #0003, 0 18px 40px -12px #0007; transform-origin: 50% 12px; }
+  .notice::before { content: ""; position: absolute; top: 12px; left: 50%; width: 11px; height: 11px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8, #0000 40%), #6d5a38; box-shadow: 1px 3px 3px #0006; }
+  .notice p, .notice h1, .notice h2 { margin: 0; }
+  .parish { font-size: 17px; font-style: italic; }
+  .notice h1, .notice h2 { font: 66px/1.05 "Fell Great", Fell, serif; margin: 12px 0 14px; letter-spacing: -.01em; }
+  .notice .when { font-size: 22px; }
+  .notice .all { margin-top: 18px; font-size: 22px; font-style: italic; }
+  #first { left: clamp(18px, 6vw, 96px); bottom: clamp(20px, 9vh, 90px); transform: rotate(-1.6deg); transition: transform 2.6s cubic-bezier(.5, 0, .8, .5), opacity 1.2s 1.2s; }
+  .notice p, #first { pointer-events: none; }
+  .begun #first { transform: translate(-34vw, 40vh) rotate(-64deg) rotateY(50deg); opacity: 0; }
+  #stamp { position: absolute; left: 50%; top: 50%; padding: 5px 13px 7px; color: var(--stamp); border: 5px double; font: 40px/1 "Fell Great", Fell, serif; -webkit-text-stroke: 1.1px; letter-spacing: .04em; text-transform: uppercase; mix-blend-mode: multiply; filter: url(#ink); transform: translate(-50%, -50%) rotate(-13deg); opacity: 0; }
+  .why { margin-top: 10px !important; color: var(--stamp); font-size: 19px; font-style: italic; transform: rotate(-1.5deg); opacity: 0; }
+  .ready .why { opacity: .92; transition: opacity 1.2s 3.4s; }
+  .ready #stamp { opacity: .88; animation: thump .34s 2.6s backwards cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes thump { from { opacity: 0; transform: translate(-50%, -50%) rotate(-7deg) scale(2.1); } }
+
+  #ring { position: fixed; z-index: 2; right: clamp(58px, 13vw, 210px); top: calc(clamp(300px, 66vh, 760px) - 14px); font-size: 28px; font-style: italic; text-shadow: 0 0 12px #fffc, 0 0 3px #fff8; white-space: nowrap; transform: translateX(min(50%, clamp(58px, 13vw, 210px) - 12px)); opacity: 0; transition: opacity .8s; }
+  .ready #ring { opacity: 1; transition-delay: 3.6s; }
+  .begun #ring { opacity: 0; pointer-events: none; transition-delay: 0s; }
+  .begun #ring:focus-visible { opacity: 1; color: var(--paper); text-shadow: 0 1px 10px #000; }
+
+  #hint { position: fixed; z-index: 2; left: 0; right: 0; bottom: 6.5vh; margin: 0; padding: 0 1.2em; text-align: center; color: #fffaf0; font-size: 23px; font-style: italic; text-shadow: 0 1px 3px #000a, 0 0 22px #0009; opacity: 0; pointer-events: none; text-wrap: balance; }
+  .told #hint { animation: hint 9s both; }
+  @keyframes hint { 0%, 100% { opacity: 0; } 12%, 84% { opacity: 1; } }
+  #mute { position: fixed; z-index: 4; left: 18px; top: 14px; color: #fffaf0; font-size: 18px; font-style: italic; text-shadow: 0 1px 3px #000a, 0 0 14px #0008; opacity: 0; transition: opacity .6s; }
+  .begun #mute { opacity: .95; } .idle #mute:not(:focus-visible) { opacity: 0; } .idle { cursor: none; }
+
+  #last { right: clamp(18px, 9vw, 150px); bottom: clamp(20px, 11vh, 110px); transform: rotate(1.3deg) translateY(30px); opacity: 0; visibility: hidden; transition: opacity 2.4s, transform 2.4s cubic-bezier(.2, .8, .3, 1), visibility 0s 2.4s; filter: brightness(.86); }
+  .done #last { opacity: 1; visibility: visible; transform: rotate(1.3deg); transition-delay: 0s; }
+  #again { margin-top: 20px; font-size: 18px; font-style: italic; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+
+  @media (max-width: 700px), (max-height: 560px) {
+    #first { bottom: 3vh; } .notice { width: 236px; padding: 32px 16px 20px; } .notice h1, .notice h2 { font-size: 48px; margin: 8px 0; } .notice .when, .notice .all { font-size: 18px; } .notice .all { margin-top: 10px; } .parish { font-size: 15px; }
+    #stamp { font-size: 28px; } .why { font-size: 16px; margin-top: 4px !important; } #ring { font-size: 22px; } #hint { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ready #stamp { animation: none; } #first, #last { transition: opacity .6s; } .begun #first { transform: rotate(-1.6deg); } }
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A white Gothic cathedral standing on a wet tidal flat. When its bell is rung it gets up on its flying buttresses and walks into the sea, where a shoal of whiting fills the pews."></canvas>
+<canvas id="rope" aria-hidden="true"></canvas>
+
+<section class="notice" id="first">
+  <p class="parish">St Giles-on-the-Sands</p>
+  <h1>Evensong</h1>
+  <p class="when">this day at half past five</p>
+  <p class="all">All welcome</p>
+  <p class="why">for want of a congregation</p>
+  <div id="stamp">Cancelled</div>
+</section>
+<button id="ring">Ring it anyway</button>
+<p id="hint">Click the sand to lead it somewhere. Drag to look round.</p>
+<button id="mute">sound off</button>
+<section class="notice" id="last">
+  <p class="parish">St Giles-under-the-Sea</p>
+  <h2>Evensong</h2>
+  <p class="when">daily, at high water</p>
+  <p class="all">All welcome</p>
+  <button id="again">Bring it back in</button>
+</section>
+<div id="wait"><p id="load">Mixing the lime</p><p id="fail"></p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.7" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="a"/><feDisplacementMap in="a" in2="n" scale="2.4"/></filter></svg>
+
+<script src="math.js"></script>
+<script src="mesh.js"></script>
+<script src="cathedral.js"></script>
+<script src="glass.js"></script>
+<script src="creatures.js"></script>
+<script src="shaders.js"></script>
+<script src="render.js"></script>
+<script src="sim.js"></script>
+<script src="director.js"></script>
+<script src="sound.js"></script>
+<script src="ui.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

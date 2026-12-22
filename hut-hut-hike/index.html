@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hut, hut, hike</title>
+<meta name="description" content="An old master with a village in it. The village can hear you.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%238d4b36' d='M8 21V11h2V8h3V5h6v3h3v3h2v10z'/><path stroke='%23352820' stroke-width='3' fill='none' d='M11 21l-4 4 2 6M21 21l5 4-3 6'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="paint" aria-label="A painted village in a landscape"></canvas>
+<canvas id="chalk" aria-hidden="true"></canvas>
+<aside id="card" aria-live="polite"></aside>
+<p id="fail" hidden>This picture needs WebGL 2, which this browser will not give it.</p>
+<script src="core.js"></script>
+<script src="world.js"></script>
+<script src="town.js"></script>
+<script src="shaders.js"></script>
+<script src="render.js"></script>
+<script src="sim.js"></script>
+<script src="chalk.js"></script>
+<script src="sound.js"></script>
+<script src="labels.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quiet Enjoyment</title>
+<style>
+@font-face { font-family: "Fell"; src: url(fonts/fell.woff2) format("woff2"); }
+@font-face { font-family: "Fell"; font-style: italic; src: url(fonts/fell-italic.woff2) format("woff2"); }
+@font-face { font-family: "Fell SC"; src: url(fonts/fell-sc.woff2) format("woff2"); }
+@font-face { font-family: "Fell DP SC"; src: url(fonts/fell-dp-sc.woff2) format("woff2"); }
+html, body { margin: 0; height: 100%; background: #0b0a0c; overflow: hidden; overscroll-behavior: none; }
+body { color: #fbf1dd; font: 20px/1.35 "Fell", Georgia, serif; -webkit-user-select: none; user-select: none; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#veil { position: fixed; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(8, 5, 8, .78), rgba(8, 5, 8, .5) 14%, rgba(8, 5, 8, 0) 34%); opacity: 0; transition: opacity .8s; }
+.cap #veil { opacity: 1; }
+#clause { position: fixed; left: 50%; bottom: max(56px, calc(env(safe-area-inset-bottom) + 50px)); width: min(760px, calc(100vw - 40px)); transform: translate(-50%, 6px); margin: 0; text-align: center; font-size: clamp(19px, 2.1vw, 27px); line-height: 1.28; text-wrap: balance; text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 0 22px rgba(0, 0, 0, .55); opacity: 0; transition: opacity .6s, transform .6s; pointer-events: none; }
+#clause.on { opacity: 1; transform: translate(-50%, 0); }
+#bar { position: fixed; right: 24px; top: max(18px, env(safe-area-inset-top)); display: flex; gap: 22px; white-space: nowrap; font-size: 17px; }
+#how { display: none; position: fixed; left: 24px; right: 24px; bottom: max(20px, env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: 16px; opacity: 0; transition: opacity 1.2s; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 14px rgba(0, 0, 0, .8); pointer-events: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 4px 0; cursor: pointer; opacity: .8; text-shadow: 0 1px 3px rgba(0, 0, 0, .8); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+button:hover { opacity: 1; }
+button:focus-visible { outline: 2px solid #ffc36b; outline-offset: 4px; opacity: 1; }
+#more { visibility: hidden; }
+#more.on { visibility: visible; }
+/* On tall screens the directions printed on the paper are too small to read. */
+@media (max-aspect-ratio: 1/1) { #how { display: block; } #how.on { opacity: .92; } #clause { bottom: 84px; } }
+.bare #clause, .bare #bar, .bare #how, .bare #veil { display: none; }
+#sorry { display: none; position: fixed; inset: 0; place-content: center; padding: 40px; text-align: center; }
+.sorry #sorry { display: grid; }
+.sorry #bar, .sorry #how, .sorry #veil { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A crème brûlée with one hundred and forty-four very small residents"></canvas>
+<div id="veil"></div>
+<p id="clause" aria-live="polite"></p>
+<p id="how">Hold to burn. Tap to crack. Pinch to go down among them. Drag the table to look round.</p>
+<div id="bar"><button id="more">Another pudding</button><button id="mute">Mute</button></div>
+<div id="sorry"></div>
+<script src="gl.js"></script>
+<script src="shaders.js"></script>
+<script src="crust.js"></script>
+<script src="folk.js"></script>
+<script src="deed.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

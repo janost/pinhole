@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>This one heard you coming</title>
+<meta name="description" content="A building that startles easily. Move slowly.">
+<link rel="stylesheet" href="type.css">
+<style>
+:root{--ink:#1d1a18}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#8fa6b6,#d9dee0 62%,#eceae4 78%);touch-action:none;-webkit-user-select:none;user-select:none}
+body{font-family:Ruhl,"Frank Ruhl Libre",Georgia,serif;color:var(--ink);transition:color 2s;cursor:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s}
+canvas.on{opacity:1}
+#say{position:fixed;left:6vw;right:6vw;bottom:7.5vh;margin:0;font-size:clamp(22px,2.9vw,46px);line-height:1.15;font-weight:400;opacity:0;transform:translateY(6px);transition:opacity .45s,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none;text-wrap:balance;max-width:min(21em,calc(88vw - 5rem))}
+#say.on{opacity:1;transform:none}
+#bpm{position:fixed;right:6vw;bottom:8vh;font-size:clamp(14px,1.15vw,18px);font-variant-numeric:tabular-nums;pointer-events:none;opacity:.8}
+#bpm i{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#c8371b;margin-right:.55em;transform:scale(.7)}
+#bpm.b i{animation:b .5s ease-out}
+@keyframes b{0%{transform:scale(1.9)}100%{transform:scale(.7)}}
+#snd{position:fixed;right:6vw;top:5vh;font:inherit;font-size:clamp(13px,1.05vw,16px);color:inherit;background:none;border:0;padding:.6em 0;cursor:none;opacity:.55}
+/* on the painted ceiling, words need a board of their own */
+.in #say,.in #snd{background:#1d1611;color:#f5e8c8}
+.in #say{right:auto;padding:.28em .55em .36em;margin-left:-.55em}
+.in #snd{padding:.3em .6em;margin-right:-.6em;opacity:.85}
+.in #bpm{opacity:0}
+#snd:hover,#snd:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:.25em;outline:none}
+#ring{position:fixed;left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;box-sizing:border-box;border:2px solid var(--ink);opacity:0;pointer-events:none;will-change:transform}
+#title{position:fixed;left:6vw;top:8vh;pointer-events:none;transition:opacity .9s;max-width:92vw}
+#title.off{opacity:0}
+#title h1{margin:0;font-weight:800;font-size:clamp(44px,8.6vw,150px);line-height:.88;letter-spacing:-.035em}
+#title p{margin:1.1em 0 0;font-size:clamp(17px,1.65vw,26px);line-height:1.3}
+#title .go{transition:opacity .8s}
+#title.hold .go{opacity:0}
+#title.hold ~ #bpm,#title:not(.off) ~ #bpm{opacity:0}
+#bpm{transition:opacity 1.2s}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<button id="snd" type="button">sound off</button>
+<div id="title" class="hold">
+  <h1>This one heard<br>you coming</h1>
+  <p class="go">Press to go closer. After that, be gentle.</p>
+</div>
+<p id="say" role="status"></p>
+<div id="bpm" aria-hidden="true"><i></i><span>74</span></div>
+<div id="ring"></div>
+<script src="painting.js"></script>
+<script src="forms.js"></script>
+<script src="flock.js"></script>
+<script src="render.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+@font-face { font-family: Besley; src: url(fonts/besley.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Besley; src: url(fonts/besley-italic.woff2) format('woff2'); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: Overpass; src: url(fonts/overpass.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: Yellowtail; src: url(fonts/yellowtail.woff2) format('woff2'); font-display: block; }
+
+:root {
+  --stock: #f2bf35;   /* the page: quince */
+  --ink: #33161c;     /* one dark ink */
+  --red: #bf2f1b;     /* one bright one */
+  --guide: #00643c;   /* interstate guide sign */
+  --asphalt: #37363a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--stock); color: var(--ink); font-family: Besley, 'Bookman Old Style', Georgia, serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; cursor: grab; }
+#view.turning { cursor: grabbing; }
+#view.spoon { cursor: none; }
+
+/* ---- the page ----
+   #photo is a hole. Its shadow is the paper, so opening the hole opens the page. */
+#page { position: fixed; inset: 0; overflow: hidden; }
+#photo { position: absolute; left: 0; top: 0; width: 54vw; height: 100%; box-shadow: 0 0 0 200vmax var(--stock); }
+#recipe { position: absolute; left: 54vw; right: 0; top: 0; bottom: 0; padding: clamp(20px, 4.2vh, 48px) clamp(24px, 3.6vw, 68px); display: flex; flex-direction: column; will-change: transform; }
+#recipe header { display: flex; justify-content: space-between; align-items: center; }
+.chapter { margin: 0; font: 600 clamp(13px, 1vw, 16px)/1 Overpass, sans-serif; }
+.shield { width: clamp(38px, 3.6vw, 54px); fill: var(--ink); overflow: visible; }
+.shield text { fill: var(--stock); font: 800 23px Overpass, sans-serif; text-anchor: middle; }
+h1 { margin: clamp(6px, 2.4vh, 30px) 0 clamp(10px, 2.6vh, 30px); font: 400 clamp(52px, min(8.4vw, 15.5vh), 168px)/.80 Yellowtail, cursive; color: var(--red); transform: rotate(-4deg) translateX(-.04em); transform-origin: 0 100%; }
+h1 span { display: block; padding-left: .52em; }
+.lede { margin: 0 0 clamp(12px, 2.8vh, 32px); font-size: clamp(16px, min(1.5vw, 2.6vh), 25px); line-height: 1.34; font-weight: 600; max-width: 27em; text-wrap: pretty; }
+.cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(18px, 2.2vw, 40px); font-size: clamp(13.5px, min(1.08vw, 1.95vh), 18px); line-height: 1.42; }
+.cols ul, .cols ol { margin: 0; padding: 0; list-style: none; }
+.ingredients li { padding: .34em 0; border-top: 1px solid color-mix(in srgb, var(--ink) 38%, transparent); }
+.ingredients li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ink) 38%, transparent); }
+.ingredients b { font-weight: 800; }
+.method { counter-reset: step; }
+.method li { counter-increment: step; position: relative; padding: .22em 0 .5em 1.9em; text-wrap: pretty; }
+.method li::before { content: counter(step); position: absolute; left: 0; top: .02em; font: 400 1.9em/1 Yellowtail, cursive; color: var(--red); }
+#recipe footer { margin-top: auto; padding-top: 14px; display: flex; align-items: center; gap: clamp(16px, 1.8vw, 30px); }
+.aside { margin: 0; font-style: italic; font-size: clamp(13px, min(1.05vw, 1.9vh), 17px); line-height: 1.4; max-width: 21em; text-wrap: balance; }
+#unmold { flex: none; display: flex; align-items: center; gap: .5em; padding: .42em 1.15em .42em .55em; border-radius: .5em; background: var(--red); color: #fff3d3; font: 700 clamp(20px, min(1.9vw, 3.4vh), 32px)/1 Besley, serif; transition: background .3s, transform .15s; }
+#unmold:disabled { background: var(--ink); cursor: progress; }
+#unmold:not(:disabled):hover { background: #a42410; transform: rotate(-1.2deg) scale(1.03); }
+#unmold svg { width: 2.3em; fill: none; stroke-width: 15; }
+#unmold .bed { stroke: rgba(255, 243, 211, .28); }
+#setting { stroke: #fff3d3; stroke-dasharray: 0 100; }
+body:not(.ready) #setting { animation: chill 9s ease-out forwards; }
+@keyframes chill { to { stroke-dasharray: 30 100; } }
+.ready #setting { stroke-dasharray: 7 5.5; animation: commute 3.4s linear infinite; }
+@keyframes commute { to { stroke-dashoffset: -100; } }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#photo:focus-visible { outline-offset: -8px; }
+.open #page, .open #page * { pointer-events: none; }
+.gone #page { visibility: hidden; }
+
+/* ---- guide signs ---- */
+#hud { position: fixed; inset: auto 0 0 0; padding: clamp(12px, 2.4vh, 26px) clamp(12px, 2vw, 30px); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; pointer-events: none; opacity: 0; transition: opacity .7s; }
+.open #hud { opacity: 1; transition-delay: 1.2s; }
+.open #hud button, .open #hud input { pointer-events: auto; }
+.sign { font: 700 clamp(14px, 1.15vw, 18px)/1 Overpass, 'Highway Gothic', sans-serif; color: #fff; background: var(--guide); border-radius: 9px; box-shadow: inset 0 0 0 2px var(--guide), inset 0 0 0 4px #fff, 0 3px 14px rgba(0, 0, 0, .28); padding: .86em 1.05em .70em; white-space: nowrap; margin: 0; }
+#hud nav { display: flex; gap: 8px; }
+#hud button.sign { transition: background .2s, transform .15s; }
+#hud button.sign:hover { background: #007a4a; transform: translateY(-2px); }
+#hud button.sign[aria-pressed=true]:not(#bSound) { background: #f7b500; color: #161311; box-shadow: inset 0 0 0 2px #f7b500, inset 0 0 0 4px #161311, 0 3px 14px rgba(0, 0, 0, .28); }
+#bSound[aria-pressed=false] { text-decoration: line-through; text-decoration-thickness: 2px; }
+#hud :focus-visible { outline-color: #fff; }
+#clock { display: flex; align-items: center; gap: 10px; flex: 0 1 460px; min-width: 0; }
+#time { min-width: 6.2em; text-align: center; font-variant-numeric: tabular-nums; }
+.road { flex: 1; min-width: 90px; display: block; }
+#hour { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 34px; margin: 0; border-radius: 7px; cursor: ew-resize;
+  background: repeating-linear-gradient(90deg, #f3e6c0 0 16px, transparent 16px 32px) 0 50% / 32px 3px repeat-x, linear-gradient(#e2ddd0, #e2ddd0) 0 4px / 100% 2px no-repeat, linear-gradient(#f0b429, #f0b429) 0 28px / 100% 2px no-repeat, var(--asphalt); box-shadow: 0 3px 14px rgba(0, 0, 0, .28); }
+#hour::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 22px; border: 0; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'><rect x='1' y='2' width='42' height='18' rx='6' fill='%23e0452b'/><rect x='12' y='4' width='19' height='14' rx='4' fill='%23fff3d3'/><path d='M31 5.5l4 1.5v8l-4 1.5zM12 5.5L9 7v8l3 1.5z' fill='%23233236'/><path d='M42 4.5v3M42 14.5v3' stroke='%23fff6c8' stroke-width='2.4'/><path d='M2 4.5v3M2 14.5v3' stroke='%23900' stroke-width='2'/></svg>") center/contain no-repeat; }
+#hour::-moz-range-thumb { width: 44px; height: 22px; border: 0; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'><rect x='1' y='2' width='42' height='18' rx='6' fill='%23e0452b'/><rect x='12' y='4' width='19' height='14' rx='4' fill='%23fff3d3'/></svg>") center/contain no-repeat; }
+
+#hint { position: fixed; left: 50%; top: clamp(14px, 3vh, 30px); transform: translateX(-50%); transition: opacity .8s; }
+#hint.off { opacity: 0; }
+#thought { position: absolute; left: 50%; bottom: calc(100% + 10px); width: min(92vw, 40em); margin: 0; transform: translateX(-50%); text-align: center; color: #fff4d6; text-shadow: 0 1px 2px rgba(30, 8, 4, .9), 0 0 18px rgba(30, 8, 4, .75); opacity: 0; transition: opacity .6s; }
+#thought.on { opacity: 1; }
+#thought blockquote { margin: 0; font: italic 500 clamp(19px, 2vw, 30px)/1.3 Besley, serif; text-wrap: balance; }
+#thought figcaption { margin-top: .5em; font: 600 clamp(13px, 1vw, 16px)/1.3 Overpass, sans-serif; }
+
+#nogl { display: none; position: fixed; left: 0; top: 0; width: 54vw; height: 100%; margin: 0; padding: 12vw 6vw; background: #1d6b6a; color: #fff3d3; font-size: 20px; line-height: 1.5; }
+.no-gl #nogl { display: block; }
+.no-gl #unmold { display: none; }
+
+@media (max-aspect-ratio: 1/1) {
+  #photo, #nogl { width: 100%; height: 43svh; }
+  #recipe { left: 0; top: 43svh; padding: 16px 20px 18px; overflow-y: auto; }
+  h1 { font-size: clamp(46px, 16.5vw, 130px); margin: 2px 0 14px; }
+  h1 span { display: inline; padding: 0; }
+  .lede { font-size: 17px; }
+  .cols { font-size: 14.5px; padding-bottom: 18px; }
+  #recipe footer { position: sticky; bottom: -18px; padding: 12px 0 18px; margin-bottom: -18px; background: var(--stock); }
+  .aside { font-size: 13px; }
+  #hud { flex-direction: column; align-items: stretch; }
+  #clock { flex: none; }
+  #hud nav { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-height: 600px) and (min-aspect-ratio: 1/1) {
+  #recipe { overflow-y: auto; padding-bottom: 0; }
+  #recipe footer { position: sticky; bottom: 0; padding: 10px 0 14px; background: var(--stock); }
+  #hud { flex-wrap: wrap; }
+}
+@media (max-width: 420px) { .cols { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ready #setting { animation: none; } #hud, #hint, #thought { transition-duration: .01s; } }

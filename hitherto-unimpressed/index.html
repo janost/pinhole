@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hitherto unimpressed</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: #0b1118; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; opacity: 0; transition: opacity 2.4s; }
+  .up canvas { opacity: 1; }
+  #hint { position: fixed; left: 0; right: 0; bottom: max(7vh, 40px); text-align: center; font: italic clamp(24px, 1.2vw + 1.6vh, 44px)/1.2 "Iowan Old Style", Palatino, "Palatino Linotype", P052, "URW Palladio L", serif; color: #f3ead9; text-shadow: 0 1px 24px #0a1020, 0 0 4px #0a102080; opacity: 0; transition: opacity 1.6s; pointer-events: none; }
+  #title { position: fixed; left: 0; right: 0; bottom: max(7vh, 40px); text-align: center; font: italic 400 clamp(36px, 2.4vw + 2.4vh, 92px)/1.1 "Iowan Old Style", Palatino, "Palatino Linotype", P052, "URW Palladio L", serif; letter-spacing: -.01em; color: #f3ead9; text-shadow: 0 1px 30px #0a1020; opacity: 0; transition: opacity 1.6s; pointer-events: none; text-wrap: balance; padding: 0 6vw; }
+  #title.on, #hint.on { opacity: 1; }
+  #sound { position: fixed; right: 14px; top: 14px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: #f3ead9; cursor: pointer; opacity: .75; }
+  #sound:hover { opacity: 1; } #sound:focus-visible { outline: 2px solid currentColor; opacity: 1; }
+  #sound svg { width: 30px; height: 30px; display: block; margin: auto; filter: drop-shadow(0 0 5px #0a1020aa); }
+  #sound .note, #sound.on .rest { display: none; } #sound.on .note { display: inline; }
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A colossal, disapproving stone head above a sea of mist. Kudzu grows over him in time with the music."></canvas>
+<h1 id="title">Hitherto unimpressed</h1>
+<p id="hint">Draw on his face.</p>
+<button id="sound" aria-label="Sound" aria-pressed="false" title="Sound"><svg viewBox="0 0 32 32" fill="currentColor"><g class="note"><ellipse cx="13" cy="25" rx="5.2" ry="3.7" transform="rotate(-22 13 25)"/><path d="M16.4 4h1.7v20h-1.7z"/></g><path class="rest" d="M12.2 3.2 19.6 12c-3 3-3.200 5.600.600 9.600-4.200-1.300-6.200 1.400-2.600 5.600-6.400-3.400-6.200-9.200-.4-8.600l-5-6.200c2.800-2.700 3-5.400 0-9.200z"/></svg></button>
+<script type="module">
+/* ── numbers ── */
+const { min, max, abs, ceil, sqrt, sin, cos, exp, floor, PI, hypot, random } = Math, TAU = PI * 2;
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t;
+const step = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+const add = (a, b, s = 1) => [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const l = hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+/* ── the head ── a signed distance field, carved from ellipsoids, tapered capsules and grooves. y up, z towards the viewer, about 2 units tall. */
+const smin = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return min(a, b) - h * h * k * .25; };
+const smax = (a, b, k) => -smin(-a, -b, k);
+const ell = (x, y, z, a, b, c) => { const k0 = sqrt(x * x / (a * a) + y * y / (b * b) + z * z / (c * c)), k1 = sqrt(x * x / (a * a * a * a) + y * y / (b * b * b * b) + z * z / (c * c * c * c)); return k0 * (k0 - 1) / (k1 + 1e-9); };
+const cap = (x, y, z, ax, ay, az, bx, by, bz, ra, rb) => {
+  const dx = bx - ax, dy = by - ay, dz = bz - az, px = x - ax, py = y - ay, pz = z - az, t = clamp((px * dx + py * dy + pz * dz) / (dx * dx + dy * dy + dz * dz));
+  return sqrt((px - dx * t) ** 2 + (py - dy * t) ** 2 + (pz - dz * t) ** 2) - (ra + (rb - ra) * t);
+};
+// Blend a part in, unless it is too far away to matter.
+const addE = (d, x, y, z, a, b, c, k) => { const s = d + k + max(a, b, c) * 1.15; return s <= 0 || x * x + y * y + z * z > s * s ? d : smin(d, ell(x, y, z, a, b, c), k); };
+const addC = (d, x, y, z, ax, ay, az, bx, by, bz, ra, rb, k) => { const mx = x - (ax + bx) / 2, my = y - (ay + by) / 2, mz = z - (az + bz) / 2, s = d + k + max(ra, rb) + (abs(bx - ax) + abs(by - ay) + abs(bz - az)) / 2; return s <= 0 || mx * mx + my * my + mz * mz > s * s ? d : smin(d, cap(x, y, z, ax, ay, az, bx, by, bz, ra, rb), k); };
+const mouthY = ax => -.495 - 1.25 * ax * ax;
+const TUFTS = [];
+{ const r = rng(5);
+  for (let i = 0; i < 8; i++) { const t = i / 7, x = mix(.09, .50, t), y = mix(.165, .315, t) - .05 * t * t, z = mix(.80, .60, t * t);
+    TUFTS.push([x, y, z, x + mix(.07, .19, t) + .02 * r(), y + mix(.115, .035, t) + .035 * r(), z + mix(.05, -.05, t) + .02 * r(), mix(.066, .052, t), .018]); } }
+
+let slit = .02; // half the gap between the lips; the coarse mesh needs a wider one
+function head(x, y, z) {
+  const ax = abs(x);
+  let d = ell(x, y - .36, z + .12, .66, .66, .74);
+  d = addE(d, x, y + .05, z - .06, .60, .72, .60, .18);
+  d = addE(d, x, y + .50, z - .10, .55, .44, .54, .18);
+  d = addC(d, x, y, z, 0, -.6, -.12, 0, -1.6, -.24, .50, .68, .22);
+  if (y < -.9) d = addE(d, x, y + 1.95, z + .28, 1.45, .62, .62, .3);
+  if (z > 0) {
+    d = addE(d, ax - .37, y + .57, z - .30, .22, .29, .24, .10);          // jowls
+    d = addE(d, x, y + .82, z - .53, .235, .15, .18, .12);                // chin
+    d = addE(d, ax - .36, y + .10, z - .48, .19, .15, .17, .12);          // cheekbones
+    d = addC(d, ax, y, z, .055, -.88, .40, .17, -1.45, .34, .05, .04, .20);      // wattles
+    d = addE(d, x, y + .44, z - .60, .30, .17, .18, .10);                 // muzzle
+    d = smax(d, -ell(ax - .25, y - .035, z - .74, .165, .115, .17), .06);      // sockets
+    d = addC(d, ax, y, z, .06, .17, .70, .48, .28, .52, .105, .095, .07); // brow
+    d = addC(d, ax, y, z, .12, -.075, .735, .25, -.135, .725, .028, .036, .05);
+    d = addC(d, ax, y, z, .25, -.135, .725, .39, -.07, .62, .036, .02, .05); // bags
+    d = smax(d, -cap(ax, y, z, .13, -.155, .80, .36, -.17, .70, .008, .008), .05);
+    d = addC(d, x, y, z, 0, .12, .72, 0, -.15, .93, .075, .12, .06);      // nose
+    d = addE(d, x, y + .205, z - .95, .165, .14, .155, .05);
+    d = addE(d, ax - .145, y + .235, z - .84, .085, .08, .11, .035);
+    d = smax(d, -ell(ax - .075, y + .335, z - .90, .042, .055, .06), .03);
+    d = smax(d, -cap(ax, y, z, .20, -.22, .82, .37, -.50, .66, .012, .016), .07); // folds from nose to jowl
+    d = smax(d, -cap(ax, y, z, .37, -.50, .66, .34, -.74, .60, .016, .006), .07);
+    // lips follow the mouth line; the lower one sticks out
+    const my = mouthY(ax), mz = .80 - .95 * ax * ax, s = 1 / sqrt(1 + 6.25 * ax * ax);
+    const lx = max(ax - .29, 0);
+    d = smin(d, sqrt(lx * lx + ((y - my - .052) * s) ** 2 + (z - mz + .035) ** 2) - .046, .035);
+    d = smin(d, sqrt(lx * lx + ((y - my + .072) * s) ** 2 + (z - mz - .012) ** 2) - .066 + .05 * ax, .035);
+    d = smax(d, -max(abs(y - my) * s - slit, ax - .315, .42 - z), .012);
+    d = smax(d, -ell(x, y + .56, z - .50, .25, .11, .20), .03);
+    // frown lines between the brows, then the ones above
+    d = smax(d, -cap(ax, y, z, .045, .12, .80, .06, .36, .74, .008, .004), .04);
+    if (y > .3) { const w = step(.36, .46, y) * step(.95, .75, y) * step(.5, .25, ax); d += w * .0095 * sin(y * 52 + 5 * cos(x * 4.2) + 1.8 * sin(x * 9)) * (.6 + .4 * sin(y * 9 + x * 5)); }
+    if (z > .35 && y > .02 && y < .62) for (const t of TUFTS) d = addC(d, ax, y, z, t[0], t[1], t[2], t[3], t[4], t[5], t[6], t[7], .022);
+  }
+  if (ax > .45 && z < .35) {
+    const c = .94, s = .34, ez = z + .08, ex = (ax - .72) * c + ez * s, e2 = ez * c - (ax - .72) * s;
+    let e = ell(ex, y - .01, e2, .070, .275, .185);
+    e = smin(e, ell(ex + .0, y + .27, e2 - .06, .055, .13, .080), .06);
+    e = smax(e, -ell(ex - .055, y - .03, e2 - .03, .058, .185, .105), .035);
+    e = smin(e, cap(ex, y, e2, .02, .10, .05, .02, -.10, .10, .022, .030), .03);
+    d = smin(d, e, .05);
+  }
+  // weather
+  const n = sin(x * 7.1 + 1.3 * sin(y * 5.3)) * sin(y * 6.7 + 1.1 * sin(z * 6.1)) * sin(z * 7.9 + x * 2.1);
+  return d + .010 * n;
+}
+const grad = (f, x, y, z, e = .004) => { const a = f(x + e, y - e, z - e), b = f(x - e, y - e, z + e), c = f(x - e, y + e, z - e), d = f(x + e, y + e, z + e); return norm([a - b - c + d, c + d - a - b, b + d - a - c]); };
+
+const turned = (u, v, s, o, k) => tap((.82 * u - .57 * v) * s + o, (.57 * u + .82 * v) * s + o, k);
+/* Surface nets, skipping blocks the surface can't reach. Vertex: position, normal, openness. */
+function carve(f, lo, hi, h) {
+  const nx = floor((hi[0] - lo[0]) / h) + 2, ny = floor((hi[1] - lo[1]) / h) + 2, nz = floor((hi[2] - lo[2]) / h) + 2, F = new Float32Array(nx * ny * nz), id = new Int32Array(nx * ny * nz).fill(-1);
+  const at = (i, j, k) => i + nx * (j + ny * k), ev = (i, j, k) => f(lo[0] + i * h, lo[1] + j * h, lo[2] + k * h);
+  const block = (i0, j0, k0, n) => {
+    const c = ev(i0 + n / 2 - .5, j0 + n / 2 - .5, k0 + n / 2 - .5), far = abs(c) > n * h * 1.15;
+    if (!far && n > 4) { const m = n / 2; for (let q = 0; q < 8; q++) block(i0 + (q & 1) * m, j0 + (q >> 1 & 1) * m, k0 + (q >> 2) * m, m); return; }
+    for (let k = k0; k < min(k0 + n, nz); k++) for (let j = j0; j < min(j0 + n, ny); j++) for (let i = i0; i < min(i0 + n, nx); i++) F[at(i, j, k)] = far ? c : ev(i, j, k);
+  };
+  for (let k = 0; k < nz; k += 16) for (let j = 0; j < ny; j += 16) for (let i = 0; i < nx; i += 16) block(i, j, k, 16);
+  const V = [], I = [];
+  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    let m = 0; for (let q = 0; q < 8; q++) if (F[at(i + (q & 1), j + (q >> 1 & 1), k + (q >> 2))] < 0) m |= 1 << q;
+    if (m === 0 || m === 255) continue;
+    let sx = 0, sy = 0, sz = 0, n = 0;
+    for (let a = 0; a < 8; a++) for (const b of [1, 2, 4]) if (!(a & b)) { const c = a | b; if ((m >> a & 1) === (m >> c & 1)) continue;
+      const fa = F[at(i + (a & 1), j + (a >> 1 & 1), k + (a >> 2))], fb = F[at(i + (c & 1), j + (c >> 1 & 1), k + (c >> 2))], t = fa / (fa - fb);
+      sx += (a & 1) + (b === 1 ? t : 0); sy += (a >> 1 & 1) + (b === 2 ? t : 0); sz += (a >> 2) + (b === 4 ? t : 0); n++; }
+    id[at(i, j, k)] = V.length / 7;
+    let x = lo[0] + (i + sx / n) * h, y = lo[1] + (j + sy / n) * h, z = lo[2] + (k + sz / n) * h;
+    const g = grad(f, x, y, z), d = clamp(f(x, y, z), -h, h); x -= g[0] * d; y -= g[1] * d; z -= g[2] * d;
+    let o = 0; for (const [r, w] of [[.04, .4], [.11, .35], [.30, .25]]) o += w * clamp(f(x + g[0] * r, y + g[1] * r, z + g[2] * r) / r);
+    V.push(x, y, z, g[0], g[1], g[2], o);
+  }
+  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+    const a = F[at(i, j, k)] < 0;
+    const quad = (p, q, r, s, flip) => { p = id[p]; q = id[q]; r = id[r]; s = id[s]; if (flip) I.push(p, r, q, p, s, r); else I.push(p, q, r, p, r, s); };
+    if (a !== F[at(i + 1, j, k)] < 0) quad(at(i, j - 1, k - 1), at(i, j, k - 1), at(i, j, k), at(i, j - 1, k), !a);
+    if (a !== F[at(i, j + 1, k)] < 0) quad(at(i - 1, j, k - 1), at(i - 1, j, k), at(i, j, k), at(i, j, k - 1), !a);
+    if (a !== F[at(i, j, k + 1)] < 0) quad(at(i - 1, j - 1, k), at(i, j - 1, k), at(i, j, k), at(i - 1, j, k), !a);
+  }
+  // the four slow noises of stone(), baked here because the fragment shader can't afford them
+  const n = V.length / 7, v = new Float32Array(n * 11);
+  for (let i = 0; i < n; i++) { const o = i * 7, [x, y, z, a, b, c] = V.slice(o, o + 6); let wx = abs(a) ** 5, wy = abs(b) ** 5, wz = abs(c) ** 5; const w = wx + wy + wz; wx /= w; wy /= w; wz /= w;
+    const tri = (d, s, k) => wx * turned(z + d, y + d, s, 0, k) + wy * turned(x + d, z + d, s, .37, k) + wz * turned(x + d, y + d, s, .71, k);
+    v.set(V.slice(o, o + 7), i * 11); v.set([tri(0, .55, 2), [0, .012, .024, .036].reduce((t, e) => t + tri(e, .55, 3) / 4, 0), tri(1.7, .8, 2), tri(3.1, 1.9, 3)], i * 11 + 7); }
+  return { v, i: new Uint32Array(I) };
+}
+
+/* ── gl ── */
+const canvas = document.getElementById('c');
+const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+if (!gl) { document.getElementById('hint').textContent = 'He needs WebGL 2, and this browser won’t give it to him.'; document.getElementById('hint').className = 'on'; throw Error('no webgl2'); }
+gl.getExtension('EXT_color_buffer_float'); gl.getExtension('OES_texture_float_linear');
+const HEADER = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2D; precision highp sampler2DShadow;
+#define TAU 6.28318530718
+#define sat(x) clamp(x,0.,1.)
+#define sq(x) ((x)*(x))
+`;
+function program(vs, fs) {
+  const p = gl.createProgram(), sh = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([t, s]) => { const o = gl.createShader(t); gl.shaderSource(o, HEADER + s); gl.compileShader(o); gl.attachShader(p, o); return [o, s]; });
+  gl.linkProgram(p); let U = null;
+  const ready = () => {
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(sh.map(([o, s]) => gl.getShaderInfoLog(o)).join('\n') + gl.getProgramInfoLog(p) + '\n' + vs.slice(0, 200));
+    U = {}; let unit = 0;
+    for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const a = gl.getActiveUniform(p, i), l = gl.getUniformLocation(p, a.name), n = a.name.replace('[0]', '');
+      U[n] = { [gl.FLOAT]: v => a.size > 1 ? gl.uniform1fv(l, v) : gl.uniform1f(l, v), [gl.INT]: v => gl.uniform1i(l, v), [gl.FLOAT_VEC2]: v => gl.uniform2fv(l, v), [gl.FLOAT_VEC3]: v => gl.uniform3fv(l, v), [gl.FLOAT_VEC4]: v => gl.uniform4fv(l, v),
+        [gl.FLOAT_MAT3]: v => gl.uniformMatrix3fv(l, false, v), [gl.FLOAT_MAT4]: v => gl.uniformMatrix4fv(l, false, v) }[a.type];
+      if (!U[n]) { const k = unit++; U[n] = t => { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(l, k); }; } }
+  };
+  return (...sets) => { gl.useProgram(p); if (!U) ready(); for (const s of sets) for (const k in s) if (U[k]) U[k](s[k]); };
+}
+function texture(w, h, ifmt, fmt, type, data = null, { filter = gl.LINEAR, wrap = gl.CLAMP_TO_EDGE, mip = false } = {}) {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  if (data) { gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, h, 0, fmt, type, data); if (mip) gl.generateMipmap(gl.TEXTURE_2D); } else gl.texStorage2D(gl.TEXTURE_2D, 1, ifmt, w, h);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : filter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap); return t;
+}
+const target = (w, h, ifmt, fmt, type, o) => { const tex = texture(w, h, ifmt, fmt, type, null, o), fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0); return { tex, fb, w, h }; };
+const buffer = (data, usage = gl.STATIC_DRAW, bind = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(bind, b); gl.bufferData(bind, data, usage); return b; };
+// attrs: [buffer, location, size, stride, offset, divisor]
+function layout(attrs, index) {
+  const a = gl.createVertexArray(); gl.bindVertexArray(a);
+  for (const [b, loc, n, stride, off, div] of attrs) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, stride * 4, off * 4); if (div) gl.vertexAttribDivisor(loc, div); }
+  if (index) gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, index); gl.bindVertexArray(null); return a;
+}
+const empty = gl.createVertexArray(), full = () => { gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+const TRI = `out vec2 uv; void main(){ uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(uv*2.-1.,0,1); }`;
+
+// Tiling noise: slope x, slope y, height, and a second height.
+const NOISE = (() => {
+  const N = 512, h = [new Float32Array(N * N), new Float32Array(N * N)];
+  h.forEach((H, c) => { let amp = .5; for (let per = 4; per <= 256; per *= 2, amp *= .55) { const r = rng(per * 7 + c * 1000 + 3), g = Float32Array.from({ length: per * per }, r), s = per / N;
+    for (let y = 0; y < N; y++) { const v = y * s, j = floor(v), fy = v - j, wy = fy * fy * fy * (fy * (fy * 6 - 15) + 10), a = j * per, b = (j + 1) % per * per;
+      for (let x = 0; x < N; x++) { const u = x * s, i = floor(u), fx = u - i, wx = fx * fx * fx * (fx * (fx * 6 - 15) + 10), i1 = (i + 1) % per; H[x + y * N] += amp * mix(mix(g[a + i], g[a + i1], wx), mix(g[b + i], g[b + i1], wx), wy); } } } });
+  const o = new Float32Array(N * N * 4), [A, B] = h;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = x + y * N; o[i * 4] = (A[(x + 1) % N + y * N] - A[(x + N - 1) % N + y * N]) * 32; o[i * 4 + 1] = (A[x + (y + 1) % N * N] - A[x + (y + N - 1) % N * N]) * 32; o[i * 4 + 2] = A[i] / 1.1; o[i * 4 + 3] = B[i] / 1.1; }
+  return { tex: texture(N, N, gl.RGBA16F, gl.RGBA, gl.FLOAT, o, { wrap: gl.REPEAT, mip: true }), o, N };
+})();
+const tap = (u, v, k) => { const { o, N } = NOISE; u = (u - floor(u)) * N; v = (v - floor(v)) * N; const i = floor(u), j = floor(v), f = u - i, g = v - j, a = i % N, b = (i + 1) % N, c = j % N * N, d = (j + 1) % N * N; return mix(mix(o[(a + c) * 4 + k], o[(b + c) * 4 + k], f), mix(o[(a + d) * 4 + k], o[(b + d) * 4 + k], f), g); };
+
+/* ── shaders ── */
+// Every surface that belongs to a head passes through pose(): stone, lids, vines, leaves.
+const POSE = `
+uniform vec4 uBrow;   // left, right, knit, squint
+uniform vec4 uMouth;  // jaw, smile, pucker, puff
+uniform mat3 uHead; uniform vec4 uAt; uniform vec2 uYaw;
+float mouthY(float ax){ return -.495-1.25*ax*ax; }
+vec3 face(vec3 p){
+  float ax=abs(p.x), s=p.x<0.?-1.:1., front=smoothstep(.1,.45,p.z);
+  float b=mix(uBrow.x,uBrow.y,smoothstep(-.09,.09,p.x));
+  float wb=exp(-sq((p.y-.26)/.17))*smoothstep(.25,.55,p.z)*smoothstep(.72,.35,ax);
+  p.y+=b*.13*wb; p.z+=b*.02*wb;
+  p.x-=s*uBrow.z*.045*exp(-sq((ax-.13)/.10))*wb; p.y-=uBrow.z*.06*exp(-sq(ax/.22))*wb; p.z+=uBrow.z*.03*exp(-sq(ax/.2))*wb;
+  float ck=exp(-sq((ax-.33)/.17)-sq((p.y+.12)/.13))*front; p.y+=(uBrow.w*.06+uMouth.y*.05)*ck; p.z+=(uBrow.w*.02+uMouth.y*.045)*ck;
+  float wm=exp(-sq(ax/.30)-sq((p.y+.53)/.20))*front;
+  float d=p.y-mouthY(ax);
+  float wc=exp(-sq((ax-.34)/.17)-sq((p.y+.60)/.17))*front;
+  p+=uMouth.y*wc*vec3(s*.055,.17,-.01);
+  float soft=mix(.010,.34,smoothstep(.20,.60,ax)), wj=smoothstep(soft,-soft,d)*smoothstep(-.45,.25,p.z)*smoothstep(-1.45,-.95,p.y);
+  float a=(uMouth.x*.42-.050)*wj, c=cos(a), sn=sin(a); vec2 q=p.yz-vec2(-.12,-.05); p.yz=vec2(-.12,-.05)+vec2(c*q.x-sn*q.y, sn*q.x+c*q.y);
+  p.y+=uMouth.x*.03*wm*(1.-wj);
+  p.x*=1.-.42*uMouth.z*wm; p.z+=.10*uMouth.z*wm;
+  float pf=exp(-sq((ax-.40)/.20)-sq((p.y+.42)/.22))*front; p+=uMouth.w*pf*vec3(s*.12,.02,.07);
+  return p;
+}
+vec3 turn(vec3 p){ float w=smoothstep(-1.5,-.75,p.y); vec3 c=vec3(0,-.95,-.2); return mix(p, uHead*(p-c)+c, w); }
+vec3 place(vec3 p){ p.xz=vec2(uYaw.x*p.x+uYaw.y*p.z, -uYaw.y*p.x+uYaw.x*p.z); return p*uAt.w+uAt.xyz; }
+vec3 aim(vec3 n){ n=uHead*n; n.xz=vec2(uYaw.x*n.x+uYaw.y*n.z, -uYaw.y*n.x+uYaw.x*n.z); return n; }
+vec3 pose(vec3 p){ return place(turn(face(p))); }
+`;
+const LIGHT = `
+uniform vec3 uSun, uSunCol, uSkyCol, uFogCol, uEye, uRim, uBackCol;
+const vec3 BACK=vec3(0,.19,-.98); uniform mat4 uShadowM; uniform sampler2DShadow tShadow; uniform sampler2D tNoise; uniform float uTime, uGlow;
+float shade(vec3 p, vec3 n){
+  vec4 s=uShadowM*vec4(p+n*.012,1); vec3 q=s.xyz*.5+.5; if(any(greaterThan(abs(q-.5),vec3(.499)))) return 1.;
+  q.z-=.0014; vec2 e=vec2(1.7/2048.,0); float a=0.;
+  a+=texture(tShadow,q+vec3( .5,1.3,0)*e.xxx)+texture(tShadow,q+vec3(-1.3,.5,0)*e.xxx)+texture(tShadow,q+vec3(-.5,-1.3,0)*e.xxx)+texture(tShadow,q+vec3(1.3,-.5,0)*e.xxx);
+  return a*.25; }
+vec3 ambient(vec3 n){ return mix(uFogCol*.85,uSkyCol,smoothstep(-.6,.8,n.y)); }
+`;
+const HEAD_VS = `${POSE}
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in float aO; layout(location=3) in vec4 aQ;
+uniform mat4 uVP; uniform float uFar; out vec3 vR,vW,vN,vRN; out float vO; out vec4 vQ;
+void main(){
+  vec3 t=normalize(abs(aN.y)<.9?cross(aN,vec3(0,1,0)):cross(aN,vec3(1,0,0))), b=cross(aN,t);
+  vec3 p=turn(face(aP)), n=uFar>.5?uHead*aN:cross(turn(face(aP+t*.006))-p, turn(face(aP+b*.006))-p);
+  if(uFar<.5) n=normalize(n)*sign(dot(cross(t,b),aN)); n.xz=vec2(uYaw.x*n.x+uYaw.y*n.z, -uYaw.y*n.x+uYaw.x*n.z);
+  vQ=aQ; vR=aP; vRN=aN; vO=aO; vN=n; vW=place(p); gl_Position=uVP*vec4(vW,1);
+}`;
+const STONE_NOISE = `
+const mat2 TW=mat2(.82,.57,-.57,.82);
+vec4 tri(vec3 p, vec3 w, float s){ return texture(tNoise,TW*p.zy*s)*w.x+texture(tNoise,TW*p.xz*s+.37)*w.y+texture(tNoise,TW*p.xy*s+.71)*w.z; }
+vec3 triN(vec3 p, vec3 w, float s){ vec2 a=texture(tNoise,TW*p.zy*s).xy*TW, b=texture(tNoise,TW*p.xz*s+.37).xy*TW, c=texture(tNoise,TW*p.xy*s+.71).xy*TW; return vec3(0,a.y,a.x)*w.x+vec3(b.x,0,b.y)*w.y+vec3(c.x,c.y,0)*w.z; }
+vec4 slow(vec3 r, vec3 rn){ vec3 w=pow(abs(rn),vec3(5)); w/=w.x+w.y+w.z; return vec4(tri(r,w,.55).zw,tri(r+1.7,w,.8).z,tri(r+3.1,w,1.9).w); }
+`;
+const STONE = `${STONE_NOISE}
+vec3 stone(vec3 r, vec3 rn, vec3 n, vec3 wpos, float open, mat3 toW, vec4 q){
+  vec3 w=pow(abs(rn),vec3(5)); w/=w.x+w.y+w.z;
+  vec4 b=tri(r,w,2.3), c=tri(r,w,7.3);
+  float strat=r.y*5.+q.x*2.2+b.z*.35, band=texture(tNoise,vec2(strat*.11,.3)).w, fine=texture(tNoise,vec2(strat*.8,.7)).z;
+  vec3 alb=mix(vec3(.19,.185,.185),vec3(.35,.32,.285),smoothstep(.36,.66,band)); alb=mix(alb,vec3(.34,.235,.17),.42*smoothstep(.46,.76,q.y+.2*(b.z-.5))); alb*=.42+.62*fine+.45*b.w+.35*(c.z-.4);
+  // rain has run down him for a long time
+  float drip=texture(tNoise,vec2(r.x*1.9+r.z*.9+q.x*.35,r.y*.12+q.w*.05)).z; alb*=mix(1.,.40,smoothstep(.48,.70,drip+.30*(c.z-.5))*smoothstep(.1,.6,1.-abs(rn.y))*smoothstep(.62,.15,r.y));
+  alb*=mix(.30,1.,smoothstep(.10,.70,open));
+  float lich=smoothstep(.55,.70,b.w+.14*rn.y+.42*(c.w-.5)); alb=mix(alb,vec3(.33,.355,.27),.38*lich*smoothstep(-.3,.4,rn.y));
+  float gold=smoothstep(.68,.73,q.w+.34*(c.z-.5)); alb=mix(alb,vec3(.52,.27,.05),.6*gold);
+  float cw=max(fwidth(q.y),.0012), crack=(1.-smoothstep(.0,.0035+cw,abs(q.y-.5+.012*(c.w-.5))))*smoothstep(.50,.58,q.z)*smoothstep(.2,.6,open); alb*=1.-.8*crack;
+  float pit=smoothstep(.37,.30,c.w)*smoothstep(.45,.6,b.z); alb*=1.-.45*pit;
+  vec3 g=triN(r,w,2.3)*.11+triN(r,w,7.3)*.16; n=normalize(n-toW*(g-rn*dot(g,rn)));
+  float ao=mix(.18,1.,open)*(1.-.6*crack)*(1.-.3*pit), sh=shade(wpos,n), nl=max(dot(n,uSun),0.);
+  vec3 v=normalize(uEye-wpos); float nv=max(dot(n,v),0.);
+  vec3 col=alb*(uSunCol*nl*sh + ambient(n)*1.5*ao + uRim*ao*(max(dot(n,normalize(vec3(.75,.25,-.55))),0.)+.35*pow(1.-nv,3.))+uBackCol*ao*(1.3*max(dot(n,BACK),0.)+.55*pow(1.-nv,4.)));
+  vec3 hv=normalize(uSun+v); col+=uSunCol*sh*nl*.03*pow(max(dot(n,hv),0.),18.)*(1.-lich);
+  return col; }
+`;
+const HEADD_VS = `${POSE} layout(location=0) in vec3 aP; uniform mat4 uVP; void main(){ gl_Position=uVP*vec4(pose(aP),1); }`;
+const HEAD_FS = `${LIGHT}${STONE} uniform mat3 uHead; uniform vec2 uYaw; in vec3 vR,vW,vN,vRN; in float vO; in vec4 vQ; out vec4 o;
+void main(){ mat3 Y=mat3(uYaw.x,0,-uYaw.y,0,1,0,uYaw.y,0,uYaw.x); o=vec4(stone(vR,normalize(vRN),normalize(vN),vW,vO,Y*uHead,vQ),1); }`;
+
+// Eyes: a carved ball and two stone lids that turn about it like shutters.
+const EYE_C = [.25, .03, .565], EYE_R = .135;
+const LID_VS = `${POSE} uniform sampler2D tNoise; ${STONE_NOISE}
+layout(location=0) in vec2 aQ; uniform mat4 uVP; uniform vec4 uLid; // edge angle, side, upper(1)/lower(-1), tilt
+out vec3 vR,vW,vN,vRN; out float vO; out vec4 vQ;
+vec3 at(vec2 q){ // q.x across, q.y from the edge back into the head
+  float u=(q.x*2.-1.)*1.42, bow=uLid.z>0.?.0:.0, a=uLid.x+uLid.z*(q.y*2.4)+bow; float r=${(EYE_R + .020).toFixed(3)}+.012*exp(-sq((q.y-.05)/.05))-.02*smoothstep(.02,.0,q.y);
+  vec3 p=vec3(sin(u),cos(u)*sin(a),cos(u)*cos(a))*r; float t=uLid.w*uLid.y; p.xy=mat2(cos(t),sin(t),-sin(t),cos(t))*p.xy; return p; }
+void main(){ vec3 c=vec3(${EYE_C[0]}*uLid.y,${EYE_C[1]},${EYE_C[2]}), p=at(aQ); vec2 e=vec2(.01,0);
+  vec3 n=normalize(cross(at(aQ+e)-p,at(aQ+e.yx)-p)); if(dot(n,p)<0.) n=-n;
+  vR=c+p; vRN=n; vQ=slow(vR,n); vO=mix(1.,.35,smoothstep(.0,.45,aQ.y))*mix(1.,.55,smoothstep(.6,1.,abs(aQ.x*2.-1.))); vN=aim(n); vW=place(turn(c+p)); gl_Position=uVP*vec4(vW,1); }`;
+const EYE_VS = `${POSE}
+layout(location=0) in vec2 aQ; uniform mat4 uVP; uniform float uSide; uniform mat3 uLook; out vec3 vR,vW,vN,vL; 
+void main(){ float a=aQ.x*TAU, b=aQ.y*TAU*.5; vec3 n=vec3(cos(a)*sin(b),sin(a)*sin(b),cos(b)); vL=n; n=uLook*n; vec3 c=vec3(${EYE_C[0]}*uSide,${EYE_C[1]},${EYE_C[2]});
+  vR=c+n*${EYE_R}; vN=aim(n); vW=place(turn(vR)); gl_Position=uVP*vec4(vW,1); }`;
+const EYE_FS = `${LIGHT}${STONE} uniform mat3 uHead,uLook; uniform vec2 uYaw; uniform float uAwake; in vec3 vR,vW,vN,vL; out vec4 o;
+void main(){ mat3 Y=mat3(uYaw.x,0,-uYaw.y,0,1,0,uYaw.y,0,uYaw.x); vec3 l=normalize(vL); float r=acos(clamp(l.z,-1.,1.)); vec2 d=l.xy/max(length(l.xy),1e-4);
+  // iris cut as a ring, pupil as a hole that keeps a chip of stone for a highlight
+  float ring=exp(-sq((r-.62)/.05)), hole=smoothstep(.30,.24,r)*smoothstep(.07,.10,length(l.xy-vec2(-.085,.10)));
+  vec3 g=vec3(d,0)*((r-.62)/.05*ring*-.55+smoothstep(.36,.28,r)*smoothstep(.16,.26,r)*-.9);
+  vec3 rn=normalize(l+g*.6), n=normalize(Y*uHead*uLook*rn);
+  vec3 c=stone(vR*1.3,normalize(uLook*l),n,vW,.82-.55*ring*.6,Y*uHead,slow(vR*1.3,normalize(uLook*l)))*1.25; c*=1.-.93*hole; c*=1.-.35*ring;
+  c+=uGlow*vec3(1.,.62,.2)*(hole*1.6+ring*.5); o=vec4(c,1); }`;
+/* Kudzu. Everything on a vine carries the beat it was born on, and light runs along the vine by comparing that with now:
+   a node lights up when it is born and again every LOOP beats, which is also when its bud sounds. */
+const LOOP = 8;
+const PLANT = `${POSE}
+uniform mat4 uVP; uniform float uBeat,uTime,uClap,uWind,uSpb; uniform vec3 uGust,uGustDir; uniform float uFull;
+vec3 h3(float n){ return fract(sin(vec3(n,n+1.7,n+3.1)*vec3(127.1,311.7,74.7))*43758.5453); }
+float pulse(float birth){ float a=uBeat-birth; return a<0.?0.:exp(-mod(a,${LOOP}.)*3.2); }
+mat3 rot(vec3 a,float t){ float c=cos(t),s=sin(t),k=1.-c; return mat3(a.x*a.x*k+c,a.x*a.y*k+a.z*s,a.x*a.z*k-a.y*s,a.x*a.y*k-a.z*s,a.y*a.y*k+c,a.y*a.z*k+a.x*s,a.x*a.z*k+a.y*s,a.y*a.z*k-a.x*s,a.z*a.z*k+c); }
+// swing of a strand that hangs free, h below the place it let go
+vec3 sway(vec3 p,float h){ float t=uTime*.9; return vec3(sin(t+p.x*3.+h*2.)*.10+sin(t*2.3+p.z*5.)*.03,0,cos(t*.8+p.x*4.)*.07)*h*(.5+uWind); }
+// flight of something that has come loose, t seconds ago
+vec3 fly(vec3 p,vec3 r,float t){ vec3 v=(uGustDir*(.8+1.6*r.x)+normalize(p-uGust+1e-3)*(1.2+1.6*r.y))*(.6+.8*r.z); float k=1.-exp(-t*1.1); return v*k*1.1+vec3(sin(t*2.1+r.x*9.)*.12*t,-.16*t*t*(1.-.3*r.y)*.8,sin(t*1.7+r.z*9.)*.10*t); }
+`;
+const LEAF_VS = `${PLANT} uniform vec3 uSun; uniform float uFar; out float vFar,vBack;
+layout(location=0) in vec3 aV; // across, along, which leaflet
+layout(location=1) in vec4 a0; layout(location=2) in vec4 a1; layout(location=3) in vec4 a2; layout(location=4) in vec4 a3;
+out vec3 vW,vN; out vec2 vL; out vec4 vC; // vC: hue, openness, glow, youth
+void main(){
+  float age=uBeat-a0.w, rnd=a2.w, die=a3.x, hang=a3.y; vec3 r=h3(rnd*917.);
+  float open=smoothstep(0.,1.1,age), spring=1.+.35*exp(-age*2.2)*sin(age*7.)*step(0.,age), grown=mix(.55,1.,smoothstep(0.,9.,age));
+  float loose=max(uBeat-die,0.)*uSpb, size=a1.w*grown*open*spring*(1.-smoothstep(3.,5.,loose));
+  if(age<=0.||size<=0.){ gl_Position=vec4(2,2,2,1); return; }
+  float pu=pulse(a0.w);
+  vec3 n0=normalize(a1.xyz), T=normalize(a2.xyz), N=normalize(n0-T*dot(n0,T)), B=cross(T,N);
+  // flutter about the stalk
+  float w=uTime*(1.6+r.x)+rnd*40., gust=texture(tNoiseV,a0.xy*.22+vec2(uTime*.05,0)).z; float fl=(sin(w)*.5+sin(w*2.7+1.)*.3)*(.10+.55*uWind*gust)+pu*.30;
+  mat3 fr=rot(B,-.25+fl*.7)*rot(T,fl*.6*(r.y-.5)*2.); 
+  float id=aV.z, L=id<.5?1.:.80, side=id<.5?0.:(id<1.5?1.:-1.);
+  float fold=mix(1.35,.16+.10*r.y,open)+pu*.25, lat=abs(aV.x);
+  vec3 q=vec3(aV.x*cos(fold),aV.y,lat*sin(fold))*L; float dr=(.45+.5*r.z)*aV.y*aV.y; q.z-=dr*.35*L; 
+  vec3 nn=vec3(-sign(aV.x)*sin(fold)*step(.001,lat),.7*(.45+.5*r.z)*aV.y,cos(fold)); 
+  if(side!=0.){ // the two side leaflets are the hands
+    float an=side*1.08; mat2 m=mat2(cos(an),-sin(an),sin(an),cos(an)); q.xy=m*q.xy; nn.xy=m*nn.xy;
+    float beatHz=4.2+1.6*r.x, c=uClap*pow(.5+.5*sin(uTime*beatHz*TAU+r.y*TAU),1.6)*1.42+pu*.45+(1.-open)*1.2; float cs=cos(c),sn=sin(c)*side; mat3 k=mat3(cs,0,sn, 0,1,0, -sn,0,cs); q=k*q; nn=k*nn; }
+  else q.y+=.34;
+  q.y+=.22; q*=size; mat3 F=mat3(B,T,N); vec3 lift=n0*(.012+.55*r.x*a1.w)*open;
+  vec3 off=F*(fr*q)+lift; vec3 nw=F*(fr*nn);
+  if(loose>0.){ mat3 tu=rot(normalize(r-.5),loose*(3.+5.*r.x)); off=tu*off; nw=tu*nw; }
+  vBack=smoothstep(-.45,.30,dot(aim(n0),vec3(0,.19,-.98))+.35*n0.y); vFar=mix(1.,smoothstep(-.20,.40,dot(aim(n0),uSun)),uFar); vec3 base=a0.xyz; vec3 wp=turn(face(base)+sway(base,hang)+off); if(loose>0.) wp+=fly(base,r,loose);
+  vW=place(wp); vN=aim(nw); vL=aV.xy; vC=vec4(r.y,a3.z*(.50+.50*r.x),pu*(1.-step(.001,loose)),1.-smoothstep(0.,10.,age)); gl_Position=uVP*vec4(vW,1);
+}`.replace('uniform mat4 uVP;', 'uniform mat4 uVP; uniform sampler2D tNoiseV;');
+const LEAF_FS = `${LIGHT} in float vFar,vBack; in vec3 vW,vN; in vec2 vL; in vec4 vC; out vec4 o;
+void main(){
+  vec3 n=normalize(vN), v=normalize(uEye-vW); float facing=dot(n,v)<0.?-1.:1.; vec3 nf=n*facing;
+  float u=abs(vL.x), mid=smoothstep(.030,.0,u), px=fwidth(vL.y*7.)*1.2, ve=abs(fract(vL.y*6.5-u*4.2)-.5), vein=max(mid,(1.-smoothstep(.0,.10+px,ve))*.55*smoothstep(.9,.3,px));
+  vec3 deep=mix(vec3(.045,.125,.030),vec3(.085,.180,.028),vC.x), young=vec3(.23,.27,.045), alb=mix(deep,young,vC.w*.75); alb=mix(alb,alb*1.6+vec3(.015,.02,.005),vein*.5); if(facing<0.) alb=mix(alb,vec3(.16,.21,.12),.5);
+  float sh=shade(vW,nf*.6)*vFar, nl=dot(nf,uSun), front=max(nl*.85+.15,0.), back=max(-nl,0.), ao=mix(.30,1.,vC.y);
+  vec3 trans=mix(vec3(.30,.46,.025),vec3(.52,.50,.04),vC.x*.6+vC.w*.4)*(1.-.45*vein);
+  vec3 c=alb*(uSunCol*front*sh+ambient(nf)*1.7*ao)+trans*uSunCol*sh*(back*.75+.10*pow(max(dot(-v,uSun),0.),3.))+trans*ambient(-nf)*.12*ao;
+  c+=(trans*1.5*max(-dot(nf,BACK)*.8+.2,0.)+alb*max(dot(nf,BACK),0.))*uBackCol*vBack*ao;
+  vec3 hv=normalize(uSun+v); float fr=.04+.5*pow(1.-max(dot(nf,v),0.),5.); c+=uSunCol*sh*pow(max(dot(nf,hv),0.),28.)*.16+ambient(reflect(-v,nf))*fr*.35*ao;
+  c+=vC.z*mix(vec3(1.0,.62,.10),vec3(.85,.95,.25),vC.x)*(.35+vein*1.5)*uGlow;
+  o=vec4(c,1); }`;
+// Vines: ribbons that face the viewer and are shaded as if round.
+const STEM_VS = `${PLANT} layout(location=1) in vec4 a0; layout(location=2) in vec4 a1; layout(location=3) in vec4 a2; layout(location=4) in vec4 a3; uniform vec3 uEye,uView;
+out vec3 vW,vN,vS; out float vU; out vec4 vC;
+void main(){ float e=float(gl_VertexID>>1), s=float(gl_VertexID&1)*2.-1.; float b=mix(a0.w,a1.w,e), grow=sat((uBeat-a0.w)/max(a1.w-a0.w,.001)), loose=max(uBeat-a3.x,0.)*uSpb;
+  if(grow<=0.||loose>3.){ gl_Position=vec4(2,2,2,1); return; }
+  vec3 p0=a0.xyz, p1=mix(a0.xyz,a1.xyz,grow); vec3 w0=turn(face(p0)+sway(p0,a3.y)), w1=turn(face(p1)+sway(p1,a3.z)); w0+=vec3(0,-.5,0)*loose*loose*(.4+a2.w); w1+=vec3(0,-.5,0)*loose*loose*(.4+a2.w);
+  w0=place(w0); w1=place(w1); vec3 d=normalize(w1-w0+1e-6), w=mix(w0,w1,e); vec3 view=uView.x>1.5?normalize(uEye-w):uView; vec3 x=normalize(cross(d,view)); float age=uBeat-b, rad=a2.x*(.30+.70*smoothstep(-.2,14.,age))*(1.-smoothstep(1.5,3.,loose))*uAt.w; float pu=pulse(b);
+  rad*=1.+.7*pu; w+=x*s*rad+d*(e*2.-1.)*rad*.4; vW=w; vS=x; vN=normalize(cross(x,d)); vU=s; vC=vec4(a2.y,a2.z,pu,smoothstep(10.,0.,age)); gl_Position=uVP*vec4(w,1); }`;
+const STEM_FS = `${LIGHT} in vec3 vW,vN,vS; in float vU; in vec4 vC; out vec4 o;
+void main(){ vec3 n=normalize(vN*sqrt(max(1.-vU*vU,0.))+vS*vU); float sh=shade(vW,n); vec3 alb=mix(vec3(.16,.12,.075),vec3(.17,.23,.06),vC.w); vec3 c=alb*(uSunCol*max(dot(n,uSun)*.9+.1,0.)*sh+ambient(n)*mix(.35,1.,vC.y)); c+=vC.z*vec3(1.,.66,.16)*2.2*uGlow; o=vec4(c,1); }`;
+// Buds: a crotchet each, oval head on a stalk. When he gives in, each one opens into a spike of blossom.
+const BUD_VS = `${PLANT} layout(location=0) in vec4 aV; layout(location=5) in vec4 aM; layout(location=1) in vec4 a0; layout(location=2) in vec4 a1; layout(location=3) in vec4 a2; layout(location=4) in vec4 a3; uniform float uBloom;
+out vec3 vW,vN; out vec4 vC; out vec2 vL; flat out float vPart;
+void main(){ float age=uBeat-a0.w, loose=max(uBeat-a3.x,0.)*uSpb, open=smoothstep(-.6,.35,age), s=a1.w*open*(1.-smoothstep(2.,4.,loose)); if(s<=0.||age<-.6){ gl_Position=vec4(2,2,2,1); return; }
+  vec3 r=h3(a2.w*517.); float pu=pulse(a0.w), bl=smoothstep(0.,1.,uBloom*1.6-r.x*.6); vec3 up=normalize(a1.xyz), T=normalize(a2.xyz-up*dot(a2.xyz,up)), B=cross(up,T);
+  float part=aM.w, w=uTime*1.7+r.y*20.; vec3 q=aV.xyz, n=aM.xyz;
+  if(part<.5){ q.xy*=1.+pu*.3; }                                                      // stalk
+  else if(part<1.5){ vec3 c=vec3(0,1.,0); q=(q-c)*(1.+.75*pu)*(1.-.85*bl)+c; }        // head
+  else { float k=aV.w; float g=smoothstep(k*.6,k*.6+.4,bl); vec3 c=vec3(0,.30+k*.95,0); q=(q-c)*g*(1.+.25*pu)*(1.-.55*k)+c; if(g<=0.){ gl_Position=vec4(2,2,2,1); return; } }
+  float bend=.35*q.y*q.y*(.6+.5*sin(w)*(.25+uWind)); q.x+=bend*(r.z*.7+.2); q*=s; mat3 F=mat3(B,up,T); vec3 off=F*q; if(loose>0.) off=rot(normalize(r-.5),loose*5.)*off;
+  vec3 wp=turn(face(a0.xyz)+sway(a0.xyz,a3.y)+off); if(loose>0.) wp+=fly(a0.xyz,r,loose); vW=place(wp); vN=aim(F*n); vC=vec4(r.x,a3.z,pu,bl); vL=vec2(aV.w,q.y); vPart=part; gl_Position=uVP*vec4(vW,1); }`;
+const BUD_FS = `${LIGHT} in vec3 vW,vN; in vec4 vC; in vec2 vL; flat in float vPart; out vec4 o;
+void main(){ vec3 n=normalize(vN), v=normalize(uEye-vW); if(vPart>1.5&&dot(n,v)<0.) n=-n; float sh=shade(vW,n); vec3 alb=vPart<.5?vec3(.13,.19,.05):vPart<1.5?mix(vec3(.10,.025,.13),vec3(.20,.03,.17),vC.x):mix(vec3(.50,.10,.62),vec3(.30,.07,.60),vL.x*.8+vC.x*.3); if(vPart>2.5) alb=vec3(.85,.62,.10);
+  float nl=dot(n,uSun); vec3 c=alb*(uSunCol*(max(nl,0.)*.8+.2+(vPart>1.5?max(-nl,0.)*.55:0.))*sh+ambient(n)*mix(.4,1.1,vC.y)); vec3 hv=normalize(uSun+v); if(vPart>.5&&vPart<1.5) c+=uSunCol*sh*.10*pow(max(dot(n,hv),0.),40.);
+  float ed=pow(max(dot(n,v),0.),1.5); c+=vC.z*(vPart<.5?vec3(1.,.50,.08)*.5:vPart<1.5?mix(vec3(1.,.03,.30)*.55,vec3(1.,.27,.02)*1.5,ed):alb*3.)*uGlow; o=vec4(c,1); }`;
+
+const DEPTH_FS = `void main(){}`;
+// Petals on the wind, and birds that would rather be elsewhere. No state: position is a function of time.
+const PETAL_VS = `uniform mat4 uVP; uniform float uTime,uAmount; uniform vec3 uEye; out vec3 vN,vW; out float vK;
+void main(){ float id=float(gl_InstanceID); vec3 r=fract(sin(vec3(id,id+1.7,id+3.1)*vec3(127.1,311.7,74.7))*43758.5453), r2=fract(r*vec3(91.7,57.3,33.1)); if(r2.y>uAmount){ gl_Position=vec4(2,2,2,1); return; }
+  vec3 box=vec3(15.,6.5,15.), p=r*box+vec3(uTime*(.32+.25*r2.x),-uTime*(.20+.16*r2.z),uTime*.12); p+=.35*vec3(sin(uTime*.9+r2.x*20.),.4*sin(uTime*1.3+r2.y*20.),cos(uTime*.8+r2.z*20.)); p=mod(p,box)-vec3(7.5,1.4,9.5);
+  float t=uTime*(1.5+2.*r2.z)+id, c=cos(t), s=sin(t); vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.; vec3 a=normalize(vec3(c,s*.6,.4)), b=normalize(cross(a,vec3(s,.5,c))); float z=.020+.016*r2.x; vW=p+(a*q.x+b*q.y*(.55+.35*q.x)*(1.-.3*step(.5,q.x)))*z*smoothstep(1.,3.5,distance(p,uEye)); vN=cross(a,b); vK=r.x; gl_Position=uVP*vec4(vW,1); }`;
+const PETAL_FS = `uniform vec3 uSunCol,uSkyCol,uSun,uBackCol; in vec3 vN,vW; in float vK; out vec4 o; void main(){ vec3 a=mix(vec3(.42,.07,.52),vec3(.74,.20,.50),vK*vK); o=vec4(a*(uSunCol*(.25+.55*abs(dot(normalize(vN),uSun)))+uSkyCol+uBackCol*.35),1); }`;
+const BIRD_VS = `uniform mat4 uVP; uniform float uTime,uAway; out float vS;
+void main(){ float id=float(gl_InstanceID); vec3 r=fract(sin(vec3(id+7.,id+1.7,id+3.1)*vec3(127.1,311.7,74.7))*43758.5453); float sp=.16+.03*r.x, a=uTime*sp+id*.13+r.y*.9, R=2.7+1.5*r.z+uAway*5., y=1.05+.55*r.x+.22*sin(uTime*.5+id)+uAway*2.2;
+  vec3 c=vec3(cos(a)*R,y,sin(a)*R*.9-.8), f=normalize(vec3(-sin(a),.1*cos(uTime*.5+id),cos(a))), s=normalize(cross(f,vec3(0,1,0))), u=cross(s,f); s=normalize(s+u*.35);
+  float fl=sin(uTime*(8.+2.*r.y)+id*3.)*smoothstep(-.4,.5,sin(uTime*.7+id*2.)); int v=gl_VertexID; float w=v<3?1.:-1.; int k=v%3; vec3 p=k==0?f*.034:k==1?-f*.026:s*w*.085+u*fl*.055-f*.012; vS=float(k)/2.; gl_Position=uVP*vec4(c+p*.8,1); }`;
+const BIRD_FS = `uniform vec3 uSkyCol,uFogCol; in float vS; out vec4 o; void main(){ o=vec4(uSkyCol*.10+uFogCol*.12,1); }`;
+
+const SKY = `
+uniform vec3 uSun,uSunCol,uSkyCol,uFogCol,uEye,uZen,uHor,uHaloDir,uBackCol; uniform float uHalo,uHaloR,uBeat; uniform float uTime,uDay; uniform sampler2D tNoise;
+vec3 sky(vec3 d){
+  float y=max(d.y,0.), mu=max(dot(d,uSun),0.), az=.5+.5*dot(normalize(d.xz+1e-4),normalize(uSun.xz));
+  vec3 c=mix(uHor*mix(.45,1.35,az*az),uZen*1.7,smoothstep(-.02,.21,y)); c=mix(c,uZen,smoothstep(.16,.6,y));
+  c+=uSunCol*(.04*pow(mu,3.)+.08*pow(mu,18.)+.35*pow(mu,240.));
+  vec2 p=d.xz/(d.y+.14); float n=texture(tNoise,p*vec2(.030,.055)+vec2(uTime*.0011,0)).z*.62+texture(tNoise,p*vec2(.07,.19)+vec2(uTime*.002,.4)).w*.30+texture(tNoise,p*vec2(.21,.5)+vec2(uTime*.002,.1)).z*.14;
+  float cl=smoothstep(.50,.80,n)*smoothstep(.02,.22,y); c=mix(c,uHor*.55+uSunCol*(.035+.16*pow(mu,3.)),cl*.75);
+  return c; }
+// His halo: a disc, rays that turn slowly and swell on the beat. far=0 leaves only the glow that hangs in the air.
+vec3 glory(vec3 d,float far){ if(uHalo<=0.) return vec3(0); vec3 x=normalize(cross(uHaloDir,vec3(0,1,0))), u=cross(x,uHaloDir); vec2 q=vec2(dot(d,x),dot(d,u))/max(dot(d,uHaloDir),.05); float r=length(q), a=atan(q.y,q.x)/TAU, b=exp(-fract(uBeat)*2.5);
+  if(far<.5) return uBackCol*uHalo*.13*exp(-r*4.5);
+  float ray=textureLod(tNoise,vec2(a*2.+.5,uTime*.006),2.).z*.6+textureLod(tNoise,vec2(a*7.,.4-uTime*.011),1.).w*.4; ray=smoothstep(.38,.66,ray);
+  return vec3(3.0,1.50,.40)*.86*smoothstep(uHaloR,uHaloR*.965,r)*(.70+.6*smoothstep(.0,uHaloR,r))+uHalo*(vec3(3.0,1.5,.42)*.14*exp(-r*9.)+vec3(2.6,1.05,.36)*(.36*exp(-r*6.)+(.30+.14*b)*ray*exp(-r*2.2))); }`;
+const BACK_FS = `${SKY} in vec2 uv; uniform mat4 uInv; out vec4 o;
+float ridge(float a,float f,float s){ return texture(tNoise,vec2(a*f+s,s*1.7)).z*.65+texture(tNoise,vec2(a*f*3.1+s,s*.7)).w*.25+texture(tNoise,vec2(a*f*11.+s,s*.3)).z*.1; }
+void main(){ vec4 q=uInv*vec4(uv*2.-1.,1,1); vec3 d=normalize(q.xyz/q.w-uEye); vec3 c=sky(d); float a=atan(d.x,-d.z);
+  if(uDay<.6&&d.y>0.){ vec3 g=d*190., i=floor(g), f=fract(g)-.5; vec3 h=fract(sin(vec3(dot(i,vec3(127.1,311.7,74.7)),dot(i,vec3(269.5,183.3,246.1)),dot(i,vec3(113.5,271.9,124.6))))*43758.5453);
+    float st=step(.992,h.x)*smoothstep(.32,.0,length(f-(h-.5)*.4))*(.6+.4*sin(uTime*(2.+5.*h.y)+h.z*40.)); c+=st*vec3(.75,.9,1.2)*1.3*h.y*smoothstep(.55,.0,uDay)*smoothstep(.04,.3,d.y); }
+  for(int i=0;i<3;i++){ float k=float(i), h=(.190-.055*k)*ridge(a,.55+.25*k,k*.31+.13)-.020*(k+.6); float m=smoothstep(-.0012,.0012,h-d.y); vec3 far=sky(normalize(vec3(d.x,.02,d.z))); c=mix(c,mix(far*.80,uSkyCol*.50+uFogCol*.10,.42+.20*k)+uFogCol*.5*smoothstep(.05,-.03,d.y),m); }
+  vec3 g=glory(d,1.); float cover=smoothstep(.0,.03,d.y); o=vec4(c+g*mix(.35,1.,cover),1); }`;
+
+// The sea of mist he stands in, and the haze over everything.
+const MIST_FS = `${SKY} in vec2 uv; uniform sampler2D tDepth; uniform mat4 uInv; uniform vec2 uRes; uniform float uFogY,uFrame; out vec4 o;
+float top(vec2 p,float w){ // w: how far apart the samples are, so distant billows don't sparkle
+  #define N(f) textureLod(tNoise,p*f+uTime*vec2(.0022,.0012)*(f*20.),log2(max(w*f*512.,1.)))
+  return N(.036).z*.56+N(.10).w*.28+N(.29).z*.11+N(.9).w*.05; }
+float dens(vec3 p,float w){ float h=uFogY-1.15+top(p.xz,w)*2.05; return smoothstep(.0,.34,h-p.y); }
+void main(){
+  float z=texture(tDepth,uv).r; vec4 q=uInv*vec4(uv*2.-1.,z*2.-1.,1), f=uInv*vec4(uv*2.-1.,1,1); vec3 e=q.xyz/q.w, d=normalize(f.xyz/f.w-uEye); float L=z<1.?length(e-uEye):120.;
+  float hi=uFogY+.55, lo=uFogY-1.0, t0=d.y<0.?max((hi-uEye.y)/d.y,0.):(uEye.y<hi?0.:1e9), t1=min(L,d.y<0.?(lo-uEye.y)/d.y:L);
+  float mu=max(dot(d,uSun),0.); vec3 lit=uSunCol*(.105+.45*pow(mu,4.))+uBackCol*uHalo*.10*pow(max(dot(d,normalize(uHaloDir-vec3(0,.12,0))),0.),10.), col=vec3(0); float T=1.;
+  if(t0<t1){ float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+uFrame*.618), n=16., dt=(t1-t0)/n;
+    for(float i=0.;i<n;i++){ float t=t0+dt*(i+j); vec3 p=uEye+d*t; float w=t*.014+dt*.5, k=dens(p,w); if(k<.004) continue;
+      vec3 s=p+normalize(vec3(uSun.x,max(uSun.y,.35),uSun.z))*.30; float shd=exp(-2.2*dens(s,w))*.75+.25*exp(-3.*dens(s+vec3(uSun.x,.5,uSun.z)*.5,w)), ab=1.-exp(-k*dt*3.2);
+      vec3 c=uFogCol*mix(.36,1.05,smoothstep(uFogY-.75,uFogY+.30,p.y))+lit*shd*1.5; if(uHalo>.02) c=c*(1.-.30*uHalo)+uBackCol*uHalo*.34*exp(-3.2*dens(p+vec3(0,.16,-.34),w))*smoothstep(-26.,4.,p.z); col+=T*ab*c; T*=1.-ab; if(T<.01) break; } }
+  float hz=1.-exp(-max(L-8.,0.)*.021); if(z<1.||T<.5){ vec3 h=mix(uFogCol*1.1,sky(normalize(vec3(d.x,max(d.y,.03),d.z))),.6)+glory(d,0.); float cover=z<1.?1.:1.-T, hf=1.-exp(-max(min(L,t0<1e8?t0:L)-7.,0.)*.016); col=mix(col,h*(1.-T),z<1.?0.:hf); if(z<1.){ col+=T*hz*h; T*=1.-hz; } }
+  o=vec4(col,T); }`;
+const JOIN_FS = `in vec2 uv; uniform sampler2D tScene,tMist,tDepth; uniform vec2 uMistRes; out vec4 o;
+float lin(float z){ return 1./(1.0001-z); }
+void main(){ vec3 c=texture(tScene,uv).rgb; float z=lin(texture(tDepth,uv).r); vec2 p=uv*uMistRes, i=floor(p)-1.; vec4 s=vec4(0); float w=0.;
+  for(int y=0;y<3;y++) for(int x=0;x<3;x++){ vec2 g=i+vec2(x,y)+.5, d=g-p, t=g/uMistRes; float b=(max(1.5-abs(d.x),0.)*max(1.5-abs(d.y),0.)+1e-3)*(1e-3+exp(-abs(lin(textureLod(tDepth,t,0.).r)/z-1.)*18.)); s+=texelFetch(tMist,ivec2(clamp(g,vec2(0),uMistRes-1.)),0)*b; w+=b; }
+  s/=w; o=vec4(c*s.a+s.rgb,1); }`;
+const DOWN_FS = `in vec2 uv; uniform sampler2D t; uniform vec2 uPx; uniform float uFirst; out vec4 o; vec3 f(vec2 d){ vec3 c=texture(t,uv+d*uPx).rgb; return uFirst>0.?c/(1.+max(c.r,max(c.g,c.b))*.12):c; }
+void main(){ o=vec4((f(vec2(-1,-1))+f(vec2(1,-1))+f(vec2(-1,1))+f(vec2(1,1)))*.125+(f(vec2(0))*2.+f(vec2(2,0))*.5+f(vec2(-2,0))*.5+f(vec2(0,2))*.5+f(vec2(0,-2))*.5)*.125,1); }`;
+const UP_FS = `in vec2 uv; uniform sampler2D t; uniform vec2 uPx; uniform float uK; out vec4 o;
+void main(){ vec3 c=texture(t,uv).rgb*4.; for(int i=0;i<4;i++){ vec2 a=vec2(i&1,i>>1)*2.-1.; c+=texture(t,uv+a*uPx).rgb; c+=2.*texture(t,uv+(i<2?vec2(a.x,0):vec2(0,a.x))*uPx).rgb; } o=vec4(c/16.*uK,1); }`;
+const FINAL_FS = `in vec2 uv; uniform sampler2D t,tBloom; uniform float uTime,uExp,uAsp; out vec4 o;
+vec3 aces(vec3 x){ x=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*x; x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081); return mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*x; }
+void main(){ vec3 c=mix(texture(t,uv).rgb,texture(tBloom,uv).rgb,.13); vec2 q=(uv-.5)*vec2(min(uAsp,1.4),1.); c*=1.-.55*smoothstep(.25,1.,length(q)*1.25);
+  c=aces(c*uExp*1.7); c=pow(sat(c),vec3(1./2.2)); c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.13); c=mix(c,c*c*(3.-2.*c),.22); uvec2 g=uvec2(gl_FragCoord.xy); uint h=g.x*1597334677u^g.y*3812015801u^uint(uTime*60.)*2798796415u; h=(h^(h>>15))*2246822519u; h^=h>>13; o=vec4(c+(float(h>>8)/16777216.-.5)*.016,1); }`;
+
+/* ── growth ── */
+const LEAVES = 20000, STEMS = 26000, BUDS = 2600;
+const store = (n, k) => { const data = new Float32Array(n * k), buf = buffer(data, gl.DYNAMIC_DRAW); return { data, buf, k, n: 0, cap: n, from: 0, dirty: false,
+  push(...v) { if (this.n >= this.cap) return -1; this.data.set(v, this.n * k); return this.n++; },
+  // send only what is new, or everything after an edit
+  sync() { if (this.dirty) this.from = 0; if (this.n > this.from) { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferSubData(gl.ARRAY_BUFFER, this.from * k * 4, this.data, this.from * k, (this.n - this.from) * k); } this.from = this.n; this.dirty = false; },
+  clear() { this.n = this.from = 0; },
+  // highest first, and how many are above a height
+  sort() { const rows = Array.from({ length: this.n }, (_, i) => data.slice(i * k, i * k + k)).sort((a, b) => b[1] - a[1]); rows.forEach((q, i) => data.set(q, i * k)); this.dirty = true; },
+  above(y) { let a = 0, b = this.n; while (a < b) { const m = a + b >> 1; data[m * k + 1] >= y ? a = m + 1 : b = m; } return a; } }; };
+const FOREVER = 1e6, REACH = .022;
+const surface = (p, off = 0) => { for (let i = 0; i < 3; i++) { const d = head(p[0], p[1], p[2]) - off; if (abs(d) < .001) break; p = add(p, grad(head, p[0], p[1], p[2], .006), -clamp(d, -.05, .05)); } return p; };
+// Eyes, eyebrows and mouth stay clear, so that he can keep disapproving. Positive inside; the vine is pushed down the slope.
+const shy = (x, y, z, drawn = false) => { if (z < .3) return 0; const ax = abs(x), e = 1 - hypot((ax - .25) / .235, (y - .035) / .155), m = 1 - hypot(max(ax - .16, 0) / .24, (y - mouthY(ax) + .01) / .175); const w = z > .38 && !drawn ? 1 - hypot(max(abs(ax - .33) - .20, 0) / .10, (y - .185 - .28 * (ax - .1)) / .085) : 0; return max(e, m, w, 0); };
+const slope = ([x, y, z], e, drawn) => [shy(x + e, y, z, drawn) - shy(x - e, y, z, drawn), shy(x, y + e, z, drawn) - shy(x, y - e, z, drawn), 0];
+class Patch { // the vines on one head
+  constructor(seed, small = 1) {
+    this.r = rng(seed); this.small = small; this.most = 46; this.leaves = store(small < 1 ? 5200 : LEAVES, 16); this.stems = store(small < 1 ? 1 : STEMS, 16); this.buds = store(small < 1 ? 700 : BUDS, 16); this.tips = []; this.cells = new Map(); this.covered = 0; this.id = 0; }
+  cell(p) { return floor(p[0] * 11 + 40) + 100 * floor(p[1] * 11 + 40) + 10000 * floor(p[2] * 11 + 40); }
+  crowd(p) { return this.cells.get(this.cell(p)) || 0; }
+  sprout(p, dir, beat, opt = {}) { p = surface(p, .008); const n = grad(head, ...p, .02); let d = add(dir, n, -dot(dir, n)); d = norm(hypot(...d) < .01 ? cross(n, [0, 0, 1]) : d);
+    const t = { p, d, n, beat, step: 0, side: this.r() < .5 ? 1 : -1, wind: this.r() * 9, rad: .0105, life: 60, lead: false, free: 0, id: this.id++, off: 0, ...opt }; this.tips.push(t); return t; }
+  // Take one step along the stone and leave stem, leaf and perhaps a side shoot behind.
+  creep(t, want, b0, b1) {
+    const r = this.r; let { p, d, n } = t, q, m;
+    if (t.free) { q = add(p, [.004 * sin(t.wind + t.step), -REACH * 1.15, .003 * cos(t.step * .7)]); m = norm([n[0], .15, n[2]]); t.free += REACH; if (q[1] < -1.5 || t.free > t.drop) return t.life = 0; }
+    else {
+      t.wind += (r() - .5) * .9; const s = cross(n, d); let turn = sin(t.wind) * .20;
+      if (want) d = add(d, want, .55);
+      else { const L = this.crowd(add(add(p, d, .12), s, .09)), Q = this.crowd(add(add(p, d, .12), s, -.09)); turn += clamp((Q - L) * .10, -.4, .4); d = add(d, [0, 1, 0], p[1] < -.6 ? .30 : .03); }
+      d = add(d, s, turn);
+      const e = .03, k = shy(...p, t.lead), g = slope(p, e, t.lead); if (k > 0 || g[0] || g[1]) d = add(d, norm(g), -(.6 + k * 6));
+      d = norm(add(d, n, -dot(d, n))); q = surface(add(p, d, REACH), .008 + .004 * min(this.crowd(p), 6)); m = grad(head, ...q, .02); m = norm(add(n, m, .6));
+      if (q[1] < -1.35 && d[1] < 0) d = [d[0], -d[1], d[2]];
+      // under a chin, a brow or an earlobe it may let go and hang
+      if (!t.lead && m[1] < -.45 && q[1] > -1.05 && r() < .20 && !(q[2] > .25 && q[1] > -.78 && abs(q[0]) < .5)) { t.free = REACH; t.drop = .12 + r() * (q[1] < -.6 ? .75 : .30); t.life = 99; }
+    }
+    const was = t.free ? max(t.free - REACH, 0) : 0, rad = t.rad * (t.free ? .55 : 1);
+    this.stems.push(...p, b0, ...q, b1, rad, r(), .8, r(), FOREVER, was, t.free, 0);
+    t.p = q; t.n = m; t.d = norm(add(q, p, -1)); t.step++; t.life--; t.beat = b1;
+    if (t.step % 2 === 0 || r() < .25) this.leaf(t, b1); if (this.small < .5 && r() < .08) this.bud(t, b1);
+  }
+  leaf(t, b) { const r = this.r, { p, n, d } = t; t.side = -t.side; const s = cross(n, d), k = (.046 + .036 * r()) * (t.free ? .9 : 1) / this.small ** .5; if (shy(...p) > .05) return;
+    const dir = norm(add(add(add(s, d, -1 + 1.5 * r()), [0, -1, 0], .25 + .5 * r()), n, .15)); let nn = norm(add(add(n, [0, 1, 0], .38), [r() - .5, r() - .5, r() - .5], .8)); if (t.side < 0) { dir[0] -= 2 * s[0] * dot(dir, s); dir[1] -= 2 * s[1] * dot(dir, s); dir[2] -= 2 * s[2] * dot(dir, s); }
+    const o = clamp(head(p[0] + n[0] * .16, p[1] + n[1] * .16, p[2] + n[2] * .16) / .16), crowd = this.crowd(p);
+    this.leaves.push(...add(p, n, .006 * min(crowd, 7)), b + r() * .12, ...nn, k, ...dir, r(), FOREVER, t.free, o, 0);
+    this.count(p); }
+  bud(t, b) { const c = 'b' + this.cell(t.p), k = this.cells.get(c) || 0; if (k > 1 && this.r() < .8 || shy(...t.p) > .1) return -1; this.cells.set(c, k + 1);
+    const r = this.r, up = norm(add(add(t.n, [0, 1, 0], .75), [r() - .5, r() - .5, r() - .5], .9)), i = this.buds.push(...t.p, b, ...up, (.066 + .055 * r()) / this.small ** .5, ...t.d, r(), FOREVER, t.free, .9, 0); return i; }
+  shoot(b) { const r = this.r; if (!this.stems.n) return; let best = null, low = 1e9; for (let i = 0; i < 9; i++) { const o = floor(r() * this.stems.n) * 16, D = this.stems.data; if (D[o + 14] > 0 || D[o + 12] < FOREVER) continue; const q = [D[o + 4], D[o + 5], D[o + 6]], c = this.crowd(q) + (q[2] < -.3 ? 3 : 0) + (q[1] < -1 ? 2 : 0) + r(); if (c < low) { low = c; best = q; } }
+    if (best) this.sprout(best, [r() - .5, r() - .3, r() - .5], b, { rad: .008, life: 40 + r() * 60, off: r() < .3 ? .5 : 0 }); }
+  // One crotchet of growth for every tip.
+  beat(b, reach = 6) { for (const _ of this.growing(b, reach)); }
+  *growing(b, reach) { const r = this.r;
+    for (const t of this.tips.slice()) { yield; if (t.lead) continue; if (t.life <= 0) { this.tips.splice(this.tips.indexOf(t), 1); continue; }
+      const k = reach + floor(r() * 3), s = b + t.off; for (let i = 0; i < k && t.life > 0; i++) this.creep(t, null, s + i / k, s + (i + 1) / k); if (t.life > 0) this.bud(t, s + 1);
+      if (this.tips.length < this.most && r() < .30 && !t.free) { const sd = r() < .5 ? 1 : -1; this.sprout(t.p, add(t.d, cross(t.n, t.d), sd * 1.1), s + 1, { rad: max(t.rad * .8, .0045), life: 30 + r() * 60, off: r() < .3 ? .5 : 0 }); } } }
+  drop(test, b) { let n = 0; for (const S of [this.leaves, this.buds, this.stems]) for (let i = 0; i < S.n; i++) { const o = i * 16, D = S.data; if (D[o + 12] < FOREVER) continue; const w = test(D[o], D[o + 1], D[o + 2]); if (w === null) continue; D[o + 12] = b + w; S.dirty = true; n++; } this.recount(); return n; }
+  // every bit of old wood breaks into bud at once
+  burst(n, b) { const D = this.stems.data, r = this.r; for (let i = 0; i < n && this.stems.n; i++) { const o = floor(r() * this.stems.n) * 16; if (D[o + 12] < FOREVER) continue; const p = [D[o + 4], D[o + 5], D[o + 6]]; if (shy(...p) > .05) continue; const g = grad(head, ...p, .02); this.buds.push(...p, b + r() * 6, ...norm(add(add(g, [0, 1, 0], .7), [r() - .5, r() - .5, r() - .5], .9)), .075 + .05 * r(), 0, 0, 1, r(), FOREVER, D[o + 14], .9, 0); } }
+  // forget what has blown away
+  sweep(b) { for (const S of [this.leaves, this.buds, this.stems]) { let n = 0; for (let i = 0; i < S.n; i++) if (S.data[i * 16 + 12] > b - 9) { if (n !== i) S.data.copyWithin(n * 16, i * 16, i * 16 + 16); n++; } if (n < S.n) { S.n = n; S.dirty = true; } } }
+  recount() { this.cells.clear(); this.covered = 0; for (let i = 0; i < this.leaves.n; i++) { const o = i * 16, D = this.leaves.data; if (D[o + 12] >= FOREVER) this.count([D[o], D[o + 1], D[o + 2]]); } }
+  count(p) { const c = this.cell(p), v = (this.cells.get(c) || 0) + 1; if (v === 2 && p[2] > -.45 && p[1] > -1) this.covered++; this.cells.set(c, v); }
+  clear() { this.covered = 0; for (const S of [this.leaves, this.buds, this.stems]) S.clear(); this.cells.clear(); this.tips = []; }
+}
+
+/* ── things to draw ── */
+const t0 = performance.now();
+const solid = (h, hi = [1.42, 1.08, 1.2]) => { const m = carve(head, [-1.42, -1.75, -1.0], hi, h), b = buffer(m.v); return { n: m.i.length, vao: layout([[b, 0, 3, 11, 0], [b, 1, 3, 11, 3], [b, 2, 1, 11, 6], [b, 3, 4, 11, 7]], buffer(m.i, gl.STATIC_DRAW, gl.ELEMENT_ARRAY_BUFFER)) }; };
+const headHi = solid(.019); slit = .034; const headLo = solid(.034); slit = .05; const headFar = solid(.055); slit = .02;
+const tCarve = performance.now() - t0;
+function sheet(nx, ny) { const v = [], i = []; for (let y = 0; y <= ny; y++) for (let x = 0; x <= nx; x++) { v.push(x / nx, y / ny); if (x < nx && y < ny) { const a = x + y * (nx + 1); i.push(a, a + 1, a + nx + 2, a, a + nx + 2, a + nx + 1); } } return { n: i.length, vao: layout([[buffer(new Float32Array(v)), 0, 2, 2, 0]], buffer(new Uint32Array(i), gl.STATIC_DRAW, gl.ELEMENT_ARRAY_BUFFER)) }; }
+const lidMesh = sheet(28, 24), ballMesh = sheet(36, 20);
+// One leaflet: a midrib and two halves. Kudzu has a broad blade with shy lobes.
+function leafMesh(st) { const v = []; for (let id = 0; id < 3; id++) for (let i = 0; i < st.length - 1; i++) { const [a, wa] = st[i], [b, wb] = st[i + 1]; for (const s of [-1, 1]) { const M0 = [0, a, id], M1 = [0, b, id], E0 = [s * wa, a - wa * .12, id], E1 = [s * wb, b - wb * .12, id];
+    if (wa) v.push(...M0, ...E0, ...E1); if (wb) { v.push(...M0, ...E1, ...M1); } else if (wa) v.push(...M0, ...E0, ...M1); } } return { n: v.length / 3, b: buffer(new Float32Array(v)) }; }
+const leafFar = (() => { const v = []; for (let id = 0; id < 3; id++) for (const s of [-1, 1]) v.push(0, 0, id, s * .52, .36, id, 0, 1, id); return { n: v.length / 3, b: buffer(new Float32Array(v)) }; })();
+const leafHi = leafMesh([[0, 0], [.10, .30], [.30, .50], [.47, .40], [.62, .41], [.82, .21], [1, 0]]), leafLo = leafMesh([[0, 0], [.33, .47], [1, 0]]);
+const budOf = (seg, rows, florets, big) => { const v = [], m = [], tri = (a, b, c, n, w, k = 0) => { for (const [q, nn] of [[a, n[0]], [b, n[1]], [c, n[2]]]) { v.push(...q, k); m.push(...nn, w); } };
+  for (let i = 0; i < 3; i++) { const a = i / 3 * TAU, b = (i + 1) / 3 * TAU, r = .028 * big, A = [cos(a), 0, sin(a)], B = [cos(b), 0, sin(b)], p = (q, y) => [q[0] * r - .10 * (y > .5), y, q[2] * r]; tri(p(A, 0), p(B, 1), p(B, 0), [A, B, B], 0); tri(p(A, 0), p(A, 1), p(B, 1), [A, A, B], 0); }
+  const E = (i, j) => { const a = i / seg * TAU, b = j / rows * PI, n = [cos(a) * sin(b), cos(b), sin(a) * sin(b)], x = n[0] * .205, y = n[1] * .135, c = cos(.42), s = sin(.42); return [[.07 + x * c - y * s, 1 + x * s + y * c, n[2] * .145], [n[0] * c - n[1] * s, n[0] * s + n[1] * c, n[2]]]; };
+  for (let j = 0; j < rows; j++) for (let i = 0; i < seg; i++) { const a = E(i, j), b = E(i + 1, j), c = E(i + 1, j + 1), d = E(i, j + 1); if (j) tri(a[0], b[0], c[0], [a[1], b[1], c[1]], 1); if (j < rows - 1) tri(a[0], c[0], d[0], [a[1], c[1], d[1]], 1); }
+  const r = rng(77); for (let i = 0; i < florets; i++) { const k = i / (florets - 1), a = i * 2.4, y = .30 + k * .95, o = [cos(a), .25, sin(a)], s = [-sin(a), 0, cos(a)], c = add([0, y, 0], o, .05), z = (.20 + .05 * r()) * big;
+    const w = [add(add(c, o, z * .9), s, z * .55), add(add(c, o, z * .9), s, -z * .55), add(add(c, o, z * .55), [0, 1, 0], z * .9), add(add(c, o, z * .75), [0, 1, 0], -z * .45)], n = norm([o[0], .5, o[2]]), sd = f => norm(add(n, s, f)); tri(c, w[0], w[2], [n, sd(.7), n], 2, k); tri(c, w[2], w[1], [n, n, sd(-.7)], 2, k); if (big > 1) continue; tri(c, w[1], w[3], [n, sd(-.7), n], 2, k); tri(c, w[3], w[0], [n, n, sd(.7)], 2, k);
+    const e = add(c, o, z * .22), f = [add(add(e, s, z * .13), [0, 1, 0], .02), add(add(e, s, -z * .13), [0, 1, 0], .02), add(e, [0, 1, 0], z * .32)]; tri(...f, [n, n, n], 3, k); }
+  return { n: v.length / 4, v: buffer(new Float32Array(v)), m: buffer(new Float32Array(m)) }; };
+const budHi = budOf(9, 6, 22, 1), budLo = budOf(4, 3, 9, 1.7);
+const inst = b => [1, 2, 3, 4].map((l, i) => [b, l, 4, 16, i * 4, 1]);
+function dress(p) { p.vLeaf = layout([[leafHi.b, 0, 3, 3, 0], ...inst(p.leaves.buf)]); p.vLeafLo = layout([[leafLo.b, 0, 3, 3, 0], ...inst(p.leaves.buf)]); p.vStem = layout(inst(p.stems.buf)); p.vLeafFar = layout([[leafFar.b, 0, 3, 3, 0], ...inst(p.leaves.buf)]); [p.vBud, p.vBudLo] = [budHi, budLo].map(m => layout([[m.v, 0, 4, 4, 0], [m.m, 5, 4, 4, 0], ...inst(p.buds.buf)])); return p; }
+
+const P = {
+  leaf: program(LEAF_VS, LEAF_FS), leafD: program(LEAF_VS, DEPTH_FS), stem: program(STEM_VS, STEM_FS), stemD: program(STEM_VS, DEPTH_FS), bud: program(BUD_VS, BUD_FS), budD: program(BUD_VS, DEPTH_FS),
+  head: program(HEAD_VS, HEAD_FS), headD: program(HEADD_VS, DEPTH_FS), lid: program(LID_VS, HEAD_FS), lidD: program(LID_VS, DEPTH_FS), eye: program(EYE_VS, EYE_FS),
+  petal: program(PETAL_VS, PETAL_FS), bird: program(BIRD_VS, BIRD_FS), back: program(TRI, BACK_FS), mist: program(TRI, MIST_FS), join: program(TRI, JOIN_FS), down: program(TRI, DOWN_FS), up: program(TRI, UP_FS), final: program(TRI, FINAL_FS),
+};
+
+/* ── camera and matrices (column major) ── */
+const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[r + k * 4] * b[k + c * 4]; o[r + c * 4] = s; } return o; };
+const look = (e, t, u = [0, 1, 0]) => { const f = norm(add(t, e, -1)), s = norm(cross(f, u)), v = cross(s, f); return new Float32Array([s[0], v[0], -f[0], 0, s[1], v[1], -f[1], 0, s[2], v[2], -f[2], 0, -dot(s, e), -dot(v, e), dot(f, e), 1]); };
+const persp = (fy, asp, n, f) => { const t = 1 / Math.tan(fy / 2); return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]); };
+const ortho = (r, t, n, f) => new Float32Array([1 / r, 0, 0, 0, 0, 1 / t, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]);
+function invert(m) { const a = Array.from(m), o = Array.from({ length: 16 }, (_, i) => +(i % 5 === 0)); // Gauss-Jordan on the transpose, which inverts the same way
+  for (let c = 0; c < 4; c++) { let p = c; for (let r = c + 1; r < 4; r++) if (abs(a[r * 4 + c]) > abs(a[p * 4 + c])) p = r; for (let k = 0; k < 4; k++) { [a[c * 4 + k], a[p * 4 + k]] = [a[p * 4 + k], a[c * 4 + k]]; [o[c * 4 + k], o[p * 4 + k]] = [o[p * 4 + k], o[c * 4 + k]]; }
+    const d = 1 / a[c * 4 + c]; for (let k = 0; k < 4; k++) { a[c * 4 + k] *= d; o[c * 4 + k] *= d; } for (let r = 0; r < 4; r++) if (r !== c) { const g = a[r * 4 + c]; for (let k = 0; k < 4; k++) { a[r * 4 + k] -= g * a[c * 4 + k]; o[r * 4 + k] -= g * o[c * 4 + k]; } } } return new Float32Array(o); }
+const euler = (yaw, pitch, roll) => { const a = cos(yaw), b = sin(yaw), c = cos(pitch), d = sin(pitch), e = cos(roll), f = sin(roll); // Ry * Rx * Rz
+  return new Float32Array([a * e + b * d * f, c * f, -b * e + a * d * f, -a * f + b * d * e, c * e, b * f + a * d * e, b * c, -d, a * c]); };
+
+/* ── render ── */
+let mark = () => {};
+const SH = 2048, shadow = (() => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SH, SH);
+  for (const [k, v] of [[gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, t, 0); return { tex: t, fb }; })();
+let R = null;
+function resize(w, h, samples = 4) {
+  if (R && R.w === w && R.h === h) return;
+  if (R) { for (const t of R.all) { gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fb); } R.rb.forEach(b => gl.deleteRenderbuffer(b)); gl.deleteFramebuffer(R.ms); }
+  const RGBf = [gl.R11F_G11F_B10F, gl.RGB, gl.HALF_FLOAT], RGBAf = [gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT], rb = [gl.createRenderbuffer(), gl.createRenderbuffer()], ms = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, ms);
+  [[gl.R11F_G11F_B10F, gl.COLOR_ATTACHMENT0], [gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]].forEach(([f, a], i) => { gl.bindRenderbuffer(gl.RENDERBUFFER, rb[i]); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, f, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, a, gl.RENDERBUFFER, rb[i]); });
+  const scene = target(w, h, ...RGBf), depth = texture(w, h, gl.DEPTH_COMPONENT24, 0, 0, null, { filter: gl.NEAREST });
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depth, 0);
+  const mist = target(ceil(w / 3), ceil(h / 3), ...RGBAf), joined = target(w, h, ...RGBf), down = [], up = []; let a = w, b = h;
+  for (let i = 0; i < 6; i++) { a = max(a >> 1, 1); b = max(b >> 1, 1); down.push(target(a, b, ...RGBf)); if (i < 5) up.push(target(a, b, ...RGBf)); }
+  R = { w, h, ms, rb, scene, depth, mist, joined, down, up, all: [scene, mist, joined, ...down, ...up, { tex: depth, fb: null }] };
+}
+const bind = t => { gl.bindFramebuffer(gl.FRAMEBUFFER, t ? t.fb : null); gl.viewport(0, 0, t ? t.w : canvas.width, t ? t.h : canvas.height); };
+
+// Expression and place of one head. The rest of the piece only ever changes these numbers.
+const calm = () => ({ brow: [0, 0, 0, 0], mouth: [0, 0, 0, 0], yaw: 0, pitch: 0, roll: 0, lidU: [.30, .30], lidL: [-.42, -.42], tilt: -.16, look: [0, 0], at: [0, 0, 0, 1], turn: 0, glow: 0, awake: 1, clap: 0, bloom: 0 });
+const hero = calm(), kudzu = dress(new Patch(4));
+/* The hills. One overgrown head, drawn many times. They keep their faces under the mist until they are needed. */
+const choir = [[-2.75, -2.6], [2.85, -2.9], [-1.95, -6.2], [2.10, -6.6], [-5.6, -4.6], [5.8, -5.0], [-4.3, -9.0], [4.5, -9.4], [-8.8, -8.0], [9.0, -8.6], [-2.9, -13.8], [3.3, -14.2], [-7.4, -13.2], [7.7, -13.8]].map(([x, z], i) => {
+  const q = rng(i * 31 + 7), far = clamp((-z - 2.6) / 14), h = calm(); return Object.assign(h, { x, z, up: far * 2.2 + .05, turn: -Math.atan2(x, 9 - z) * .8, size: 1 + .25 * q() + far * .35, sunk: .55 + .3 * q(), rise: 0, voice: q(), late: i / 13 }); });
+const thicket = dress(new Patch(21, .34));
+for (const [x, z] of [[-.4, .2], [.4, .2], [0, -.6], [.55, -.2], [-.55, -.2]]) thicket.sprout([x, -1.2, z], [0, 1, 0], 0);
+for (const [x, z] of [[0, .62], [.3, .5], [-.3, .5], [0, .1]]) thicket.sprout([x, .85, z], [x, .2, .3], 0);
+for (let b = 0; b < 30; b++) thicket.beat(b, 5);
+for (const S of [thicket.leaves, thicket.buds]) { for (let i = 0; i < S.n; i++) S.data[i * 16 + 3] = -40 + floor(S.data[i * 16 + 3] * 2) / 2 % LOOP; S.sort(); }
+const medals = dress(new Patch(3, .9)); // one flower stays behind after every performance
+// tall: 0 on a wide window, 1 on a phone. Tall windows stack the choir in tiers instead of spreading it out.
+const settle = (h, tall) => { h.at = [h.x * mix(1, .74, tall), mix(-1.92 * h.size + h.up * .25 + h.sunk * .25, h.up * (1 + tall * .95) + tall * .2, h.rise), h.z, h.size]; h.pitch = mix(.42, h.sway || 0, h.rise); };
+const visible = (h, vp) => { const [x, y, z, s] = h.at, w = vp[3] * x + vp[7] * y + vp[11] * z + vp[15], cx = vp[0] * x + vp[4] * y + vp[8] * z + vp[12]; return y + 1.15 * s > -1.7 && abs(cx) < w + 1.15 * s * vp[0]; };
+const S = { scale: 1, exposure: 1, quake: 0, halo: 0, petals: 0, away: 0, hush: 1, beat: 0, spb: .75, wind: .25, gust: [0, 0, 0], gustDir: [0, 0, 1], time: 0, day: 0, cam: { yaw: 0, pitch: .02, dist: 0, aim: [0, -.05, 0] }, frame: 0 };
+
+const HOURS = [
+  { dir: [.62, -.95], sun: [.36, .60, 1.05], sky: [.035, .070, .150], fog: [.030, .058, .105], zen: [.006, .014, .036], hor: [.030, .066, .115], rim: [.05, .10, .20] },
+  { dir: [.16, -1.22], sun: [2.7, 1.00, .62], sky: [.10, .14, .29], fog: [.15, .125, .20], zen: [.016, .050, .125], hor: [.62, .23, .19], rim: [.32, .17, .24] },
+  { dir: [.30, -1.18], sun: [5.2, 2.55, 1.05], sky: [.15, .26, .46], fog: [.215, .225, .335], zen: [.014, .095, .235], hor: [.98, .42, .22], rim: [.55, .33, .24] },
+  { dir: [.36, -1.14], sun: [4.7, 2.75, 1.30], sky: [.15, .28, .52], fog: [.185, .235, .385], zen: [.010, .105, .27], hor: [.80, .40, .26], rim: [.50, .34, .28] }];
+function drawVines(p, h, view, depthOnly) {
+  const D = depthOnly ? 'D' : '', pose = poseOf(h), t = { uBeat: S.beat, uSpb: S.spb, uClap: h.clap, uWind: S.wind, uBloom: h.bloom, uGlow: S.hush * mix(1.5, .8, S.day) * (h === hero ? 1 : mix(.18, 1, h.rise ?? 1)), uGust: S.gust, uGustDir: S.gustDir, uFar: h === hero ? 0 : 1, tNoiseV: NOISE.tex }; for (const k of ['leaves', 'stems', 'buds']) p[k].sync();
+  if (p.stems.cap > 1) P['stem' + D](view, pose, t, { uView: depthOnly ? view.uSun : [2, 0, 0] }); if (p.stems.cap > 1) { gl.bindVertexArray(p.vStem); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, p.stems.n); }
+  P['leaf' + D](view, pose, t); const far = p === thicket, lo = depthOnly || far, low = (-1.35 - h.at[1]) / h.at[3] - .35, count = q => far ? q.above(low) : q.n; gl.bindVertexArray(far ? p.vLeafFar : lo ? p.vLeafLo : p.vLeaf); gl.drawArraysInstanced(gl.TRIANGLES, 0, (far ? leafFar : lo ? leafLo : leafHi).n, count(p.leaves));
+  P['bud' + D](view, pose, t); gl.bindVertexArray(lo ? p.vBudLo : p.vBud); gl.drawArraysInstanced(gl.TRIANGLES, 0, (lo ? budLo : budHi).n, count(p.buds));
+}
+const poseOf = h => ({ uBrow: h.brow, uMouth: h.mouth, uHead: euler(h.yaw, h.pitch, h.roll), uAt: h.at, uYaw: [cos(h.turn), sin(h.turn)], uGlow: h.glow });
+function drawHead(h, view, depthOnly) {
+  const pose = poseOf(h);
+  P[depthOnly ? 'headD' : 'head'](view, pose, { uFar: h === hero ? 0 : 1 }); const m = h.z < -5.5 || h.rise < .04 ? headFar : depthOnly || h !== hero ? headLo : headHi; gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0);
+  gl.bindVertexArray(lidMesh.vao);
+  for (const s of [-1, 1]) for (const u of [1, -1]) { P[depthOnly ? 'lidD' : 'lid'](view, pose, { uLid: [(u > 0 ? h.lidU : h.lidL)[s < 0 ? 0 : 1], s, u, -h.tilt] }); gl.drawElements(gl.TRIANGLES, lidMesh.n, gl.UNSIGNED_INT, 0); }
+  if (depthOnly) return;
+  gl.bindVertexArray(ballMesh.vao); for (const s of [-1, 1]) { P.eye(view, pose, { uSide: s, uLook: euler(h.look[0] - s * .03, -h.look[1], 0) }); gl.drawElements(gl.TRIANGLES, ballMesh.n, gl.UNSIGNED_INT, 0); }
+}
+function render() {
+  const asp = canvas.width / canvas.height, W = ceil(canvas.width * S.scale), Ht = ceil(canvas.height * S.scale); resize(W, Ht);
+  const tall = clamp((1.25 - asp) / .7), fy = .50, need = max(1.50 / Math.tan(fy / 2), 1.22 / (Math.tan(fy / 2) * asp)), dist = need + S.cam.dist, c = { ...S.cam, aim: add(S.cam.aim, [0, .30 * tall, 0]) };
+  const eye = add(c.aim, [sin(c.yaw) * cos(c.pitch) * dist, sin(c.pitch) * dist, cos(c.yaw) * cos(c.pitch) * dist]);
+  const vp = mul(persp(fy, asp, .3, 90), look(eye, c.aim)), inv = invert(vp);
+  const k = S.day * 3, ki = min(floor(k), 2), kf = k - ki, K = n => HOURS[ki][n].map((v, i) => mix(v, HOURS[ki + 1][n][i], kf));
+  const [el, az] = K('dir'), sun = norm([sin(az) * cos(el), sin(el), cos(az) * cos(el)]);
+  S.inv = inv; S.eye = eye;
+  const env = { uSun: sun, uSunCol: K('sun'), uSkyCol: K('sky'), uFogCol: K('fog'), uZen: K('zen'), uHor: K('hor'), uRim: K('rim'), uEye: eye, uBeat: S.beat, uHalo: S.halo, uBackCol: [3.1 * S.halo, 1.65 * S.halo, .62 * S.halo], uHaloR: min(1.98 / hypot(eye[0], eye[1], eye[2]), .17) * mix(1, .80, tall), uHaloDir: norm(add(add([0, .30 + 2.5 * tall, 0], eye, -1), [0, 1, 0], mix(-5.5, 0, step(0, 1, S.halo)))), uTime: S.time, uDay: S.day, uFogY: -1.02, uFrame: S.frame++ % 64, tNoise: NOISE.tex };
+  const sm = mul(ortho(1.75, 1.75, .1, 8), look(add([0, -.2, 0], sun, 4), [0, -.2, 0]));
+  gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND);
+  mark('shadow'); gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.fb); gl.viewport(0, 0, SH, SH); gl.clear(gl.DEPTH_BUFFER_BIT); drawHead(hero, { uVP: sm }, true); drawVines(kudzu, hero, { uVP: sm, uSun: sun, uTime: S.time, uEye: eye }, true);
+  const view = { ...env, uVP: vp, uShadowM: sm, tShadow: shadow.tex };
+  gl.bindFramebuffer(gl.FRAMEBUFFER, R.ms); gl.viewport(0, 0, W, Ht); gl.clear(gl.DEPTH_BUFFER_BIT);
+  mark('vines'); drawVines(kudzu, hero, view, false); if (medals.buds.n) drawVines(medals, { ...hero, bloom: 1 }, view, false); mark('head'); drawHead(hero, view, false); mark('choir'); for (const h of choir) { settle(h, tall); if (visible(h, vp)) { drawVines(thicket, h, view, false); drawHead(h, view, false); } } mark('sky'); gl.bindVertexArray(empty); if (S.petals > 0) { P.petal(env, { uVP: vp, uAmount: S.petals }); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 1600); } P.bird(env, { uVP: vp, uAway: S.away }); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 26);
+  gl.depthMask(false); gl.depthFunc(gl.LEQUAL); P.back(env, { uInv: inv }); gl.bindVertexArray(empty); gl.disable(gl.DEPTH_TEST);
+  gl.enable(gl.DEPTH_TEST); gl.depthRange(1, 1); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthRange(0, 1); gl.depthFunc(gl.LESS); gl.depthMask(true); gl.disable(gl.DEPTH_TEST);
+  mark('resolve'); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, R.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, R.scene.fb); gl.blitFramebuffer(0, 0, W, Ht, 0, 0, W, Ht, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+  mark('mist'); bind(R.mist); P.mist(env, { uInv: inv, tDepth: R.depth, uRes: [R.mist.w, R.mist.h] }); full();
+  mark('join+bloom'); bind(R.joined); P.join({ tScene: R.scene.tex, tMist: R.mist.tex, tDepth: R.depth, uMistRes: [R.mist.w, R.mist.h] }); full();
+  let src = R.joined; R.down.forEach((d, i) => { bind(d); P.down({ t: src.tex, uPx: [1 / src.w, 1 / src.h], uFirst: i ? 0 : 1 }); full(); src = d; });
+  for (let i = 4; i >= 0; i--) { bind(R.up[i]); P.up({ t: R.down[i].tex, uPx: [0, 0], uK: 1 / 6 * 1 }); full(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); P.up({ t: (i === 4 ? R.down[5] : R.up[i + 1]).tex, uPx: [1 / R.down[i + 1].w, 1 / R.down[i + 1].h], uK: i === 4 ? 1 / 6 : 1 }); full(); gl.disable(gl.BLEND); }
+  mark('final'); bind(null); P.final({ t: R.joined.tex, tBloom: R.up[0].tex, uTime: S.time, uExp: S.exposure, uAsp: asp }); full(); mark();
+}
+/* ── sound ── all of it synthesised. Sound only ever reads the beat, so what you hear is what lights up. */
+const BPM = 76, SPB = 60 / BPM, hz = m => 440 * 2 ** ((m - 69) / 12);
+const CHORDS = [[38, [2, 6, 9], [50, 57, 62, 66, 69, 74]], [37, [1, 4, 9], [49, 57, 61, 64, 69, 73]], [35, [11, 2, 6], [47, 54, 59, 62, 66, 71]], [33, [6, 9, 1], [45, 54, 57, 61, 66, 69]],
+  [31, [7, 11, 2], [43, 55, 59, 62, 67, 74]], [30, [2, 6, 9], [42, 54, 57, 62, 66, 69]], [28, [4, 7, 11], [40, 52, 55, 59, 64, 71]], [33, [9, 1, 4], [45, 52, 57, 61, 64, 73]]]; // bass, pitch classes, voicing
+// His tune: [beat, note, length]. He has had it ready for a long time.
+const TUNE = [[0, 57, 3], [3, 59, 1], [4, 57, 2], [6, 55, 1], [7, 52, 1], [8, 54, 3], [11, 55, 1], [12, 57, 2], [14, 54, 2], [16, 59, 2], [18, 62, 2], [20, 57, 2], [22, 54, 1], [23, 50, 1], [24, 55, 2], [26, 52, 1], [27, 55, 1], [28, 57, 4],
+  [32, 62, 3], [35, 61, 1], [36, 57, 2], [38, 59, 1], [39, 61, 1], [40, 59, 3], [43, 57, 1], [44, 57, 2], [46, 54, 2], [48, 55, 1], [49, 57, 1], [50, 59, 2], [52, 57, 2], [54, 54, 1], [55, 57, 1], [56, 59, 2], [58, 55, 2], [60, 57, 2], [62, 61, 2], [64, 62, 10]];
+const VOWELS = { // centre, width, level in dB
+  m: [[240, 60, 0], [700, 90, -26], [2100, 120, -36], [2700, 130, -40]], u: [[330, 50, 0], [640, 80, -13], [2400, 110, -30], [2700, 120, -30]], o: [[430, 55, 0], [780, 80, -9], [2450, 110, -20], [2750, 120, -21]],
+  a: [[620, 70, 0], [1070, 80, -6], [2450, 110, -10], [2800, 120, -11]], A: [[790, 80, 0], [1170, 95, -5], [2850, 120, -17], [3700, 140, -20]] };
+const RATE = 48000, stock = {}, supply = k => stock[k] ??= { noise: () => Sound.noise(4), valley: () => Sound.valley(4), applause: () => Sound.applause(9) }[k]();
+class Sound {
+  constructor(ac) { this.ac = ac; this.next = null; const g = (v, to) => { const n = ac.createGain(); n.gain.value = v; if (to) n.connect(to); return n; }; this.g = g;
+    const lim = ac.createDynamicsCompressor(); lim.threshold.value = -11; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = .002; lim.release.value = .22; lim.connect(ac.destination);
+    this.out = g(.60, lim); this.wet = g(1); const v = ac.createConvolver(); v.buffer = supply('valley'); this.wet.connect(v); v.connect(g(1.25, this.out)); this.level = {};
+    const bus = (n, dry, wet) => { const b = g(0); b.connect(g(dry, this.out)); b.connect(g(wet, this.wet)); this.level[n] = { node: b, v: 0 }; return b; };
+    this.pluckBus = bus('pluck', .55, .34); this.bassBus = bus('bass', .8, .12); const pad = bus('pad', .35, .5), low = bus('low', .45, .7), high = bus('high', .34, .75), hero = bus('hero', .95, .40), clap = bus('clap', .7, .22), wind = bus('wind', 1, 0), quake = bus('quake', 1, .1); this.fxBus = bus('fx', .8, .3); this.level.fx.node.gain.value = this.level.fx.v = 1;
+    const noise = supply('noise'), loop = (b, to, rate = 1) => { const n = ac.createBufferSource(); n.buffer = b; n.loop = true; n.playbackRate.value = rate; n.connect(to); n.start(); return n; }, filt = (type, f, q, to) => { const n = ac.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; n.connect(to); return n; };
+    this.noiseB = noise; const wf = filt('bandpass', 420, .7, wind); loop(noise, wf, .7); const lfo = ac.createOscillator(); lfo.frequency.value = .07; lfo.connect(g(190, wf.frequency)); lfo.start();
+    loop(noise, filt('lowpass', 95, .8, filt('lowpass', 130, .5, quake)), .35);
+    loop(supply('applause'), filt('highshelf', 5000, 0, clap));
+    const saw = (f, to, det = 0) => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det; o.connect(to); o.start(); return o; };
+    const throat = (to, vowel) => { const inp = g(1), fs = VOWELS[vowel].map(([f, w, db]) => { const b = ac.createBiquadFilter(), a = g(10 ** (db / 20) * 1.6, to); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = f / w; inp.connect(b); b.connect(a); return [b, a]; });
+      return { inp, say: (vw, t, k = .06) => VOWELS[vw].forEach(([f, w, db], i) => { fs[i][0].frequency.setTargetAtTime(f, t, k); fs[i][0].Q.setTargetAtTime(f / w, t, k); fs[i][1].gain.setTargetAtTime(10 ** (db / 20) * 1.6, t, k); }) }; };
+    const wobble = (rate, cents) => { const o = ac.createOscillator(); o.frequency.value = rate; const k = g(cents); o.connect(k); o.start(); return k; };
+    // the choir: three voices to a part, never quite together
+    const section = (to, vowel, parts, seed) => { const t = throat(to, vowel), q = rng(seed); return parts.map(i => { const n = g(.16, t.inp), v = wobble(4.6 + 1.3 * q(), 13 + 8 * q()), os = [0, 1, 2].map(j => { const o = saw(200, n, (j - 1) * 13 + (q() - .5) * 8); v.connect(o.detune); return o; }); return { i, os }; }); };
+    this.low = section(low, 'a', [0, 1, 2], 3); this.high = section(high, 'A', [3, 4, 5], 8);
+    const pl = filt('lowpass', 850, .3, pad); this.pad = [1, 2, 3, 4].map(i => ({ i, os: [saw(200, g(.07, pl), -6), saw(200, g(.07, pl), 7)] }));
+    // and him
+    this.throat = throat(hero, 'm'); this.env = g(0, this.throat.inp); this.rasp = g(1, this.env); this.rough = g(0); const rl = ac.createOscillator(); rl.type = 'square'; rl.frequency.value = 26; rl.connect(this.rough); this.rough.connect(this.rasp.gain); rl.start();
+    this.him = [saw(73, g(.5, this.rasp), -4), saw(73, g(.4, this.rasp), 5)]; this.sub = saw(36, g(.22, this.rasp)); this.vib = wobble(5.1, 0); for (const o of this.him) this.vib.connect(o.detune);
+    const breath = g(.05); loop(noise, breath); breath.connect(this.env);
+  }
+  static buf(sec) { return new AudioBuffer({ numberOfChannels: 2, length: floor(sec * RATE), sampleRate: RATE }); }
+  static noise(sec) { const b = Sound.buf(sec), r = rng(2); for (const c of [0, 1]) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1; } return b; }
+  static valley(sec) { const b = Sound.buf(sec), sr = b.sampleRate, r = rng(9); for (const c of [0, 1]) { const d = b.getChannelData(c); let lp = 0, e = 0; for (let i = 0; i < d.length; i++) { const t = i / sr, k = mix(.75, .06, min(t / 2.4, 1)); lp += k * ((r() * 2 - 1) - lp); d[i] = lp * exp(-t * 1.6) * min(t * 60, 1); e += d[i] * d[i]; } const n = .75 / sqrt(e); for (let i = 0; i < d.length; i++) d[i] *= n; } return b; }
+  // Leaves clapping: a hundred pairs, each keeping its own time.
+  static applause(sec) { const b = Sound.buf(sec), N = b.length, r = rng(13), L = b.getChannelData(0), R = b.getChannelData(1), len = floor(RATE * .035);
+    const claps = Array.from({ length: 40 }, () => { const w = TAU * (900 + 1500 * r()) / RATE, q = (60 + 50 * r()) * 2.2 / RATE, d = new Float32Array(len); let y1 = 0, y2 = 0; for (let i = 0; i < len; i++) { const y = (r() * 2 - 1) * exp(-i * q) + 1.72 * cos(w) * y1 - .74 * y2; y2 = y1; d[i] = y1 = y; } return d; });
+    for (let k = 0; k < 110; k++) { const rate = 3.4 + 2.2 * r(), pan = r(), amp = (.25 + .75 * r() * r()) * .16; for (let t = r() / rate; t < sec; t += (1 + (r() - .5) * .16) / rate) { const d = claps[floor(r() * 40)], a = amp * (.6 + .4 * r()), l = a * (1 - pan), m = a * pan; for (let i = 0, o = floor(t * RATE); i < len; i++, o++) { if (o >= N) o -= N; L[o] += d[i] * l; R[o] += d[i] * m; } } } return b; }
+  set(name, v, k = .35) { const l = this.level[name]; if (abs(l.v - v) < .002) return; l.v = v; l.node.gain.setTargetAtTime(v, this.now, k); }
+  pluck(t, m, vel, pan) { const { ac, g } = this, f = hz(m), p = ac.createStereoPanner(); p.pan.value = pan; p.connect(this.pluckBus);
+    for (const [q, a, d] of [[1, .30, 1.5], [2.003, .07, .8], [4.02, .085, .22], [9.1, .03, .06]]) { if (f * q > 9000) continue; const o = ac.createOscillator(), e = g(0, p); o.frequency.value = f * q; e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(a * vel, t + .003); e.gain.setTargetAtTime(0, t + .004, d * (70 / m) * .32); o.connect(e); o.start(t); o.stop(t + d * 2.4 + .1); } }
+  bass(t, m, vel) { const { ac, g } = this; for (const [q, a, d] of [[1, .55, .5], [2, .22, .3], [3, .06, .16]]) { const o = ac.createOscillator(), e = g(0, this.bassBus); o.type = q === 1 ? 'triangle' : 'sine'; o.frequency.value = hz(m) * q; e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(a * vel, t + .012); e.gain.setTargetAtTime(0, t + .05, d); o.connect(e); o.start(t); o.stop(t + 3); } }
+  blow(t, dur, f0, f1, amp, rise = .4) { const { ac, g } = this, n = ac.createBufferSource(), b = ac.createBiquadFilter(), e = g(0, this.fxBus); n.buffer = this.noiseB; n.loop = true; b.type = 'bandpass'; b.Q.value = .8; b.frequency.setValueAtTime(f0, t); b.frequency.exponentialRampToValueAtTime(f1, t + dur); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(amp, t + dur * rise); e.gain.linearRampToValueAtTime(0, t + dur); n.connect(b); b.connect(e); n.start(t, random() * 3); n.stop(t + dur + .05); }
+  // One syllable of his. rough adds gravel.
+  voice(t, dur, m0, m1, vowel, amp, rough = .4, vib = 0) { const e = this.env.gain; [...this.him, this.sub].forEach((o, i) => { const k = i === 2 ? .5 : 1; o.frequency.setTargetAtTime(hz(m0) * k, t, .018); o.frequency.setTargetAtTime(hz(m1) * k, t + dur * .35, dur * .3); }); this.throat.say(vowel, t, .04); this.rough.gain.setTargetAtTime(rough * .5, t, .02); this.vib.gain.setTargetAtTime(0, t, .05); if (vib) this.vib.gain.setTargetAtTime(vib, t + .35, .3);
+    e.cancelScheduledValues(t); e.setTargetAtTime(amp, t, .035); e.setTargetAtTime(0, t + dur, .07); }
+  chord(i, t) { const v = CHORDS[i][2]; for (const S of [this.low, this.high, this.pad]) for (const { i: k, os } of S) for (const o of os) o.frequency.setTargetAtTime(hz(v[k]), t, S === this.pad ? .12 : .045); }
+}
+let snd = null, muted = false;
+
+/* ── his face ── moods are targets; stone takes a moment to get there. */
+const REST = { brow: [-.10, -.10], knit: .45, squint: .1, jaw: 0, smile: -.15, pucker: 0, puff: 0, lidU: [.24, .24], lidL: [-.36, -.36], pitch: 0, roll: 0 };
+const MOODS = {
+  asleep: { brow: [-.15, -.15], knit: .2, lidU: [-.36, -.36], lidL: [-.42, -.42], pitch: .13, roll: .04 },
+  peek: { brow: [-.35, .75], knit: .35, lidU: [-.36, .20], lidL: [-.42, -.36], pitch: .08, roll: .05 },
+  glare: { brow: [-.35, -.35], knit: .95, squint: .3, smile: -.35, lidU: [.15, .15], lidL: [-.29, -.29], pitch: .03 },
+  scowl: {},
+  offended: { brow: [1, -.45], knit: .35, smile: -.3, lidU: [.36, .13], lidL: [-.44, -.30], roll: -.05 },
+  startled: { brow: [1.1, 1.1], knit: -.2, squint: -.2, jaw: .28, pucker: .5, smile: 0, lidU: [.62, .62], lidL: [-.56, -.56], pitch: -.04 },
+  fill: { brow: [.55, .55], knit: .3, puff: 1.25, pucker: .55, lidU: [.5, .5], lidL: [-.44, -.44], pitch: -.12 },
+  blow: { brow: [-.55, -.55], knit: 1.1, squint: .9, puff: .35, pucker: 1.15, jaw: .22, lidU: [-.21, -.21], lidL: [-.22, -.22], pitch: .07 },
+  itch: { brow: [.9, .9], knit: .7, squint: .6, jaw: .35, smile: .1, lidU: [-.05, -.05], lidL: [-.24, -.24], pitch: -.16 },
+  sneeze: { brow: [-.7, -.7], knit: 1.2, squint: 1.2, jaw: .75, pucker: .7, lidU: [-.21, -.21], lidL: [-.21, -.21], pitch: .24 },
+  bliss: { brow: [.45, .45], knit: 0, squint: .4, smile: .55, lidU: [-.26, -.26], lidL: [-.29, -.29], pitch: -.03 },
+  breath: { brow: [.9, .9], knit: 0, jaw: .30, pucker: .35, smile: .1, lidU: [-.28, -.28], lidL: [-.31, -.31], pitch: -.14 },
+  sing: { brow: [.75, .75], knit: .1, squint: .2, jaw: .45, pucker: .55, smile: .15, lidU: [-.27, -.27], lidL: [-.30, -.30], pitch: -.10 },
+  beam: { brow: [.7, .7], knit: -.2, squint: .7, smile: 1.15, jaw: .16, puff: .15, lidU: [-.18, -.18], lidL: [-.20, -.20], pitch: -.05 },
+  caught: { brow: [.95, .95], knit: .1, smile: .1, jaw: .04, lidU: [.55, .55], lidL: [-.52, -.52] },
+  shifty: { brow: [.5, .5], knit: .5, smile: -.05, pucker: .3, lidU: [.22, .22], lidL: [-.32, -.32], pitch: .04 },
+  shaking: { brow: [-.5, -.5], knit: 1, squint: 1, smile: -.3, puff: .3, lidU: [-.21, -.21], lidL: [-.22, -.22], pitch: .06 } };
+class Spring { constructor(x, w) { this.x = this.to = x; this.v = 0; this.w = w; } step(dt, w = this.w) { this.v += ((this.to - this.x) * w * w - 2 * w * this.v) * dt; return this.x += this.v * dt; } }
+const F = {}; for (const [k, w] of [['browL', 7], ['browR', 7], ['knit', 6], ['squint', 8], ['jaw', 13], ['smile', 5], ['pucker', 9], ['puff', 7], ['uL', 15], ['uR', 15], ['lL', 13], ['lR', 13], ['pitch', 4], ['roll', 3], ['yaw', 3.2], ['lookX', 19], ['lookY', 19]]) F[k] = new Spring(0, w);
+const cam = {}; for (const k of ['yaw', 'pitch', 'dist', 'x', 'y', 'z']) cam[k] = new Spring(0, 1.1);
+const SHOTS = { bed: [.16, .09, -.40, 0, -.20, 0], face: [0, .015, 0, 0, -.06, 0], eyes: [-.10, .01, -1.7, 0, .02, 0], low: [.12, -.09, -.45, 0, .02, 0], hills: [-.10, .015, 2.2, 0, .30, -.4], all: [0, -.030, 6.2, 0, 1.18, -1] };
+
+/* ── direction ── */
+const D = { mood: 'asleep', quick: 1, shot: 'bed', gaze: null, twitch: 0, nod: 0, grow: false, touched: false, song: -1, cover: 0, day: 0, halo: 0, petals: 0, exposure: 1.12, clap: 0, bloom: 0, choir: 0, choirSing: 0, wind: .22, hush: 1, shake: 0, quake: 0, line: 0, say: [], tickle: 0, lastTouch: -99, shows: 0, music: 0, hum: 0, yaw: 0, px: 0, py: 0, shakeX: 0, blink: 3, glance: null, nextGlance: 0 };
+const pointer = { x: 0, y: 0, t: -99, leads: new Map() };
+const mood = (m, quick = 1) => { D.mood = m; D.quick = quick; }, shot = (n, w = 1.1) => { D.shot = n; for (const k in cam) cam[k].w = w; };
+const beatTime = b => snd ? snd.now + max((b - S.beat) * SPB, 0) + .02 : 0;
+// He speaks in syllables: [wait, length, from, to, vowel, loudness, gravel, jaw]
+const speak = (...syl) => { let b = S.beat; for (const [w, d, m0, m1, vw, a, rg, jaw] of syl) { b += w / SPB; D.say.push([b, d / SPB, jaw]); if (snd) snd.voice(beatTime(b), d, m0, m1, vw, a, rg); } };
+const hmph = () => speak([0, .10, 38, 42, 'm', .5, .8, .02], [.13, .34, 42, 31, 'u', .75, .9, .14]);
+const grumble = () => { const n = 3 + floor(random() * 4), out = []; for (let i = 0; i < n; i++) { const m = 33 + random() * 7; out.push([i ? .17 + random() * .12 : 0, .11 + random() * .10, m, m - 3 - 3 * (i === n - 1), 'moua'[floor(random() * 4)], .45 + .2 * random(), .7, .10 + .16 * random()]); } speak(...out); };
+
+/* The play. A generator: each yield says how many beats to wait. */
+const until = function* (test, limit = 1e9) { const b = S.beat; while (!test() && S.beat - b < limit) yield 0; };
+function* huff() { mood('fill'); shot('face', 1.6); snd?.blow(beatTime(S.beat), 1.1, 300, 900, .20, .8); yield 1.7; mood('blow', 2.4); snd?.blow(beatTime(S.beat), 1.5, 1300, 260, .85, .12); D.wind = 1.4; D.quake = .5; S.away = 1; blast([0, -.52, .45], [0, .25, 1.7], (x, y, z) => { const d = hypot(x, y + .5, z - .6); return z > -.1 && random() < exp(-d * d * 1.1) * .97 ? d * .45 + random() * .35 : null; }); yield 2.2; D.wind = .3; D.quake = 0; }
+function* sneeze() { D.tickle = -1e9; shot('face', 1.6); mood('itch', 1.6); D.gaze = [0, -.5]; yield .6; for (const [m, j] of [[45, .32], [48, .5], [52, .72]]) { speak([0, .26, m, m + 3, 'a', .5, .15, j]); F.pitch.to -= .06; yield 1.15; } mood('sneeze', 3.4); D.shake = 1; D.quake = 1; S.away = 1; speak([0, .10, 55, 50, 'a', 1, .5, .5], [.10, .42, 50, 31, 'u', .9, .8, .3]); snd?.blow(beatTime(S.beat), .9, 3800, 500, 1, .05);
+  D.wind = 1.8; blast([0, -.30, .55], [0, .35, 2.6], (x, y, z) => { const d = hypot(x, y + .3, z - .8); return z > -.15 && random() < exp(-d * d * .75) * .97 ? d * .25 + random() * .25 : null; }); yield 1.6; D.quake = 0; D.wind = .3; mood('startled', 1.4); D.gaze = [0, .1]; yield 1.8; mood('glare'); hmph(); yield 1.6; D.gaze = null; D.tickle = 0; }
+function blast(from, dir, test) { S.gust = from; S.gustDir = dir; kudzu.drop(test, S.beat); kudzu.tips = kudzu.tips.filter(t => t.lead || t.p[2] < 0 || random() < .4); }
+function* play() {
+  for (;;) {
+    if (!D.touched) {
+      mood('asleep'); shot('bed', .9); D.gaze = [0, -.3]; D.day = 0; yield 1.5; D.line = 1; yield* until(() => D.touched, 5.5);
+      if (!D.touched) { mood('peek', .8); D.gaze = [0, .05]; yield 2.4; D.gaze = [-.5, .1]; yield 1.5; D.gaze = [.5, 0]; yield 1.5; } else yield 1.5;
+    }
+    mood('glare', .8); D.gaze = null; D.line = 0; shot('face', .8); hmph(); yield 1; D.line = 2; yield* until(() => D.touched, 9);
+    if (!D.touched) for (const [x, z] of [[-.5, .15], [.52, .1]]) kudzu.sprout([x, -1.25, z], [0, 1, .1], floor(S.beat) + 1, { life: 70 });
+    D.grow = true; D.music = 1; D.day = .1;
+    yield* until(() => D.cover > .05); mood('offended'); grumble(); yield 5; mood('scowl'); D.day = .16;
+    yield* until(() => D.cover > .15); mood('glare'); hmph(); yield 4; mood('scowl'); D.day = .2;
+    yield* until(() => D.cover > .27); yield* huff(); mood('glare'); yield 2; hmph(); yield 3; mood('scowl'); D.day = .25;
+    yield* until(() => D.cover > .36); D.twitch = 1; D.day = .30; yield* until(() => D.cover > .47);
+    // the eyebrow is keeping time, and he finds out
+    shot('eyes', 1.3); yield 3; mood('caught', 1.5); D.gaze = [0, .1]; D.twitch = 0; yield 2; mood('shifty'); D.gaze = [-.55, .05]; yield 1.6; D.gaze = [.55, .05]; yield 1.6; mood('glare'); D.gaze = null; grumble(); shot('face', 1); yield 4; mood('scowl'); D.day = .38;
+    yield* until(() => D.cover > .58); D.twitch = .8; D.nod = .5; yield* until(() => D.cover > .68);
+    mood('bliss', .5); D.nod = 1; D.hum = 1; D.day = .46; shot('low', .7); yield* until(() => D.cover > .88);
+    yield* until(() => S.beat % 8 < .1);
+    // nothing moves while he makes up his mind
+    D.hush = 0; D.hum = 0; D.nod = D.twitch = 0; D.grow = false; D.wind = .05; D.music = 0; shot('eyes', .9); mood('breath', .5); snd?.blow(beatTime(S.beat + 1.6), 1.7, 380, 1100, .16, .85); yield* until(() => S.beat % 4 > 3.9);
+    yield* until(() => S.beat % 4 < 1);
+    const b0 = D.song = floor(S.beat), at = n => until(() => S.beat >= b0 + n);
+    D.hush = 1; D.wind = .3; mood('sing'); D.halo = .35; D.bloom = 1; kudzu.burst(900, S.beat); D.day = .66; D.quake = .35; yield* at(3); D.quake = 0; shot('low', .5); yield* at(10); D.petals = .25; shot('face', .5);
+    yield* at(16); shot('hills', .45); D.choir = .25; D.quake = .8; S.away = 1; yield* at(22); D.quake = .4; yield* at(26); shot('all', .32); D.choir = 1; D.day = 1; D.halo = 1; D.exposure = .90; D.quake = .7; yield* at(32); D.choirSing = 1; D.petals = .7; D.quake = 0; D.clap = .35;
+    yield* at(48); D.petals = 1; D.clap = .7; yield* at(64); D.clap = 1; yield* at(74);
+    D.song = -1; D.choirSing = 0; mood('beam', .7); yield 4; shot('face', .55); yield 7; D.clap = .4; D.petals = .4; yield 3; D.clap = 0; yield 3; D.petals = .1;
+    // oh. you are still there.
+    mood('caught', 1.4); D.gaze = [0, .05]; D.wind = .08; yield 3.4; mood('shifty'); D.gaze = [-.6, .05]; yield 1.4; D.gaze = [.6, .05]; yield 1.4; D.gaze = [0, .02]; yield 1; speak([0, .16, 40, 38, 'm', .5, .9, .03], [.3, .2, 41, 36, 'm', .55, .9, .04]); D.choir = 0; D.halo = .3; yield 2.4;
+    mood('glare', 1.6); yield 1.6; mood('shaking', 2); D.shake = 1.0; D.quake = .8; D.wind = 1; S.away = 1;
+    const T = S.beat; S.gust = [0, 0, 0]; S.gustDir = [0, .5, .5]; kudzu.drop(() => .2 + random() * 3.6, T); kudzu.tips = []; D.touched = false; snd?.blow(beatTime(T), 2.6, 700, 2400, .7, .3);
+    for (let i = 0; i < 9; i++) { D.yaw = (i % 2 ? -1 : 1) * .62 * (1 - i / 14); F.yaw.w = 13; if (i % 2 === 0) grumble(); yield .46; } D.yaw = 0; F.yaw.w = 3.2;
+    D.quake = 0; D.halo = 0; D.day = 0; D.exposure = 1.12; D.bloom = 0; D.petals = 0; D.wind = .22; const a = D.shows * 2.4, q = D.shows ? .16 + .03 * D.shows : 0; medals.buds.push(...surface([.05 + sin(a) * q, 1.03, .10 + cos(a) * q]), -8, ...norm([.12, 1, .10]), .17, 1, 0, 0, .3, FOREVER, 0, 1, 0); medals.buds.dirty = true; D.shows++;
+    mood('glare'); yield 6; hmph(); mood('scowl'); yield* until(() => D.touched, 8);
+  }
+}
+let plot = play(), act = null, wake = 0, actWake = 0, budding = null;
+
+function direct(dt) {
+  const b0 = S.beat; S.time += dt; S.beat += dt / SPB; const b = S.beat;
+  if (act) { while (b >= actWake) { const q = act.next(); if (q.done) { act = null; break; } actWake = b + (q.value || .001); if (!q.value) break; } } else while (b >= wake) { const q = plot.next(); wake = b + (q.value || .001); if (!q.value) break; }
+  // growth, one crotchet at a time, a few tips per frame
+  if (D.grow && floor(b) > floor(b0)) { const want = kudzu.most = 7 + D.cover * 40; for (let i = 0; i < 2 && kudzu.tips.length < want; i++) kudzu.shoot(floor(b)); budding = kudzu.growing(floor(b), 5); }
+  if (budding) for (let i = 0; i < 9; i++) if (budding.next().done) { budding = null; break; }
+  if (floor(b / 16) > floor(b0 / 16)) kudzu.sweep(b);
+  lead(b, dt); D.cover += (min(kudzu.covered / FULL, 1) - D.cover) * min(dt * 1.5, 1);
+  // tickling: leaves or a finger under the nose
+  if (D.tickle > 1 && !act && D.song < 0 && D.hush && D.grow && !['bliss', 'caught', 'shaking', 'fill', 'blow'].includes(D.mood)) { act = sneeze(); actWake = b; }
+  D.tickle = max(D.tickle - dt * .12, D.tickle < -1 ? D.tickle : 0);
+
+  // where he looks
+  const m = { ...REST, ...MOODS[D.mood] }, frac = b % 1, k2 = floor(b) % 2; let gx, gy;
+  if (D.gaze) [gx, gy] = D.gaze; else if (S.time - pointer.t < 3.5) { gx = clamp(pointer.x * .62, -.62, .62); gy = clamp(pointer.y * .45, -.42, .42); }
+  else { if (S.time > D.nextGlance || !D.glance) { D.nextGlance = S.time + 1.2 + random() * 3.2; const t = kudzu.tips[floor(random() * kudzu.tips.length)]; D.glance = t && random() < .6 ? [clamp(t.p[0] * .8, -.6, .6), clamp(t.p[1] * .5, -.4, .4)] : [(random() - .5) * .16, .02 + random() * .06]; } [gx, gy] = D.glance; }
+  F.yaw.to = D.yaw + gx * .26; const s1 = S.time; F.lookX.to = clamp(gx - F.yaw.x, -.6, .6) + .012 * sin(s1 * 1.3 + 2 * sin(s1 * .7)); F.lookY.to = gy * .8 + F.pitch.x + .008 * sin(s1 * 1.7);
+  // blinks, words, the beat
+  if (S.time > D.blink + .13) D.blink = S.time + 1.8 + random() * 4.5; const blink = S.time > D.blink ? 1 : 0;
+  let jaw = m.jaw, puck = m.pucker, sung = 0; D.say = D.say.filter(q => b < q[0] + q[1] + 1); for (const [t, d, j] of D.say) if (b > t && b < t + d) jaw = max(jaw, j);
+  if (D.song >= 0) for (const [t, n, d] of TUNE) { const q = b - D.song - t; if (q >= 0 && q < d) { sung = 1; const e = q > d - .22 && n !== 62 ? .5 : 1; jaw = (.58 + .034 * (n - 50)) * e + .10 * exp(-q * 4); puck = mix(.75, .30, (n - 50) / 12); } }
+  const tw = D.twitch * exp(-frac * 5) * .95;
+  F.browL.to = m.brow[0] + (k2 ? tw : 0); F.browR.to = m.brow[1] + (k2 ? 0 : tw * .35); F.knit.to = m.knit; F.squint.to = m.squint; F.jaw.to = jaw; F.smile.to = m.smile; F.pucker.to = puck; F.puff.to = m.puff;
+  F.uL.to = blink ? min(m.lidU[0], -.33) : m.lidU[0] + (m.lidU[0] > 0 ? gy * .18 : 0); F.uR.to = blink ? min(m.lidU[1], -.33) : m.lidU[1] + (m.lidU[1] > 0 ? gy * .18 : 0); F.lL.to = m.lidL[0]; F.lR.to = m.lidL[1];
+  F.pitch.to = m.pitch + D.nod * (.075 * exp(-frac * 3.4) - .02) - (D.gaze || D.song >= 0 ? 0 : gy * .12) + (sung ? -.03 * sin(b * PI / 4) : 0); F.roll.to = m.roll + D.nod * .035 * sin(b * PI / 2) + (sung ? .03 * sin(b * PI / 8) : 0);
+  for (const n of ['browL', 'browR']) F[n].w = D.twitch && !act ? 17 : 7;
+  let grind = 0; const n = max(1, ceil(dt / .012)); for (const k in F) { const f = F[k]; for (let i = 0; i < n; i++) f.step(dt / n, f.w * (k[0] === 'l' || k[0] === 'u' ? 1 : D.quick)); if (k !== 'lookX' && k !== 'lookY' && k !== 'jaw') grind += abs(f.v) * (k === 'yaw' || k === 'pitch' ? 2.4 : .22); }
+  Object.assign(hero, { brow: [F.browL.x, F.browR.x, F.knit.x, F.squint.x], mouth: [F.jaw.x, F.smile.x, F.pucker.x, F.puff.x], lidU: [F.uL.x, F.uR.x], lidL: [F.lL.x, F.lR.x], yaw: F.yaw.x, pitch: F.pitch.x, roll: F.roll.x, look: [F.lookX.x, F.lookY.x] });
+
+  // light, wind, camera
+  const ease = (o, k, to, rate) => { o[k] += (to - o[k]) * (1 - exp(-dt * rate)); };
+  ease(S, 'day', D.day, D.day < S.day ? .55 : .30); ease(S, 'halo', D.halo, .32); if (D.halo === 0 && S.halo < .004) S.halo = 0; ease(S, 'petals', D.petals, .5); if (D.petals === 0 && S.petals < .004) S.petals = 0; ease(S, 'wind', D.wind, 1.6); ease(S, 'hush', D.hush, 3); ease(S, 'away', 0, .10); ease(S, 'exposure', D.exposure, .4); ease(hero, 'clap', D.clap, .9); ease(hero, 'bloom', D.bloom, D.bloom ? .28 : 1); ease(D, 'shakeX', 0, 2.4);
+  if (D.shake) { D.shakeX = D.shake; D.shake = 0; } const sh = (D.shakeX + S.quake * .35) * (calmMotion ? .15 : 1); ease(S, 'quake', D.quake, 2.5);
+  const c = SHOTS[D.shot]; ['yaw', 'pitch', 'dist', 'x', 'y', 'z'].forEach((k, i) => { cam[k].to = c[i]; for (let j = 0; j < n; j++) cam[k].step(dt / n); }); const par = S.time - pointer.t < 6 ? 1 : 0; ease(D, 'px', pointer.x * par, 1.2); ease(D, 'py', pointer.y * par, 1.2);
+  const j = f => sh * .012 * (sin(S.time * f) + sin(S.time * f * 1.7 + 1)); S.cam = { yaw: cam.yaw.x + .05 * sin(S.time * .11) + D.px * .10, pitch: cam.pitch.x + .012 * sin(S.time * .17) + D.py * .03, dist: cam.dist.x, aim: [cam.x.x + j(41), cam.y.x + j(47), cam.z.x] };
+  // the hills
+  for (const h of choir) { const up = D.choir * 1.0 > h.late * .98 ? 1 : 0, sing = D.choirSing || (D.song >= 0 && h.rise > .8); ease(h, 'rise', up, up ? .75 : .9); if (h.rise < .003) h.rise = 0; ease(h, 'bloom', D.bloom && h.rise > .5 ? 1 : 0, .6); ease(h, 'clap', D.clap * h.rise, .8);
+    const q = (b + h.voice * .25) % 4 / 4, open = sing ? .62 + .34 * sin(PI * min(q * 1.15, 1)) : 0, e = 1 - exp(-dt * 6), awake = h.rise > .35; h.sway = .035 * sin(b * PI / 4 + h.voice * 2) - (sing ? .06 : 0); h.roll = .035 * sin(b * PI / 4 + h.voice * 6) * h.rise;
+    const to = { brow: [sing ? .8 : .1, sing ? .8 : .1, .2, .2], mouth: [open, sing ? .1 : D.clap ? .8 : -.1, sing ? .35 : 0, 0], lidU: awake && !sing ? .35 : -.33 }; h.brow = h.brow.map((v, i) => v + (to.brow[i] - v) * e); h.mouth = h.mouth.map((v, i) => v + (to.mouth[i] - v) * e); h.lidU = h.lidU.map(v => v + (to.lidU - v) * e); }
+  title.classList.toggle('on', D.line === 1); hint.classList.toggle('on', D.line === 2 && !D.touched && D.cover < .3); if (snd) listen(b, grind);
+}
+const FULL = 950;
+
+// Follow every finger that is drawing.
+function lead(b, dt) {
+  for (const L of pointer.leads.values()) { const t = L.tip; if (!L.to) continue; let n = floor(min(dt * 2.6 / REACH, 14)); const d0 = hypot(...add(L.to, t.p, -1));
+    for (let i = 0; i < n && L.stuck < 8; i++) { const w = add(L.to, t.p, -1), d = hypot(...w); if (d < .05) break; kudzu.creep(t, norm(w), b + i * .02, b + (i + 1) * .02); L.gone += REACH; if (hypot(...add(L.to, t.p, -1)) > d - REACH * .3) L.stuck++; }
+    if (hypot(t.p[0] % 1 - .075 * Math.sign(t.p[0]), t.p[1] + .30, t.p[2] - .95) < .17) D.tickle += dt * (d0 > .05 ? .9 : .5);
+    const slot = ceil(b * 2 + .5) / 2; /* far enough ahead for listen() to catch it */ if (slot > L.slot && L.gone > .05) { L.slot = slot; L.gone = 0; const i = kudzu.bud(t, slot); if (i >= 0 && random() < .4) kudzu.sprout(t.p, add(t.d, cross(t.n, t.d), random() < .5 ? 1.2 : -1.2), slot, { rad: .006, life: 14 + random() * 26 }); } }
+}
+function listen(b, grind) {
+  const s = snd; s.now = s.clock ?? s.ac.currentTime; const A = s.now - b * SPB; if (s.off === undefined || abs(A - s.off) > .08) { s.off = A; s.next = null; } else s.off += (A - s.off) * .02;
+  const c = D.cover, song = D.song >= 0, pb = song ? b - D.song : 0;
+  s.set('pluck', D.music || song ? .62 : 0, D.music || song ? .1 : .5); s.set('bass', D.music ? step(.04, .25, c) * .5 : song ? .45 + .35 * step(12, 34, pb) : 0); s.set('pad', D.music ? step(.12, .6, c) * .55 : song ? step(-4, 34, pb) * .55 + .16 : 0, .8); s.set('hero', 1); s.set('low', song && pb > 15.5 ? (pb > 31.5 ? .52 : .30) : 0, 1.4); s.set('high', song && pb > 31.5 ? .46 : 0, 1.2);
+  s.set('clap', (.05 * S.wind * min(kudzu.leaves.n / 3000, 1) + 2.6 * hero.clap ** 1.3) * (song ? .55 : 1), .3); s.set('wind', .035 + .10 * S.wind, .4); s.set('quake', min(grind * .55 + S.quake * .8 + D.shakeX * .9, 1.4), .08);
+  if (s.next === null) s.next = ceil(b * 2) / 2;
+  while (s.next < b + .16 / SPB) { slot(s, s.next); s.next += .5; }
+}
+// Everything that sounds on one half-beat.
+const chordAt = q => D.song >= 0 && q - D.song >= 64 ? 0 : ((floor((q - max(D.song, 0)) / 4) % 8) + 8) % 8;
+// High on his head is high on the keyboard, bent to the nearest note of the chord.
+const pitch = (y, q) => { const tones = CHORDS[chordAt(q)][1], m = Math.round(mix(62, 91, clamp((y + 1.15) / 2.2))); for (let k = 0; k < 12; k++) { const u = m + (k & 1 ? -1 : 1) * (k + 1 >> 1); if (tones.includes(u % 12)) return u; } return m; };
+const ring = (s, x, y, q, vel) => s.pluck(max(s.off + q * SPB + random() * .008, s.now), pitch(y, q), vel, clamp(x * .9, -.8, .8));
+function slot(s, q) {
+  const t = s.off + q * SPB, sing = D.song >= 0, h = ((q - max(D.song, 0)) % 4 + 4) % 4, bass = CHORDS[chordAt(q)][0];
+  if (h === 0) s.chord(chordAt(q), t);
+  if (D.music || sing) { if (h === 0) s.bass(t, bass, 1); else if (h === 2) s.bass(t, bass + 7, .7); else if (h === 3.5 && D.cover > .5) s.bass(t, bass + 12, .4); }
+  if (D.hush > .5 && (D.music || sing)) { // the buds the light is passing now; at most five, all different
+    const B = kudzu.buds, hits = [], used = new Set(); for (let i = 0; i < B.n; i++) { const o = i * 16, a = q - B.data[o + 3]; if (a > -.01 && B.data[o + 12] >= FOREVER && abs(a % LOOP) < .02) hits.push(o); }
+    const n = min(hits.length, 5), v = (.75 / sqrt(max(n, 1)) + .15) * (q % 1 ? .7 : 1);
+    for (let i = 0; i < n * 3 && used.size < n; i++) { const o = hits[floor(random() * hits.length)], m = pitch(B.data[o + 1], q); if (used.has(m)) continue; used.add(m); ring(s, B.data[o], B.data[o + 1], q, v * (.8 + .4 * random())); } }
+  // he hums the root before he dares to sing
+  if (D.hum && h === 0) { const m = bass < 34 ? bass + 12 : bass; s.voice(t, 3.5 * SPB, m, m, 'm', .6, .08, 14); }
+  if (sing) for (const [b, m, d] of TUNE) if (abs(D.song + b - q) < .01) s.voice(t, d * SPB - .10, m, m, m > 58 ? 'a' : 'o', b < 16 ? .62 : b < 32 ? .8 : 1, .05, 26);
+}
+
+/* ── hands ── */
+const hint = document.getElementById('hint'), title = document.getElementById('title'), calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The spot on his head under a page point: march the ray, or take the nearest miss.
+function under(cx, cy) {
+  const x = cx / innerWidth * 2 - 1, y = 1 - cy / innerHeight * 2, w = (z) => { const q = [0, 1, 2, 3].map(i => S.inv[i] * x + S.inv[i + 4] * y + S.inv[i + 8] * z + S.inv[i + 12]); return [q[0] / q[3], q[1] / q[3], q[2] / q[3]]; };
+  const m = euler(hero.yaw, hero.pitch, hero.roll), c = [0, -.95, -.2], local = p => { const q = add(p, c, -1); return add([m[0] * q[0] + m[1] * q[1] + m[2] * q[2], m[3] * q[0] + m[4] * q[1] + m[5] * q[2], m[6] * q[0] + m[7] * q[1] + m[8] * q[2]], c); };
+  const a = local(S.eye), d = norm(add(local(w(1)), a, -1)); let t = hypot(...a) - 1.9, best = 1e9, at = null; for (let i = 0; i < 90 && t < 14; i++) { const p = add(a, d, t), h = head(...p); if (h < best) { best = h; at = p; } if (h < .003) break; t += max(h * .8, .006); }
+  at = surface(at, .008); for (let i = 0; i < 12 && shy(...at, true) > 0; i++) { const g = norm(slope(at, .02, true)); at = surface(add(at, g, -.03), .008); } if (at[1] < -1.3) at[1] = -1.3; return { at, near: best < .5 };
+}
+const track = e => { pointer.x = e.clientX / innerWidth * 2 - 1; pointer.y = 1 - e.clientY / innerHeight * 2; pointer.t = S.time; };
+canvas.addEventListener('pointerdown', e => { track(e); listenUp(); if (D.song >= 0 || !D.hush) return; const { at, near } = under(e.clientX, e.clientY); if (!near) return; canvas.setPointerCapture(e.pointerId); if (D.mood === 'asleep' || D.mood === 'peek') { if (!D.touched) { mood('startled', 1.6); D.gaze = [pointer.x * .5, pointer.y * .4]; wake = min(wake, S.beat); } }
+  D.touched = true; D.line = 0; const b = S.beat, tip = kudzu.sprout(at, [random() - .5, .6, random() - .5], b, { lead: true, life: 1e9, rad: .012 }); pointer.leads.set(e.pointerId, { tip, to: at, gone: 1, slot: 0, stuck: 0 }); for (let i = 0; i < 5; i++) kudzu.creep(tip, null, b + i * .05, b + i * .05 + .05); });
+canvas.addEventListener('pointermove', e => { track(e); const L = pointer.leads.get(e.pointerId); if (L) { L.to = under(e.clientX, e.clientY).at; L.stuck = 0; } });
+const lift = e => { const L = pointer.leads.get(e.pointerId); if (!L) return; pointer.leads.delete(e.pointerId); L.tip.lead = false; L.tip.life = 46; L.tip.off = 0; for (const k of [1, -1]) kudzu.sprout(L.tip.p, add(L.tip.d, cross(L.tip.n, L.tip.d), k), S.beat, { rad: .008, life: 36 }); };
+canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); listenUp(); if (D.song >= 0 || !D.hush) return; D.touched = true; const a = random() * TAU; kudzu.sprout(surface([sin(a) * .5, random() * 1.6 - .9, .7]), [0, 1, 0], S.beat, { life: 50 }); } });
+const btn = document.getElementById('sound');
+let ready = null; const tune = () => ready ??= new Sound(new AudioContext({ latencyHint: 'interactive', sampleRate: RATE }));
+function listenUp() { if (snd || muted) return; tune(); snd = ready; snd.now = snd.ac.currentTime; snd.ac.resume(); btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); }
+btn.addEventListener('click', () => { if (!snd) { muted = false; listenUp(); return; } muted = !muted; snd.out.gain.setTargetAtTime(muted ? 0 : .60, snd.ac.currentTime, .05); btn.classList.toggle('on', !muted); btn.setAttribute('aria-pressed', String(!muted)); });
+document.addEventListener('visibilitychange', () => { if (snd) document.hidden ? snd.ac.suspend() : snd.ac.resume(); });
+
+/* ── loop ── */
+const SCALES = [.42, .5, .6, .72, .85, 1]; let level = 3, least = 0, most = 5, slow = 0, quick = 0, last = 0;
+function fit() { const d = min(devicePixelRatio || 1, 2), px = (canvas.width = Math.round(innerWidth * d)) * (canvas.height = Math.round(innerHeight * d)); least = max(SCALES.findIndex(q => px * q * q > 5.5e5), 0) || (px > 5.5e5 ? 0 : 5); most = 5; level = max(px < 1.3e6 ? 5 : px < 2.3e6 ? 4 : px < 4e6 ? 2 : 1, least); S.scale = SCALES[level]; }
+// Hold 60 frames a second by giving up resolution, and take it back when there is room.
+function pace(ms) { if (ms > 200 || S.time < 3) return; if (ms > 19.5) { slow++; quick = 0; } else { slow = max(slow - .5, 0); quick++; } if (slow > 24 && level > least) { level--; most = level; slow = quick = 0; } else if (level < 5 && quick > (level < most ? 420 : 2400)) { most = max(most, ++level); slow = quick = 0; } S.scale = SCALES[level]; }
+function frame(now) { const ms = now - last; last = now; direct(clamp(ms / 1000, .001, .05)); render(); pace(ms); requestAnimationFrame(frame); }
+addEventListener('resize', fit); fit();
+// Compile everything before anybody is looking.
+{ const keep = { ...S }, sz = [canvas.width, canvas.height]; canvas.width = canvas.height = 64; Object.assign(S, { halo: 1, petals: 1 }); medals.buds.push(0, 1, 0, 0, 0, 1, 0, .1, 1, 0, 0, 0, FOREVER, 0, 1, 0); kudzu.sprout([0, 1, 0], [1, 0, 0], 0); kudzu.beat(0); render(); kudzu.clear(); medals.clear(); Object.assign(S, keep); [canvas.width, canvas.height] = sz; }
+window.hu = { S, D, F, cam, hero, choir, kudzu, thicket, medals, Sound, CHORDS, render, direct, mood, shot, gl, canvas, under, tCarve, marks: f => mark = f || (() => {}), get err() { return gl.getError(); }, get snd() { return snd; }, set snd(v) { snd = v; }, play(fn) { act = fn(); actWake = S.beat; }, sneeze, huff,
+  run(sec, dt = 1 / 30) { for (let i = 0; i < sec / dt; i++) direct(dt); }, grow(n) { for (let i = 0; i < n; i++) { for (let k = 0; k < 3; k++) kudzu.shoot(S.beat); kudzu.beat(S.beat, 5); S.beat++; } } };
+direct(.001); render(); document.body.classList.add('up'); requestAnimationFrame(t => { last = t; frame(t); });
+[() => supply('noise'), () => supply('valley'), () => supply('applause'), tune].forEach((f, i) => setTimeout(f, 500 + i * 300));
+</script>
+</body>
+</html>
