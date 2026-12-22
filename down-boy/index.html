@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Down, Boy</title>
+<meta name="description" content="An etymologist abseils to the bottom of a word.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;background:#07030a;color:#f3e9d8;overflow:hidden;font-family:"DB Garamond",Georgia,serif;-webkit-user-select:none;user-select:none;touch-action:none;cursor:crosshair}
+  #c{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s}
+  .ready #c{opacity:1}
+  #load{position:fixed;inset:0;display:grid;place-items:center;font-style:italic;font-size:20px;letter-spacing:.01em;transition:opacity 1s;padding:2em;text-align:center}
+  #load::after{content:"";position:fixed;left:50%;top:0;width:1px;height:calc(var(--p,0)*46vh);background:#f3e9d8;transition:height .4s}
+  .ready #load{opacity:0;pointer-events:none}
+  #title{position:fixed;isolation:isolate;left:0;right:0;bottom:7vh;text-align:center;opacity:0;transition:opacity 1.4s .9s,transform 1.4s;pointer-events:none;text-shadow:0 0 34px #0009,0 2px 10px #0009}
+  .ready[data-phase=title] #title{opacity:1}
+  body:not([data-phase=title]) #title{transform:translateY(-12vh);transition:opacity .7s,transform 1.4s}
+  #title::before{content:"";position:fixed;left:0;right:0;bottom:0;height:62vh;z-index:-1;background:linear-gradient(to top,#0c0310e6 0,#0c0310b0 30%,#0c031000 100%)}
+  h1{font:italic 400 clamp(64px,13vw,190px)/.86 "DB Fell",Georgia,serif;letter-spacing:-.035em}
+  #title p{font-size:clamp(17px,1.7vw,23px);margin-top:.9em}
+  #title p+p{font-style:italic;opacity:.86;margin-top:.25em}
+  #say{position:fixed;left:50%;bottom:6.2vh;transform:translate(-50%,10px);width:min(660px,86vw);text-align:center;opacity:0;transition:opacity .8s,transform .8s;pointer-events:none;text-shadow:0 0 5px #000,0 0 22px #000c,0 0 60px #000a}
+  #say::before{content:"";position:absolute;inset:-46px -90px;z-index:-1;background:radial-gradient(closest-side,#0a0408c4,#0a040873 55%,#0a040800)}
+  #say.on{opacity:1;transform:translate(-50%,0)}
+  #say b{display:block;font:italic 400 clamp(23px,2.7vw,36px)/1.15 "DB Garamond",Georgia,serif;margin-bottom:.28em}
+  #say span{font-size:clamp(16px,1.45vw,20px);line-height:1.38;display:block;text-wrap:balance}
+  #year{position:fixed;left:28px;bottom:22px;font:400 clamp(22px,2.3vw,32px)/1 "DB Fell",Georgia,serif;opacity:0;transition:opacity 1.2s;pointer-events:none;text-shadow:0 0 14px #000}
+  body[data-phase=shaft] #year{opacity:.92}
+  body[data-phase=pet]{cursor:grab}
+  button{font:italic 17px "DB Garamond",Georgia,serif;color:inherit;background:none;border:0;padding:12px 14px;cursor:pointer;opacity:.7;text-shadow:0 0 10px #000}
+  button:hover{opacity:1}
+  button:focus-visible{outline:1px solid currentColor;outline-offset:-4px;opacity:1}
+  #mute{position:fixed;right:14px;bottom:10px}
+  #end{position:fixed;left:7vw;top:26vh;opacity:0;pointer-events:none;transition:opacity 2.6s;text-shadow:0 0 24px #000}
+  .card #end{opacity:1;pointer-events:auto}
+  #end b{display:block;font:400 clamp(32px,4.4vw,60px)/1.05 "DB Fell",Georgia,serif}
+  #end i{font-size:clamp(19px,2vw,27px);display:block;margin:.2em 0 .5em}
+  #end button{margin-left:-14px;opacity:.9;font-size:19px}
+  @media (max-width:640px){#title{padding:0 26px}#title p{text-wrap:balance}#say{bottom:13vh}#year{left:18px;bottom:20px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A climber abseils down a deep shaft whose walls are the history of the word adulatory. At the bottom there is a dog."></canvas>
+<div id="load" role="status">Cutting six thousand years of wall</div>
+<div id="title"><h1>Down, Boy</h1><p>An etymologist goes to the bottom of a word.</p><p>Hold to drop, let go to brake. The lamp follows your pointer.</p></div>
+<div id="year"></div>
+<div id="say" aria-live="polite"><b></b><span></span></div>
+<div id="end"><b>adulatory, <em>adj.</em></b><i>See dog.</i><button id="again">Go down again</button></div>
+<button id="mute" aria-pressed="false">sound on</button>
+<script src="js/gl.js"></script>
+<script src="js/strata.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/render.js"></script>
+<script src="js/bodies.js"></script>
+<script src="js/poses.js"></script>
+<script src="js/outside.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+<script>DB.boot();</script>
+</body>
+</html>
