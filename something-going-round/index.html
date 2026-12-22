@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Something Going Round</title>
+<meta name="description" content="One drop of blood, seen from above by candlelight.">
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="A drop of blood under a microscope, which turns out to be a ballroom seen from above"></canvas>
+<header id="title">
+  <h1>Something Going Round</h1>
+  <button id="go">Look closer</button>
+  <p>Six minutes. There is a band.</p>
+</header>
+<p id="say" aria-live="polite"></p>
+<p id="year"></p>
+<div id="gauge"><span id="temp">36.6°</span><span id="bpm">♩ = 112</span></div>
+<nav id="ctl"><button id="snd">sound on</button><button id="next">next dance</button></nav>
+<p id="sorry">This needs a browser with WebGL 2 and float render targets.</p>
+<script src="js/gl.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/music.js"></script>
+<script src="js/ball.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
