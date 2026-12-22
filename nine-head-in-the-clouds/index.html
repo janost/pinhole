@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine head in the clouds</title>
+<meta name="description" content="A dust devil in a Stetson drives nine head of cloud across a salt flat.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23233c66'/><path d='M3 20q13 6 26 0q-2-3-6-3l-1-8q-3-3-6-1q-3-2-6 1l-1 8q-4 0-6 3z' fill='%23c79a63'/><path d='M9 16q7 3 14 0v2q-7 3-14 0z' fill='%23851c12'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Cattle made of cloud crossing a flooded salt flat, herded by a dust devil in a hat"></canvas>
+
+<header id="title" aria-label="Nine head in the clouds"></header>
+
+<section id="ad">
+  <h2>Drover wanted. Competencies:</h2>
+  <dl>
+    <div><dt>Walking</dt><dd><span class="m">Point at</span><span class="t">Touch</span> the ground. The dust devil goes there, more or less.</dd></div>
+    <div><dt>Herding</dt><dd>The cattle would rather be wherever it isn't.</dd></div>
+    <div><dt>Roping</dt><dd><span class="m">Click</span><span class="t">Tap</span> a cow. It will rain.</dd></div>
+    <div><dt>Looking</dt><dd><span class="m">Drag to look around, scroll to come closer. Hold T to hurry the sun.</span><span class="t">Two fingers to look around or come closer.</span></dd></div>
+  </dl>
+  <p>Hat provided.</p>
+</section>
+
+<p id="say" role="status"></p>
+<div id="brands"></div>
+<div id="tally"><span id="hats"></span><button id="bSound" type="button">sound</button><button id="bWords" type="button">words</button></div>
+<div id="ring" aria-hidden="true"><svg viewBox="-20 -20 40 40"><ellipse rx="15" ry="9" fill="none" stroke="#20130a" stroke-width="3.4"/><ellipse rx="15" ry="9" fill="none" stroke="#b98a55" stroke-width="2.4"/><ellipse rx="15" ry="9" fill="none" stroke="#f3dcb0" stroke-width="2" stroke-dasharray="1.2 1.2"/></svg></div>
+<p id="wait">Finding the hat</p>
+
+<script src="gl.js"></script>
+<script src="glsl.js"></script>
+<script src="glsl-herd.js"></script>
+<script src="glsl-scene.js"></script>
+<script src="world.js"></script>
+<script src="herd.js"></script>
+<script src="drover.js"></script>
+<script src="main.js"></script>
+<script src="play.js"></script>
+<script src="sound.js"></script>
+<script src="rope.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>

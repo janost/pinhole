@@ -1,0 +1,47 @@
+:root { --ink: #fbf1dd; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, P052, "Book Antiqua", Georgia, serif; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: var(--ink); font: 16px/1.45 var(--serif); -webkit-font-smoothing: antialiased; }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; touch-action: none; opacity: 0; transition: opacity 2.4s ease-out; }
+body.up canvas { opacity: 1; }
+body.fine canvas { cursor: none; }
+
+#title { position: fixed; left: 50%; top: 7.5vh; width: min(88vw, 1120px); transform: translateX(-52%); pointer-events: none; filter: drop-shadow(0 3px 10px #0006); transition: opacity 1.8s; }
+#title svg { display: block; width: 100%; overflow: visible; }
+#ad { position: fixed; left: clamp(18px, 4vw, 60px); bottom: 84px; max-width: 25em; margin: 0; pointer-events: none; text-shadow: 0 1px 2px #000a, 0 0 18px #0009; opacity: 0; transition: opacity 1.6s; }
+#ad::before { content: ""; position: absolute; inset: -60px -90px -50px -120px; z-index: -1; background: radial-gradient(closest-side, #0d1024b8, #0d102480 55%, transparent); }
+body.up #ad { opacity: 1; transition-delay: 3.2s; }
+#ad h2 { font-size: 1.12em; font-weight: 600; margin: 0 0 .5em; }
+#ad dl { margin: 0; display: grid; gap: .32em; }
+#ad dl div { display: grid; grid-template-columns: 5.2em 1fr; }
+#ad dt { font-style: italic; opacity: .8; }
+#ad dd { margin: 0; }
+#ad p { margin: .6em 0 0; font-style: italic; opacity: .8; }
+body.begun #title, body.begun #ad { opacity: 0; transition-delay: 0s; }
+
+#brands { position: fixed; left: clamp(14px, 3.7vw, 56px); bottom: 26px; display: flex; gap: 9px; opacity: 0; transition: opacity 1.6s; }
+body.up #brands, body.up #tally { opacity: 1; }
+#brands button { all: unset; position: relative; width: 27px; height: 27px; cursor: pointer; filter: drop-shadow(0 1px 2px #000b); }
+#brands svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+#brands svg + svg { stroke: #ffcf7a; }
+#brands svg:first-child { opacity: .42; }
+#brands button.gone { opacity: .18; }
+#brands button::after { content: attr(data-t); position: absolute; left: 0; bottom: 36px; white-space: nowrap; font-style: italic; text-shadow: 0 1px 3px #000c; opacity: 0; transition: opacity .25s; pointer-events: none; }
+#brands button:hover::after, #brands button:focus-visible::after { opacity: 1; }
+#brands button:focus-visible, #tally button:focus-visible { outline: 2px solid #ffcf7a; outline-offset: 3px; }
+
+#tally { position: fixed; right: clamp(14px, 3.7vw, 56px); bottom: 24px; display: flex; gap: 18px; align-items: baseline; text-shadow: 0 1px 3px #000c; opacity: 0; transition: opacity 1.6s; font-variant-numeric: tabular-nums; }
+#tally button { all: unset; cursor: pointer; font-style: italic; opacity: .85; }
+#tally button:hover { opacity: 1; text-decoration: underline; text-underline-offset: .25em; }
+#tally button[aria-pressed="false"] { text-decoration: line-through; opacity: .55; }
+#say { position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%); width: min(90vw, 34em); margin: 0; text-align: center; font-size: 1.15em; font-style: italic; text-shadow: 0 1px 3px #000c, 0 0 20px #0009; opacity: 0; transition: opacity 1.2s; pointer-events: none; text-wrap: balance; }
+#say.on { opacity: 1; }
+#ring { position: fixed; left: 0; top: 0; width: 44px; height: 44px; margin: -22px; pointer-events: none; display: none; filter: drop-shadow(0 1px 2px #0009); }
+#ring svg { width: 100%; height: 100%; overflow: visible; transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); }
+body.fine.up #ring { display: block; }
+#ring.over svg { transform: scale(1.7); }
+#wait { position: fixed; inset: 0; margin: auto; height: 1.5em; text-align: center; font-style: italic; opacity: .7; transition: opacity 1s; pointer-events: none; }
+body.up #wait { opacity: 0; }
+body.quiet #title, body.quiet #ad, body.quiet #brands, body.quiet #say, body.quiet #hats { opacity: 0 !important; pointer-events: none; }
+body.idle #tally button, body.idle #ring { opacity: 0; }
+.t { display: none; }
+@media (pointer: coarse) { .t { display: inline; } .m { display: none; } }
+@media (max-width: 720px) { #ad { font-size: 14px; right: 18px; } #brands { gap: 4px; bottom: 58px; } #brands button { width: 23px; height: 23px; } #tally { left: 14px; right: 14px; justify-content: space-between; } #ad { bottom: 100px; } #title { top: 9vh; width: 96vw; } }
