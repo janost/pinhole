@@ -1,0 +1,47 @@
+:root { color-scheme: dark; --ink: #3a2320; --card: #fbf4e6; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #1a1016; color: #fff6e6; font-family: Fell, Georgia, serif; }
+#world { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#world.held { cursor: grabbing; }
+#world.knife { cursor: ns-resize; }
+
+/* the invitation */
+#veil { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; overflow: auto; transition: opacity 1.2s; }
+#veil.gone { opacity: 0; pointer-events: none; }
+#card { width: min(500px, 100%); color: var(--ink); text-align: center; transform: rotate(-1.1deg); transition: transform 1.4s cubic-bezier(.5,-.2,.7,1);
+  background: radial-gradient(120% 90% at 30% 15%, #fffdf6, var(--card) 55%, #efe2c8); box-shadow: 0 2px 3px #0004, 0 24px 70px #2008; padding: 13px; border-radius: 3px; }
+#veil.gone #card { transform: translateY(70vh) rotate(7deg); }
+.plate { border: 1px solid #b58b3f; outline: 1px solid #b58b3f66; outline-offset: -6px; padding: 34px 26px 26px; }
+.sc { font: 17px/1.55 FellSC, Fell, serif; letter-spacing: .02em; }
+.names { font: 66px/1.15 Pinyon, cursive; margin: 14px 0 16px; color: #26120f; }
+.names i { font-style: normal; font-size: .62em; margin: 0 .1em; color: #a4762b; }
+.small-names { font-size: 48px; }
+.when { font: italic 21px/1.4 Fell, serif; margin: 20px 0 0; }
+.body { font: 19px/1.5 Fell, serif; margin: 18px 0 0; }
+h1 { font: 34px/1.2 Pinyon, cursive; color: #a4762b; margin: 16px 0 0; }
+.small { font: italic 15px/1.4 Fell, serif; opacity: .78; margin-top: 16px; }
+#card button { font: 19px/1 FellSC, Fell, serif; letter-spacing: .04em; color: #fffaf0; background: #b3152f; border: 0; border-radius: 99px; padding: 14px 28px 15px; margin-top: 24px; cursor: pointer;
+  box-shadow: inset 0 2px 5px #ff9aa8aa, inset 0 -5px 10px #5a0014aa, 0 5px 14px #7a001a66; transition: transform .25s, filter .25s; }
+#card button:hover:not(:disabled) { transform: scale(1.045) rotate(-.6deg); filter: brightness(1.13); }
+#card button:active:not(:disabled) { transform: scale(.97, 1.03); }
+#card button:disabled { background: #a58d72; cursor: progress; box-shadow: none; }
+#card button:focus-visible, #sound:focus-visible { outline: 2px solid #a4762b; outline-offset: 4px; }
+
+/* what they write to each other */
+.letter { position: fixed; left: 0; top: 0; max-width: min(330px, 44vw); font: italic 25px/1.25 Fell, serif; opacity: 0; transition: opacity .9s; pointer-events: none; text-shadow: 0 1px 2px #1a0510, 0 0 14px #1a0510cc, 0 0 30px #1a051088; will-change: transform; text-wrap: balance; }
+.letter.on { opacity: 1; }
+.west { text-align: right; }
+
+#when { position: fixed; left: 0; right: 0; bottom: 22px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 2s; text-shadow: 0 1px 6px #000c; }
+#when.on { opacity: 1; }
+#year { display: block; font: 25px/1.25 FellSC, Fell, serif; letter-spacing: .03em; font-variant-numeric: lining-nums tabular-nums; }
+#far { display: block; font: italic 17px/1.4 Fell, serif; opacity: .85; }
+#hint { position: fixed; left: 0; right: 0; bottom: 92px; text-align: center; font: italic 20px/1.3 Fell, serif; opacity: 0; transition: opacity 1.2s; pointer-events: none; text-shadow: 0 1px 3px #000, 0 0 16px #000a; }
+#hint.on { opacity: .95; }
+#sound { position: fixed; right: 16px; bottom: 16px; font: italic 16px/1 Fell, serif; color: #fff6e6; background: none; border: 0; padding: 10px; opacity: .6; cursor: pointer; text-shadow: 0 1px 4px #000; }
+#sound:hover { opacity: 1; }
+@media (max-width: 640px) {
+  .names { font-size: 48px; } .small-names { font-size: 36px; } .plate { padding: 24px 14px 18px; } .sc { font-size: 15px; } .when { font-size: 18px; }
+  .letter { font-size: 19px; } #year { font-size: 20px; } #far { font-size: 15px; } #when { bottom: 46px; } #hint { bottom: 112px; font-size: 17px; }
+}
+@media (max-height: 640px) { .plate { padding: 16px 20px 12px; } .names { font-size: 44px; margin: 6px 0; } .small-names { font-size: 34px; } h1 { font-size: 26px; margin-top: 8px; } #card button { margin-top: 12px; } .small, .when, .body { margin-top: 8px; } }

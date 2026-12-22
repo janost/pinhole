@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Till drift do us part</title>
+<meta name="description" content="Two jelly continents are engaged. The wedding is in fifty million years.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234a2340'/><path d='M5 21a11 11 0 0 1 22 0' fill='none' stroke='%23ffcf70' stroke-width='4'/><path d='M0 21h16v11H0z' fill='%23e0123f'/><path d='M16 21h16v11H16z' fill='%230fa3c7'/></svg>">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-label="Two layered jelly continents drifting together across a sea of honey"></canvas>
+<div id="letters" aria-live="polite">
+  <p class="letter west"></p>
+  <p class="letter east"></p>
+</div>
+<div id="when"><span id="year"></span><span id="far"></span></div>
+<p id="hint"></p>
+<div id="veil">
+  <section id="card" role="dialog" aria-labelledby="title">
+    <div class="plate">
+      <div id="invite">
+        <p class="sc">The pleasure of your company is requested<br>at the marriage of</p>
+        <p class="names"><span>West</span> <i>&amp;</i> <span>East</span></p>
+        <p class="sc">who are at present<br>on opposite sides of the sea</p>
+        <p class="when">Saturday, in fifty million years</p>
+        <h1 id="title">Till drift do us part</h1>
+        <button id="rsvp" disabled>The jelly is setting</button>
+        <p class="small">Dress: geological. Please allow time for travel.</p>
+      </div>
+      <div id="thanks" hidden>
+        <p class="names small-names">Thank you for coming</p>
+        <p class="sc">They are apart again,<br>as was always likely</p>
+        <p class="body"><span id="kept"></span></p>
+        <p class="when">The next supercontinent is due<br>in two hundred and fifty million years</p>
+        <button id="again">I'll be there</button>
+        <p class="small">No gifts. They have fossils already.</p>
+      </div>
+      <div id="sorry" hidden>
+        <p class="names small-names">With regret</p>
+        <p class="body">This wedding needs WebGL 2 with float blending,<br>and this browser has sent its apologies.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<button id="sound" aria-pressed="true">sound on</button>
+<script src="gl.js"></script>
+<script src="sim.js"></script>
+<script src="paint.js"></script>
+<script src="render.js"></script>
+<script src="actors.js"></script>
+<script src="audio.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
