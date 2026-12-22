@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full stop.</title>
+<style>
+  :root { --ink: #000; --paper: #fff; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); }
+  body { font-family: "Century Schoolbook", C059, "New Century Schoolbook", "Century Schoolbook L", Georgia, serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: none; }
+  body.live canvas { display: block; }
+  body.live { background: #000; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  body.live.held { cursor: grabbing; }
+
+  #page { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #page p {
+    width: min(86vw, 15.5em); line-height: 1.16; letter-spacing: -.018em; text-align: left;
+    font-variant-ligatures: none; font-kerning: normal;
+  }
+  body.live #page { opacity: 0; pointer-events: none; }
+  .nb { white-space: nowrap; }
+
+  .stop {
+    appearance: none; font-size: inherit; position: relative; display: inline-block; vertical-align: baseline;
+    width: .155em; height: .155em; margin: 0 .05em 0 .045em; padding: 0; border: 0; border-radius: 50%;
+    background: var(--ink); cursor: pointer; touch-action: none; transition: background 1.6s;
+  }
+  .stop::after { content: ""; position: absolute; inset: calc(50% - 26px); border-radius: 50%; }
+  .stop:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+  .stop.next { animation: breathe 3.4s 5s ease-in-out infinite; }
+  @keyframes breathe { 0%, 60%, 100% { transform: scale(1); } 78% { transform: scale(1.45); } }
+  .stop:hover { animation: none; transform: scale(1.5); }
+
+  #hint {
+    position: fixed; left: 0; right: 0; bottom: max(5vh, 24px); text-align: center; pointer-events: none;
+    font-size: 17px; line-height: 1.4; color: #fff; opacity: 0; transition: opacity 1.2s; text-shadow: 0 0 12px #000, 0 0 3px #000;
+  }
+  #hint.on { opacity: .86; }
+  @media (prefers-reduced-motion: reduce) { .stop.next { animation: none; } }
+</style>
+</head>
+<body>
+<main id="page"><p></p></main>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+<div id="hint" role="status"></div>
+
+<script>
+'use strict';
+
+/* ───────────────────────────── shaders ───────────────────────────── */
+
+const VS_FULL = `#version 300 es
+void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(p*2.-1.,0,1); }`;
+
+const HASH = `
+uint pcg(uint v){ uint s=v*747796405u+2891336453u; uint w=((s>>((s>>28u)+4u))^s)*277803737u; return (w>>22u)^w; }
+float rnd(inout uint s){ s=pcg(s); return float(s>>8u)/16777216.; }`;
+
+// Tileable fbm, four independent channels. Feeds the disk and the torn paper edge.
+const FS_NOISE = `#version 300 es
+precision highp float; precision highp int; out vec4 o; ${HASH}
+float h(ivec2 p,int per,int c){ p=((p%per)+per)%per; uint s=uint(p.x)+uint(p.y)*4099u+uint(c)*7919u+uint(per)*104729u; return rnd(s); }
+float vn(vec2 p,int per,int c){ ivec2 i=ivec2(floor(p)); vec2 f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(h(i,per,c),h(i+ivec2(1,0),per,c),f.x),mix(h(i+ivec2(0,1),per,c),h(i+ivec2(1,1),per,c),f.x),f.y); }
+float fbm(vec2 uv,int c){ float a=.5,s=0.; int per=4; for(int i=0;i<7;i++){ s+=a*vn(uv*float(per),per,c); per*=2; a*=.56; } return s/1.115; }
+void main(){ vec2 uv=gl_FragCoord.xy/512.; o=vec4(fbm(uv,0),fbm(uv,1),fbm(uv,2),fbm(uv,3)); }`;
+
+// Nebula cubemap, baked once per universe.
+const FS_SKY = `#version 300 es
+precision highp float; precision highp int; out vec4 o; uniform int uFace; uniform float uSeed; uniform vec3 uN0,uN1,uN2; ${HASH}
+float h(ivec3 p){ uint s=uint(p.x+512)+uint(p.y+512)*1031u+uint(p.z+512)*1048583u; return rnd(s); }
+float vn(vec3 p){ ivec3 i=ivec3(floor(p)); vec3 f=fract(p); f=f*f*(3.-2.*f);
+  #define C(a,b,c) h(i+ivec3(a,b,c))
+  return mix(mix(mix(C(0,0,0),C(1,0,0),f.x),mix(C(0,1,0),C(1,1,0),f.x),f.y),mix(mix(C(0,0,1),C(1,0,1),f.x),mix(C(0,1,1),C(1,1,1),f.x),f.y),f.z); }
+float fbm(vec3 p){ float a=.5,s=0.; for(int i=0;i<6;i++){ s+=a*vn(p); p=p*2.03+vec3(7.1,3.7,5.3); a*=.5; } return s; }
+void main(){
+  vec2 u=gl_FragCoord.xy/512.-1.; vec3 d;
+  if(uFace==0)d=vec3(1,-u.y,-u.x); else if(uFace==1)d=vec3(-1,-u.y,u.x); else if(uFace==2)d=vec3(u.x,1,u.y);
+  else if(uFace==3)d=vec3(u.x,-1,-u.y); else if(uFace==4)d=vec3(u.x,-u.y,1); else d=vec3(-u.x,-u.y,-1);
+  d=normalize(d);
+  vec3 p=d*1.9+uSeed*13.7;
+  vec3 w=vec3(fbm(p),fbm(p+31.4),fbm(p+57.9));
+  float n=fbm(p*1.3+w*2.4), m=fbm(p*2.6+w*3.1+11.);
+  vec3 ax=normalize(vec3(.35,.5,.8)); float band=exp(-pow(dot(d,ax)*2.6+(w.x-.5)*.9,2.));
+  float cloud=smoothstep(.42,.86,n), dust=smoothstep(.44,.7,m);
+  vec3 c=uN0*(.25+band*1.1)*pow(n,2.)*.8;
+  c+=uN1*cloud*(.35+band*1.5);
+  c+=uN2*pow(cloud,2.4)*band*2.6;
+  c*=mix(1.,.16,dust*(.35+.65*band));
+  c+=vec3(.9,.95,1.)*band*pow(max(m,0.),5.)*.5;
+  o=vec4(sqrt(clamp(c*.42,0.,1.)),1);
+}`;
+
+// The whole first half of the piece. Null geodesics around a Schwarzschild mass, integrated per pixel.
+// The page of text lies in the disk plane, so the same rays that bend starlight bend the letters.
+const FS_HOLE = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2D; precision highp samplerCube;
+out vec4 o; ${HASH}
+uniform vec2 uRes; uniform vec3 uCam,uR,uU,uF;
+uniform float uRs,uRain,uT,uInfall,uSwirl,uEdge,uPaper,uGrade,uDisk;
+uniform vec2 uHole,uPageScale; uniform sampler2D uPage,uNoise; uniform samplerCube uSky;
+uniform vec3 uC0,uC1,uC2;
+
+// Where on the untouched page did the paper now at q come from?
+vec2 origin(vec2 q){
+  float r=length(q); float a=atan(q.y,q.x)-uSwirl/(pow(r,1.5)+.3); float r0=sqrt(r*r+uInfall);
+  return uSwirl+uInfall==0. ? q : r0*vec2(cos(a),sin(a));
+}
+vec3 heat(float T){
+  vec3 c=mix(uC0,uC1,smoothstep(.2,.62,T)); c=mix(c,uC2,smoothstep(.55,1.25,T));
+  return c*(.12+1.5*T*T);
+}
+float streaks(float r,float a,float lod){
+  float s=0.; const float P=26.;
+  for(int k=0;k<2;k++){
+    float ph=fract(uT/P+float(k)*.5), w=1.-abs(2.*ph-1.);
+    float b=a-uT*.16-(ph-.5)*P*2.1/pow(r,1.5);
+    vec2 uv=vec2(b*.15915494*2.,r*.34+float(k)*.43);
+    float n=textureLod(uNoise,uv,lod).r*.62+textureLod(uNoise,uv*vec2(2.,3.)+.31,lod+1.4).g*.38;
+    s+=w*n;
+  }
+  return s;
+}
+// Emission (rgb, premultiplied) and opacity of the plane at q, seen along v.
+vec4 plane(vec2 q,vec3 v,float dist,float E){
+  float r=length(q); if(r<uRs*1.02) return vec4(0);
+  float cosi=max(abs(v.z)/length(v),.06), fp=dist/uRes.y;
+  vec2 tq=vec2(-q.y,q.x)/r;
+  float vo=min(sqrt(.5*uRs/max(r-uRs,.15*uRs+1e-4)),.62);
+  float dop=sqrt(1.-vo*vo)/(1.+vo*dot(vec3(tq,0),normalize(v)));
+  float g=clamp(dop*sqrt(1.-uRs/r)/max(E,.12),.03,2.6);
+  vec3 c=vec3(0); float a=0.;
+
+  if(uDisk>.001 && r<14.){
+    float lod=clamp(log2(fp/sqrt(cosi)*512.*.34)-.9,0.,6.);
+    float ang=atan(q.y,q.x), n=streaks(r,ang,lod);
+    float ring=textureLod(uNoise,vec2(r*.21,.37),1.).b;
+    float body=smoothstep(2.35,3.3,r)*(1.-smoothstep(6.5,12.5,r+(n-.5)*3.));
+    float den=smoothstep(.26,.74,n*.72+ring*.33)*body;
+    float hot=smoothstep(4.4,2.6,r)*smoothstep(2.3,2.75,r);
+    den=clamp(den*1.4+hot*.4*(.4+n),0.,1.);
+    float T=pow(3./r,.52)*.92*pow(g,1.05);
+    vec3 e=heat(T)*pow(g,1.7)*(.62+hot*1.2)*(.1+3.2*n*n*n+.5*ring*ring);
+    e*=1.75; e/=1.+.16*max(e.r,max(e.g,e.b)); float k=den*uDisk; c+=e*k; a=k*.95;
+  }
+  if(uPaper>.001){
+    vec2 m=origin(q), mx=origin(q+vec2(fp,0)), my=origin(q+vec2(0,fp/cosi));
+    vec3 t=textureGrad(uPage,uHole+m*uPageScale,(mx-m)*uPageScale,(my-m)*uPageScale).rgb;
+    t=pow(t,vec3(2.2));
+    float r0=length(m), n=textureLod(uNoise,vec2(atan(m.y,m.x)*.15915494*2.,r0*.045),1.).r;
+    float torn=smoothstep(0.,.55,uEdge-r0+(n-.5)*11.);
+    float inner=smoothstep(uRs*1.02,uRs*1.5,r);
+    float T=(.42+1.7/(1.+r*.33))*pow(g,1.2);
+    vec2 nx=(mx-m)*.055, ny=(my-m)*.055; float fib=textureGrad(uNoise,m*.055,nx,ny).r*.6+textureGrad(uNoise,m*.19+.4,nx*3.45,ny*3.45).g*.4;
+    fib=smoothstep(.3,.72,fib);
+    vec3 lit=t*mix(vec3(1),heat(T)*pow(g,1.5)*(.12+1.75*fib*fib),uGrade*uGrade);
+    float k=torn*inner*uPaper;
+    c=mix(c,lit,k); a=mix(a,1.,k);
+  }
+  return vec4(c,a);
+}
+vec3 stars(vec3 d){
+  vec3 s=vec3(0),b=abs(d); vec2 u; float m; uint f;
+  if(b.x>b.y&&b.x>b.z){m=b.x;u=d.yz;f=d.x>0.?0u:1u;} else if(b.y>b.z){m=b.y;u=d.xz;f=d.y>0.?2u:3u;} else {m=b.z;u=d.xy;f=d.z>0.?4u:5u;}
+  u=u/m*.5+.5;
+  for(int l=0;l<3;l++){
+    float N=l==0?34.:l==1?85.:190.; vec2 g=u*N; ivec2 i=ivec2(g);
+    uint h=uint(i.x)+uint(i.y)*523u+f*300007u+uint(l)*2000003u;
+    float a=rnd(h),x=rnd(h),y=rnd(h),k=rnd(h);
+    if(a>(l==2?.3:.42)) continue;
+    float R=max(N*.62/uRes.y,.022); vec2 e=fract(g)-(.2+.6*vec2(x,y));
+    float mag=pow(rnd(h),7.)*(l==0?9.:l==1?2.2:.6)+.03;
+    s+=mix(vec3(1.,.66,.42),vec3(.62,.78,1.),k)*mag*exp(-dot(e,e)/(R*R));
+  }
+  return s;
+}
+void main(){
+  vec2 s=(gl_FragCoord.xy-.5*uRes)/uRes.y;
+  vec3 rd=normalize(uR*s.x+uU*s.y+uF);
+  vec3 p=uCam; float r=length(p); vec3 rh=p/r;
+  // Rain-frame observer (Gullstrand-Painleve). Valid outside and inside the horizon.
+  float beta=uRain*sqrt(uRs/r), E=1.+beta*dot(rd,rh);
+  vec3 v=rd+beta*rh; vec3 L=cross(p,v); float h2=dot(L,L), k=-1.5*uRs*h2;
+  // Inside, rays with E<0 come from the second exterior of the full solution: another universe.
+  bool inside=r<uRs*1.001, other=E<0.; E=abs(E);
+  vec3 col=vec3(0); float tr=1.; bool sky=false;
+  uint js=uint(gl_FragCoord.x)*1973u+uint(gl_FragCoord.y)*9277u; float jit=.86+.14*rnd(js);
+  float r2=r*r; vec3 a=k*p/(r2*r2*r);
+  for(int i=0;i<130;i++){
+    float dt=.125*r*jit/max(length(v),.35);
+    v+=a*dt*.5; vec3 q=p+v*dt; r2=dot(q,q); r=sqrt(r2); a=k*q/(r2*r2*r); v+=a*dt*.5;
+    if(p.z*q.z<0.){
+      vec3 x=mix(p,q,p.z/(p.z-q.z)); vec4 c=plane(x.xy,v,length(x-uCam),E);
+      col+=tr*c.rgb; tr*=1.-c.a; if(tr<.01) break;
+    }
+    if(uDisk>0.){ float R=length(q.xy); col+=tr*uDisk*heat(.62)*exp(-abs(q.z)*3.2)*smoothstep(1.8,3.6,R)*smoothstep(11.,4.,R)*dt*.028; }
+    p=q;
+    if(inside && r<uRs){ // re-impose the exact radial equation; near r=0 E is a tiny difference of huge terms
+      vec3 n=p/r, vt=v-n*dot(n,v); v=n*sqrt(E*E+(uRs/r-1.)*h2/r2)+vt*(sqrt(h2)/(r*max(length(vt),1e-9))); }
+    float out_=dot(p,v);
+    if(!inside && r<uRs*1.004) break;
+    if(inside){ if(out_<0.||r<.0002) break; if(r>uRs*1.1) inside=false; }
+    if(out_>0. && r>28. && (p.z*v.z>0.||r>90.)){ sky=true; break; }
+  }
+  if(sky){
+    vec3 d=normalize(v); float g=clamp(1./max(E,.05),.0,2.6);
+    vec3 n=textureLod(uSky,d,0.).rgb; n=n*n/.42;
+    col+=tr*(n*n*.8+n*.14+stars(d))*pow(g,2.2)*mix(vec3(1),vec3(.7,.9,1.35),clamp(g-1.,0.,1.));
+  }
+  if(other) col=mix(col.bgr,col.brg,.25);
+  o=vec4(min(col,vec3(60)),1);
+}`;
+
+// The universe inside the full stop. Zel'dovich approximation: matter starts uniform and falls
+// into sheets, filaments and nodes as the growth factor uD rises. No buffers, all from gl_VertexID.
+const VS_WEB = `#version 300 es
+precision highp float; precision highp int; ${HASH}
+uniform vec4 uK[44]; uniform vec3 uG,uRel,uR,uU,uF; uniform float uA,uD,uAsp,uPx,uT,uSig,uGain; uniform vec2 uShift;
+out vec3 vC; flat out float vSoft;
+void main(){
+  uint s=uint(gl_VertexID)*7u+13u; float a=rnd(s)*6.2831853,z=rnd(s)*2.-1.,rr=pow(rnd(s),.55);
+  vec3 q=vec3(sqrt(1.-z*z)*vec2(cos(a),sin(a)),z)*rr;
+  float weight=.25+1.6*pow(rr,1.18);
+  vec3 dsp=vec3(0), t1=vec3(0), t2=vec3(0);
+  for(int i=0;i<44;i++){ float K=length(uK[i].xyz); vec3 n=uK[i].xyz/K; float th=dot(uK[i].xyz,q)+uK[i].w, c=cos(th)*uSig;
+    dsp+=n*sin(th)*uSig/K; t1+=n*n*c; t2+=n.xyz*n.yzx*c; }
+  t1=1.+uD*t1; t2*=uD;
+  float det=t1.x*(t1.y*t1.z-t2.y*t2.y)-t2.x*(t2.x*t1.z-t2.y*t2.z)+t2.z*(t2.x*t2.y-t1.y*t2.z);
+  float den=1./(abs(det)+.045);
+  vec3 x=(q+uD*dsp-uG)*uA+uRel;
+  float w=dot(x,uF);
+  bool gas=gl_VertexID%9==0;
+  float dist=length(x), ws=gas?.016:.00085, want=ws/max(w,1e-5)*uPx, size=clamp(want,1.15,gas?120.:3.2);
+  gl_Position=w>1e-4?vec4((dot(x,uR)/uAsp*2.+uShift.x*w),(dot(x,uU)*2.+uShift.y*w),0.,w):vec4(9,9,9,1);
+  gl_PointSize=size;
+  float dn=smoothstep(.2,8.,den), tw=.8+.2*sin(uT*2.+a*40.), b=(.05+dn)*(gas?1.:.6+2.4*step(.95,rnd(s)))*tw;
+  b*=min(want*want/(size*size),1.)*smoothstep(gas?.07:.02,gas?.2:.09,dist/max(uA,.05))*weight*uGain;
+  vC=vec3(b*(gas?.032:.8)); vSoft=gas?1.:0.;
+}`;
+
+const VS_GALAXY = `#version 300 es
+precision highp float; precision highp int; ${HASH}
+uniform vec3 uRel,uR,uU,uF,uX,uY,uZ; uniform float uAsp,uPx,uT,uRad,uGain,uArms,uWind,uDust; uniform vec2 uShift;
+uniform vec3 uCore,uArm,uHii; uniform sampler2D uNoise; out vec3 vC; flat out float vSoft;
+float ga(inout uint s){ return (rnd(s)+rnd(s)+rnd(s)-1.5)*1.15; }
+void main(){
+  uint s=uint(gl_VertexID)*11u+(uDust>.5?900001u:5u); float k=rnd(s), r,a,z; vec3 c; float b=1.,ws=.0042;
+  float arm=floor(rnd(s)*uArms)/uArms*6.2831853;
+  if(uDust>.5){
+    r=.14+.8*pow(rnd(s),.8); a=arm+log(r/.06)*uWind+.24+ga(s)*.2+sin(r*31.+arm)*.07; z=ga(s)*.008; ws=.012+.022*rnd(s); c=vec3(1); b=.2*(1.-r*.8);
+  } else if(k<.2){
+    float R=.2*pow(rnd(s),1.6)*(1.+rnd(s)), mu=rnd(s)*2.-1.; r=R*sqrt(1.-mu*mu); a=rnd(s)*6.2831853; z=R*mu*.6; c=uCore*(.75+.5*rnd(s)); b=.62; ws=.0045;
+  } else {
+    r=-log(1.-.965*rnd(s))*.29+.02; bool on=k<.86; float sp=.62*(.35+rnd(s)*rnd(s)*2.4);
+    a=on?arm+log(r/.06)*uWind+ga(s)*sp+sin(r*31.+arm)*.07:rnd(s)*6.2831853; z=ga(s)*.022;
+    c=mix(uCore,uArm,smoothstep(.06,.34,r+(on?.06:-.12)))*(.5+rnd(s));
+    b=(on?1.:.5)*(.35+pow(rnd(s),9.)*8.);
+    if(on&&rnd(s)>.985){ c=uHii; b=1.5*rnd(s); ws=.008+.03*rnd(s)*rnd(s); }
+    if(rnd(s)>.975){ ws=.1; b=.09; }
+    b*=smoothstep(1.12,.5,r);
+  }
+  // clouds and dust lanes, sampled in spiral coordinates so they shear with the arms
+  float lr=log(r+.02), ph=(a-lr*uWind)*.15915494; vec4 n=textureLod(uNoise,vec2(ph*2.,lr*.55),1.), n2=textureLod(uNoise,vec2(ph*3.+.2,lr*1.7),0.);
+  float cl=smoothstep(.28,.78,n.r*.6+n2.g*.4), du=smoothstep(.47,.62,n.b*.55+n2.a*.45)*smoothstep(.07,.2,r);
+  if(uDust<.5&&k>=.2){ b*=.12+3.4*cl*cl; b*=1.-.8*du; c=mix(c,c*vec3(1.,.5,.26),du*.8); }
+  a+=uT*.045;
+  vec3 x=(uX*cos(a)*r+uY*sin(a)*r+uZ*z)*uRad+uRel; float w=dot(x,uF);
+  float want=ws*uRad/max(w,1e-7)*uPx, size=clamp(want,1.15,110.);
+  gl_Position=w>1e-5?vec4((dot(x,uR)/uAsp*2.+uShift.x*w),(dot(x,uU)*2.+uShift.y*w),0.,w):vec4(9,9,9,1);
+  gl_PointSize=size; b*=min(want*want/(size*size),1.)*uGain;
+  vC=uDust>.5?vec3(.55,.8,1.)*b*2.2:c*b*.3; vSoft=ws>.01?1.:0.;
+}`;
+const FS_POINT = `#version 300 es
+precision highp float; in vec3 vC; flat in float vSoft; out vec4 o;
+void main(){ vec2 p=gl_PointCoord*2.-1.; float d=dot(p,p); if(d>1.) discard;
+  float f=vSoft>.5?pow(1.-d,2.):exp(-d*2.4); o=vec4(vC*f,1); }`;
+
+// Colour by projected density, the way simulation renders do it: voids dark, filaments glowing, nodes white-hot.
+const FS_RAMP = `#version 300 es
+precision highp float; uniform sampler2D uS; uniform vec3 uW0,uW1,uW2,uC2; uniform float uHeat; out vec4 o;
+void main(){ float L=texelFetch(uS,ivec2(gl_FragCoord.xy),0).r, t=1.-exp(-L*1.5);
+  vec3 c=uW0*smoothstep(0.,.22,t); c=mix(c,uW1,smoothstep(.12,.5,t)); c=mix(c,uW2,smoothstep(.42,.78,t)); c=mix(c,uC2*2.6,smoothstep(.76,1.,t));
+  o=vec4(mix(c,uC2*L,uHeat),1); }`;
+
+const FS_DOWN = `#version 300 es
+precision highp float; uniform sampler2D uS; uniform vec2 uPxS; uniform float uFirst; out vec4 o;
+vec3 t(vec2 c){ vec3 x=texture(uS,c).rgb; return uFirst>.5?x/(1.+.06*max(x.r,max(x.g,x.b))):x; }
+void main(){ vec2 u=gl_FragCoord.xy*2.*uPxS, h=uPxS;
+  o=vec4(t(u)*.25+(t(u+h*vec2(1.5,1.5))+t(u+h*vec2(-1.5,1.5))+t(u+h*vec2(1.5,-1.5))+t(u+h*vec2(-1.5,-1.5)))*.1875,1); }`;
+const FS_UP = `#version 300 es
+precision highp float; uniform sampler2D uS; uniform vec2 uPxS,uRes; uniform float uW; out vec4 o;
+void main(){ vec2 u=gl_FragCoord.xy/uRes; vec3 c=texture(uS,u).rgb*4.; 
+  for(int i=0;i<4;i++){ vec2 d=vec2(i<2?1.:-1.,i%2==0?1.:-1.)*uPxS; c+=texture(uS,u+d).rgb+texture(uS,u+vec2(d.x*1.41,0)*float(i%2==0)+vec2(0,d.y*1.41)*float(i%2==1)).rgb*2.; }
+  o=vec4(c/16.*uW,1); }`;
+
+const FS_FINAL = `#version 300 es
+precision highp float; precision highp int; uniform sampler2D uS,uB; uniform vec2 uRes; uniform vec3 uFog; uniform vec4 uDisc; uniform vec2 uLine;
+uniform float uGrade,uBloom,uFade,uT,uAge; uniform sampler2D uNoise; out vec4 o; ${HASH}
+vec3 aces(vec3 x){ return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.); }
+void main(){
+  vec2 u=gl_FragCoord.xy/uRes, c=u-.5; vec2 ca=c*dot(c,c)*.006*uGrade;
+  vec3 x=vec3(texture(uS,u-ca).r,texture(uS,u).g,texture(uS,u+ca).b);
+  x+=texture(uB,u).rgb*uBloom;
+  if(uAge>=0.){ // primordial plasma: opaque and white, then it cools, tears and lets the light through
+    vec2 q=c*vec2(uRes.x/uRes.y,1.); float r=length(q)+1e-4, a=atan(q.y,q.x)*.15915494, z=log(r), n=0., k=1.-exp(-uAge*.5);
+    for(int i=0;i<3;i++){ float f=float(i+1); n+=(textureLod(uNoise,vec2(a*f*2.+f*.37,z*.17*f-k*(1.1+.35*f)+f*.21),0.)[i])/3.; }
+    float th=mix(-.25,.78,smoothstep(.1,8.6,uAge)), d=smoothstep(th,th+.34,n), rim=d*(1.-d)*4.;
+    float core=exp(-r*r*(1.5+uAge*1.2)); 
+    x=mix(x,vec3(0),d*exp(-uAge*.12)*.8);
+    x+=uFog*(d*(.12+2.6*pow(n,3.)*3.)+rim*.35)+mix(uFog,vec3(1),.5)*core*3.*exp(-uAge*.9);
+  }
+  vec2 a=c*vec2(uRes.x/uRes.y,1.);
+  x+=vec3(.85,.93,1.)*uLine.x*(exp(-abs(a.y)*420.)*4.+exp(-abs(a.y)*40.)*.16)*smoothstep(uLine.y,uLine.y*.6,abs(a.x));
+  x*=mix(1.,1.-.75*dot(c,c),uGrade)*uFade;
+  vec3 g=mix(clamp(x,0.,1.),aces(x*.86),uGrade); g=pow(g,vec3(1./2.2));
+  uint s=uint(gl_FragCoord.x)+uint(gl_FragCoord.y)*4096u+uint(uT*60.)*16777259u;
+  g+=(rnd(s)-.5)*(.004+.026*uGrade*(1.-g));
+  if(uDisc.w>0.){ float d=length(gl_FragCoord.xy-uDisc.xy); 
+    g+=vec3(.35,.5,.8)*uGrade*exp(-(uDisc.z-d)/(uDisc.z*.02+1.))*.22*step(d,uDisc.z)*smoothstep(8.,60.,uDisc.z);
+    g=mix(g,vec3(1),smoothstep(-.75,.75,d-uDisc.z)); }
+  o=vec4(g,1);
+}`;
+
+/* ───────────────────────────── the page ───────────────────────────── */
+
+const $ = s => document.querySelector(s);
+const pageEl = $('#page'), textEl = $('#page p'), hintEl = $('#hint'), inkCv = $('#ink'), glCv = $('#gl');
+const visited = new Set();
+const LEFT = ['There are no others left here', 'There is one other here', 'There are two others here', 'There are three others here', 'There are four others here'];
+const copy = () => visited.size === 0
+  ? ['This is a page of text', 'It has five sentences, and nothing on it moves', 'You could read it, close the tab and forget it by lunch', 'People do', 'Just don’t press and hold the last full stop']
+  : ['You are back on the page', 'That was the inside of one full stop', LEFT[5 - visited.size], 'No two are the same', 'You are probably in one now'];
+
+let W = 1, H = 1, dpr = 1, glyphs = [], stops = [], fontPx = 40;
+
+function writePage() {
+  textEl.textContent = '';
+  copy().forEach((s, i, all) => {
+    const cut = s.lastIndexOf(' ') + 1, nb = document.createElement('span'), b = document.createElement('button');
+    nb.className = 'nb'; nb.textContent = s.slice(cut);
+    b.className = 'stop'; b.dataset.i = i; b.setAttribute('aria-label', `Full stop ${i + 1}. Press and hold.`);
+    if (visited.has(i)) b.style.background = UNIVERSES[i].mark;
+    if (i === (visited.size ? [4, 3, 2, 1, 0].find(j => !visited.has(j)) : 4)) b.classList.add('next');
+    nb.append(b); textEl.append(s.slice(0, cut), nb, i < all.length - 1 ? ' ' : '');
+  });
+  layout();
+}
+
+// Fit the type to the window, then record where the browser put every glyph.
+function layout() {
+  W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+  let lo = 14, hi = 120;
+  while (hi - lo > .5) { const m = (lo + hi) / 2; textEl.style.fontSize = m + 'px'; textEl.offsetHeight > H * .8 || textEl.scrollWidth > W * .9 ? hi = m : lo = m; }
+  fontPx = Math.floor(lo); textEl.style.fontSize = fontPx + 'px';
+  for (const c of [inkCv, glCv]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+  const cx = inkCv.getContext('2d'), rg = document.createRange(); glyphs = [];
+  cx.font = pageFont(fontPx); const asc = cx.measureText('x').fontBoundingBoxAscent;
+  const tw = document.createTreeWalker(textEl, NodeFilter.SHOW_TEXT);
+  while (tw.nextNode()) { const n = tw.currentNode;
+    for (let i = 0; i < n.length; i++) { if (n.data[i] === ' ') continue; rg.setStart(n, i); rg.setEnd(n, i + 1);
+      const r = rg.getBoundingClientRect(); glyphs.push({ ch: n.data[i], x: r.left, y: r.top + asc, w: r.width }); } }
+  stops = [...document.querySelectorAll('.stop')].map(b => { const t = b.style.transform; b.style.animation = 'none'; b.style.transform = 'none';
+    const r = b.getBoundingClientRect(); b.style.animation = ''; b.style.transform = t; return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2, el: b }; });
+  if (gl) uploadPage();
+}
+const pageFont = px => `${px}px ${getComputedStyle(document.body).fontFamily}`;
+
+// Draw the page at magnification z, with page point (ax, ay) pinned to screen point (sx, sy).
+function drawPage(cx, z, ax, ay, sx, sy, dots) {
+  cx.font = pageFont(fontPx * z); cx.fillStyle = '#000'; cx.textBaseline = 'alphabetic';
+  for (const g of glyphs) { const x = sx + (g.x - ax) * z, y = sy + (g.y - ay) * z;
+    if (x < W && x + g.w * z > 0 && y > 0 && y - fontPx * z < H) cx.fillText(g.ch, x, y); }
+  stops.forEach((s, i) => { if (dots && !dots(i)) return; cx.fillStyle = visited.has(i) && i !== S.i ? UNIVERSES[i].mark : '#000';
+    cx.beginPath(); cx.arc(sx + (s.x - ax) * z, sy + (s.y - ay) * z, s.r * z, 0, 7); cx.fill(); });
+}
+
+/* ───────────────────────────── five universes ───────────────────────────── */
+// c0..c2: cool to hot matter. n0..n2: nebula. web: void to node. arms/wind: galaxy shape. key: root note.
+const UNIVERSES = [
+  { mark: '#1668c7', c0: [.05, .12, .7], c1: [.18, .55, 1.25], c2: [.95, 1.1, 1.3], n0: [.3, .12, .06], n1: [.62, .2, .08], n2: [1, .55, .25], core: [1, .9, .8], arm: [.35, .6, 1.3], hii: [1.3, .5, .2], arms: 2, wind: 3.1, web: [[.01, .05, .25], [.05, .35, .85], [.55, 1.1, 1.4]], key: 2 },
+  { mark: '#b3167c', c0: [.5, .02, .3], c1: [1.25, .2, .62], c2: [1.3, 1.0, 1.1], n0: [.05, .08, .32], n1: [.1, .25, .75], n2: [.3, .8, 1.1], core: [1.2, .85, .7], arm: [.95, .4, 1.1], hii: [.3, .9, 1.4], arms: 3, wind: 2.4, web: [[.1, .02, .28], [.8, .08, .6], [1.5, .6, .7]], key: -2 },
+  { mark: '#0b7f58', c0: [.02, .3, .2], c1: [.22, 1.0, .5], c2: [1.25, 1.2, .8], n0: [.12, .06, .3], n1: [.35, .12, .62], n2: [.9, .4, .9], core: [1.25, 1.05, .6], arm: [.3, 1.0, .85], hii: [1.3, .4, .8], arms: 4, wind: 2.8, web: [[0, .09, .16], [.04, .55, .4], [.9, 1.2, .45]], key: 5 },
+  { mark: '#c22a1c', c0: [.5, .02, .02], c1: [1.2, .22, .12], c2: [1.25, 1.12, 1.05], n0: [.12, .13, .17], n1: [.3, .33, .42], n2: [.9, .85, .8], core: [1.3, .7, .45], arm: [.8, .85, 1.1], hii: [1.4, .15, .15], arms: 2, wind: 4.2, web: [[.1, .01, .05], [.8, .07, .08], [1.5, .7, .45]], key: -4 },
+  { mark: '#b85c00', c0: [.55, .07, .01], c1: [1.25, .48, .1], c2: [1.25, 1.1, .92], n0: [.04, .09, .24], n1: [.07, .24, .5], n2: [.5, .6, .95], core: [1.25, .92, .6], arm: [.45, .66, 1.25], hii: [1.35, .3, .5], arms: 2, wind: 3.5, web: [[.03, .05, .3], [.75, .12, .42], [1.5, .62, .16]], key: 0 },
+];
+
+/* ───────────────────────────── webgl plumbing ───────────────────────────── */
+
+const gl = glCv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+const P = {}; let pageTex, noiseTex, skyTex, rt = [], aux, scale = 1, vao, timer, pending = [], sky = -1;
+let POINTS = 620000, STARS = 420000;
+
+function program(vs, fs) {
+  const p = gl.createProgram();
+  for (const [t, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+  }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+  const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i), k = a.name.replace('[0]', ''); u[k] = { l: gl.getUniformLocation(p, a.name), t: a.type }; }
+  return { p, u };
+}
+function use(prog, vals) {
+  gl.useProgram(prog.p); let unit = 0;
+  for (const k in vals) { const u = prog.u[k], v = vals[k]; if (!u) continue;
+    if (u.t === gl.SAMPLER_2D || u.t === gl.SAMPLER_CUBE) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(u.t === gl.SAMPLER_2D ? gl.TEXTURE_2D : gl.TEXTURE_CUBE_MAP, v); gl.uniform1i(u.l, unit++); }
+    else if (u.t === gl.INT) gl.uniform1i(u.l, v);
+    else if (u.t === gl.FLOAT) gl.uniform1f(u.l, v);
+    else gl[u.t === gl.FLOAT_VEC2 ? 'uniform2fv' : u.t === gl.FLOAT_VEC3 ? 'uniform3fv' : 'uniform4fv'](u.l, v); }
+}
+function texture(w, h, ifmt, wrap, min) {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texStorage2D(gl.TEXTURE_2D, min === gl.LINEAR ? 1 : Math.floor(Math.log2(Math.max(w, h))) + 1, ifmt, w, h);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return t;
+}
+function target(w, h) { const t = texture(w, h, gl.RGBA16F, gl.CLAMP_TO_EDGE, gl.LINEAR), f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w, h }; }
+function resizeTargets() {
+  for (const r of aux ? [...rt, aux] : rt) { gl.deleteTexture(r.t); gl.deleteFramebuffer(r.f); }
+  let w = Math.max(2, Math.round(glCv.width * scale)), h = Math.max(2, Math.round(glCv.height * scale)); rt = [target(w, h)]; aux = target(w, h);
+  for (let i = 0; i < 7; i++) { w = Math.max(2, w >> 1); h = Math.max(2, h >> 1); rt.push(target(w, h)); }
+}
+const into = r => { gl.bindFramebuffer(gl.FRAMEBUFFER, r ? r.f : null); gl.viewport(0, 0, r ? r.w : glCv.width, r ? r.h : glCv.height); };
+const quad = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+function initGL() {
+  gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_color_buffer_half_float'); gl.getExtension('OES_texture_float_linear');
+  timer = gl.getExtension('EXT_disjoint_timer_query_webgl2');
+  vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  P.hole = program(VS_FULL, FS_HOLE); P.web = program(VS_WEB, FS_POINT); P.gal = program(VS_GALAXY, FS_POINT);
+  P.ramp = program(VS_FULL, FS_RAMP); P.down = program(VS_FULL, FS_DOWN); P.up = program(VS_FULL, FS_UP); P.final = program(VS_FULL, FS_FINAL); P.sky = program(VS_FULL, FS_SKY);
+  noiseTex = texture(512, 512, gl.RGBA8, gl.REPEAT, gl.LINEAR_MIPMAP_LINEAR);
+  const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, noiseTex, 0);
+  gl.viewport(0, 0, 512, 512); use(program(VS_FULL, FS_NOISE), {}); quad(); gl.bindTexture(gl.TEXTURE_2D, noiseTex); gl.generateMipmap(gl.TEXTURE_2D);
+  skyTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_CUBE_MAP, skyTex); gl.texStorage2D(gl.TEXTURE_CUBE_MAP, 1, gl.RGBA8, 1024, 1024);
+  gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+}
+function bakeSky(i) {
+  if (sky === i) return; sky = i; const u = UNIVERSES[i], f = gl.createFramebuffer(); gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.viewport(0, 0, 1024, 1024);
+  for (let k = 0; k < 6; k++) { gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_CUBE_MAP_POSITIVE_X + k, skyTex, 0); use(P.sky, { uFace: k, uSeed: i + 1, uN0: u.n0, uN1: u.n1, uN2: u.n2 }); quad(); }
+  gl.deleteFramebuffer(f);
+}
+function uploadPage() {
+  const c = document.createElement('canvas'); c.width = glCv.width; c.height = glCv.height; const cx = c.getContext('2d');
+  cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); cx.scale(c.width / W, c.height / H); drawPage(cx, 1, 0, 0, 0, 0);
+  if (pageTex) gl.deleteTexture(pageTex); pageTex = texture(c.width, c.height, gl.RGBA8, gl.CLAMP_TO_EDGE, gl.LINEAR_MIPMAP_LINEAR);
+  const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameteri(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 16);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D);
+  resizeTargets();
+}
+
+/* ───────────────────────────── maths ───────────────────────────── */
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
+const ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+const sss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * x * (x * (x * 6 - 15) + 10); };
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], mul = (a, k) => a.map(x => x * k);
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => mul(a, 1 / Math.hypot(...a)), lerp3 = (a, b, t) => a.map((x, i) => mix(x, b[i], t));
+function prng(s) { return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+// Pick this universe's density field, and a dense node near its centre to hang the galaxy on.
+const SIGMA = 1.5 * Math.sqrt(2 / 44); let field = null;
+function makeField(i) {
+  if (field && field.i === i) return field;
+  const R = prng(9001 + i * 77), k = new Float32Array(44 * 4), dir = () => { const z = R() * 2 - 1, a = R() * 6.2832, s = Math.sqrt(1 - z * z); return [s * Math.cos(a), s * Math.sin(a), z]; };
+  for (let n = 0; n < 44; n++) { const m = 8 * Math.pow(8, n / 43); k.set([...mul(dir(), m), R() * 6.2832], n * 4); }
+  let best = -1, G = [0, 0, 0];
+  for (let n = 0; n < 5000; n++) {
+    const q = mul(dir(), .2 * Math.cbrt(R())), d = [0, 0, 0]; let tr = 0;
+    for (let j = 0; j < 44; j++) { const v = [k[j * 4], k[j * 4 + 1], k[j * 4 + 2]], K = Math.hypot(...v), th = dot(v, q) + k[j * 4 + 3]; tr -= Math.cos(th) * SIGMA; for (let c = 0; c < 3; c++) d[c] += v[c] / K * Math.sin(th) * SIGMA / K; }
+    if (tr > best) { best = tr; G = add(q, d); }
+  }
+  return field = { i, k, G, n: norm(add(dir(), [0, 0, .4])) };
+}
+
+/* ───────────────────────────── timeline ───────────────────────────── */
+
+// page → hold → collapse → orbit → fall → void → cosmos → page
+const S = { phase: 'page', t: 0, i: 4, s: 0, held: false, az: 0, el: 0, dAz: 0, dEl: 0, zoom: 1, grip: 0, clock: 0 };
+const COLLAPSE = 11, FALL = 17, VOID = 2.6, COSMOS = 47;
+const drag = { on: false, moved: 0, x: 0, y: 0, down: 0 };
+
+function go(phase) {
+  S.phase = phase; S.t = 0;
+  document.body.classList.toggle('live', phase !== 'page');
+  if (phase === 'hold') { bakeSky(S.i); S.s = 0; S.az = S.el = S.dAz = S.dEl = 0; S.zoom = 1; S.grip = 0; inkCv.getContext('2d').clearRect(0, 0, inkCv.width, inkCv.height); }
+  if (phase === 'collapse') { makeField(S.i); sound.boom(.5, 38); }
+  if (phase === 'fall') sound.boom(.35, 30);
+  if (phase === 'cosmos') { visited.add(S.i); writePage(); sound.boom(1, 27); }
+  if (phase === 'page') { S.held = false; writePage(); document.body.classList.remove('held'); }
+  hint('');
+}
+let hintNow = ''; const hint = s => { if (s === hintNow) return; hintNow = s; if (s) hintEl.textContent = s; hintEl.classList.toggle('on', !!s); };
+
+function advance(dt) {
+  S.clock += dt; S.t += dt; const t = S.t;
+  S.az += S.dAz * dt; S.el += S.dEl * dt; if (!drag.on) { S.dAz *= Math.exp(-dt * 2.2); S.dEl *= Math.exp(-dt * 2.2); }
+  if (S.phase === 'hold') {
+    S.s = clamp(S.s + (S.held ? dt / 3.4 : -dt / 1.1));
+    if (S.s >= 1) go('collapse'); else if (S.s <= 0 && !S.held) { go('page'); }
+  } else if (S.phase === 'collapse') { if (t > COLLAPSE) go('orbit'); }
+  else if (S.phase === 'orbit') {
+    S.az += dt * .028;
+    const pull = S.held && drag.moved < 9 && performance.now() - drag.down > 220;
+    S.grip = clamp(S.grip + (pull ? dt / 1.5 : -dt / 1.2));
+    hint(t > 1.5 && S.grip < .1 ? 'Drag to look around. Hold to fall in.' : '');
+    if (S.grip >= 1 || t > 40) go('fall');
+  } else if (S.phase === 'fall') { if (t > FALL) go('void'); }
+  else if (S.phase === 'void') { if (t > VOID) go('cosmos'); }
+  else if (S.phase === 'cosmos') { if (t > COSMOS) { sound.tick(); go('page'); } }
+}
+
+// Everything the hole shader needs, as a pure function of the current state.
+function holeState() {
+  const st = stops[S.i] || stops[0], ph = S.phase, t = S.t, s = ph === 'hold' ? S.s : 1, u = ph === 'collapse' ? t / COLLAPSE : ph === 'hold' ? 0 : 1;
+  const e = s * s, grow = ss(0, .45, u), tilt = sss(.08, .95, u);
+  const rs = mix(.34 * e, 1, grow);
+  const off = [(W / 2 - st.x) / H * 16, -(H / 2 - st.y) / H * 16];
+  const el = clamp(mix(Math.PI / 2, .19, tilt) + S.el, -1.5, Math.PI / 2), az = S.az + tilt * -.5, roll = -.16 * tilt;
+  let dist = mix(mix(16, 14.6, e), 15.5 * clamp(1.3 * H / W, 1, 1.9), tilt) * S.zoom * (1 - .22 * S.grip * S.grip);
+  const dir = [Math.sin(az) * Math.cos(el), -Math.cos(az) * Math.cos(el), Math.sin(el)];
+  let R = [Math.cos(az), Math.sin(az), 0], U = cross(dir, R), F = mul(dir, -1);
+  [R, U] = [add(mul(R, Math.cos(roll)), U, Math.sin(roll)), add(mul(U, Math.cos(roll)), R, -Math.sin(roll))];
+  let rain = 0, fade = 1 - .12 * tilt;
+  if (ph === 'fall') {
+    const v = clamp(t / FALL), w = .25 * v + .75 * Math.pow(v, 1.35);
+    dist = Math.exp(mix(Math.log(dist), Math.log(.0016), w)); rain = ss(0, .25, v); fade = mix(fade, .3, ss(0, .24, v)) + .45 * ss(.34, .5, v);
+    const pitch = (Math.PI / 2 - .05) * sss(.42, .86, v);
+    [F, U] = [add(mul(F, Math.cos(pitch)), U, Math.sin(pitch)), add(mul(U, Math.cos(pitch)), F, -Math.sin(pitch))];
+  }
+  const shake = ph === 'collapse' ? .018 * ss(0, .12, u) * (1 - ss(.35, .8, u)) : ph === 'hold' ? .006 * s * s * s : 0;
+  const k = S.clock, jx = shake * (Math.sin(k * 61) + Math.sin(k * 37.3)), jy = shake * (Math.sin(k * 53.1) + Math.cos(k * 41.7));
+  const cam = add(add(mul(dir, dist), [off[0] * (1 - tilt), off[1] * (1 - tilt), 0]), add(mul(R, jx), U, jy));
+  return { rs, cam, R, U, F, rain, fade, u,
+    infall: 9 * e * s + 640 * Math.pow(clamp(u * 1.12), 2.5), swirl: 7 * e * s + 95 * Math.pow(u, 1.6), edge: mix(34, 26.5, ss(0, .3, u)),
+    paper: 1 - ss(.5, .93, u), disk: ss(.42, .9, u), grade: mix(.3 * e, 1, ss(0, .4, u)), hole: [st.x / W, 1 - st.y / H], scale: [H / W / 16, 1 / 16] };
+}
+
+function cosmosState() {
+  const t = S.t, f = makeField(S.i), st = stops[S.i], end = Math.sqrt((H / st.r) ** 2 + 1);
+  let ld = mix(Math.log(.46), Math.log(.3), ss(0, 13, t));
+  ld = mix(ld, Math.log(.0155), sss(11.5, 20.5, t)); ld = mix(ld, Math.log(.0098), ss(18, 29, t)); 
+  ld = mix(ld, Math.log(end), sss(28, COSMOS - 1, t));
+  const d = Math.exp(ld), toC = ss(Math.log(.12), Math.log(.85), ld) * (t > 24 ? 1 : 0);
+  const az = S.az + 1 + t * .034, el = clamp(.42 + S.el * .9 + .1 * Math.sin(t * .1), -1.4, 1.4);
+  const dir = [Math.sin(az) * Math.cos(el), -Math.cos(az) * Math.cos(el), Math.sin(el)], R = [Math.cos(az), Math.sin(az), 0], U = cross(dir, R);
+  // cam = target + dir*d ; rel is the galaxy node as seen from the camera, kept in doubles
+  const rel = add(mul(f.G, toC), dir, -d);
+  const discR = d > 1.0005 ? H / Math.sqrt(d * d - 1) : 0, Z = discR / st.r, w = discR ? ss(0, Math.log(40), Math.log(Math.max(Z, 1))) : 1;
+  const cx = mix(st.x, W / 2, w), cy = mix(st.y, H / 2, w);
+  return { t, d, R, U, F: mul(dir, -1), rel, G: f.G, k: f.k, n: f.n, discR, Z, cx, cy, shift: [(cx / W) * 2 - 1, 1 - (cy / H) * 2],
+    a: mix(1 - Math.exp(-Math.pow(t * .42, .85)), 1, ss(8, 15, t)), D: ss(.8, 11.5, t) ** 1.25, heat: Math.exp(-t * .42),
+    fog: Math.exp(-t * 1.5) * 11 + Math.exp(-t * .3) * 1.1, gal: ss(12.5, 18, t) };
+}
+
+/* ───────────────────────────── render ───────────────────────────── */
+
+function render() {
+  if (S.phase === 'page') return;
+  const un = UNIVERSES[S.i], cos = S.phase === 'cosmos'; let fin;
+  const q = timer && pending.length < 4 ? gl.createQuery() : null; if (q) gl.beginQuery(timer.TIME_ELAPSED_EXT, q);
+  const m = rt[0]; into(m); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  if (cos) {
+    const c = cosmosState(), asp = W / H, view = { uR: c.R, uU: c.U, uF: c.F, uAsp: asp, uPx: m.h, uShift: c.shift, uT: c.t };
+    into(aux); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    const res = m.h / 1080;
+    use(P.web, { ...view, uK: c.k, uG: c.G, uRel: c.rel, uA: c.a, uD: c.D, uSig: SIGMA, uGain: mix(1.1, 2.1, c.D) });
+    gl.drawArrays(gl.POINTS, 0, Math.round(POINTS * clamp(m.w * m.h * 4 / POINTS, .12, 1)));
+    gl.disable(gl.BLEND); into(m); use(P.ramp, { uS: aux.t, uW0: un.web[0], uW1: un.web[1], uW2: un.web[2], uC2: un.c2, uHeat: ss(.3, .9, c.heat) }); quad(); gl.enable(gl.BLEND);
+    if (c.gal > 0 && c.d < 3) {
+      const X = norm(cross(c.n, [0, 1, 0])), Y = cross(c.n, X), fade = c.gal * (1 - ss(.25, 1.5, c.d));
+      const g = { ...view, uRel: c.rel, uX: X, uY: Y, uZ: c.n, uRad: .0068, uNoise: noiseTex, uArms: un.arms, uWind: un.wind, uCore: un.core, uArm: un.arm, uHii: un.hii, uGain: fade * .5, uDust: 0 };
+      const n = Math.round(STARS * clamp(res * 1.5, .35, 1));
+      use(P.gal, g); gl.drawArrays(gl.POINTS, 0, n * .62 | 0);
+      gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_COLOR); use(P.gal, { uDust: 1 }); gl.drawArrays(gl.POINTS, 0, 9000);
+      gl.blendFunc(gl.ONE, gl.ONE); use(P.gal, { uDust: 0 }); gl.drawArrays(gl.POINTS, n * .62 | 0, n * .38 | 0);
+    }
+    gl.disable(gl.BLEND);
+    const fog = mul(lerp3(un.c1, [1.2, 1.15, 1.1], ss(.3, .95, c.heat)), c.fog), px = glCv.width / W;
+    fin = { uGrade: 1, uBloom: .1, uFade: 1, uFog: fog, uAge: c.t < 10 ? c.t : -1, uNoise: noiseTex, uDisc: [c.cx * px, glCv.height - c.cy * px, c.discR * px, c.discR ? 1 : 0], uLine: [0, 0] };
+    const cx = inkCv.getContext('2d'); cx.setTransform(px, 0, 0, px, 0, 0); cx.clearRect(0, 0, W, H);
+    if (c.discR && c.Z < 90) drawPage(cx, c.Z, stops[S.i].x, stops[S.i].y, c.cx, c.cy, i => i !== S.i);
+  } else {
+    const h = holeState(), v = S.phase === 'void' ? S.t : -1;
+    if (v < 0) { use(P.hole, { uRes: [m.w, m.h], uCam: h.cam, uR: h.R, uU: h.U, uF: h.F, uRs: h.rs, uRain: h.rain, uT: S.clock, uInfall: h.infall, uSwirl: h.swirl, uEdge: h.edge, uPaper: h.paper, uGrade: h.grade, uDisk: h.disk,
+      uHole: h.hole, uPageScale: h.scale, uPage: pageTex, uNoise: noiseTex, uSky: skyTex, uC0: un.c0, uC1: un.c1, uC2: un.c2 }); quad(); }
+    const lv = S.phase === 'fall' ? ss(FALL - 1.6, FALL, S.t) : v >= 0 ? 1 - ss(.35, .75, v) : 0;
+    fin = { uGrade: h.grade, uBloom: .085 * h.grade, uFade: h.fade, uAge: -1, uNoise: noiseTex, uFog: [0, 0, 0], uDisc: [0, 0, 0, 0], uLine: [lv * 2.2, v >= 0 ? 1.4 * (1 - sss(0, .5, v)) + .002 : 1.6] };
+  }
+  for (let i = 1; i < rt.length; i++) { into(rt[i]); use(P.down, { uS: rt[i - 1].t, uPxS: [1 / rt[i - 1].w, 1 / rt[i - 1].h], uFirst: i === 1 ? 1 : 0 }); quad(); }
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  for (let i = rt.length - 1; i > 1; i--) { into(rt[i - 1]); use(P.up, { uS: rt[i].t, uPxS: [1 / rt[i].w, 1 / rt[i].h], uRes: [rt[i - 1].w, rt[i - 1].h], uW: .72 }); quad(); }
+  gl.disable(gl.BLEND); into(null);
+  use(P.final, { ...fin, uS: rt[0].t, uB: rt[1].t, uRes: [glCv.width, glCv.height], uT: S.clock % 1000 }); quad();
+  if (q) { gl.endQuery(timer.TIME_ELAPSED_EXT); pending.push(q); }
+}
+
+// Hold the GPU near 11 ms a frame by moving the internal resolution.
+let cost = 0, lastResize = 0;
+function govern(now) {
+  while (pending.length && gl.getQueryParameter(pending[0], gl.QUERY_RESULT_AVAILABLE)) { const q = pending.shift(); if (!gl.getParameter(timer.GPU_DISJOINT_EXT)) { const ms = gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6; cost = cost ? mix(cost, ms, .2) : ms; } gl.deleteQuery(q); }
+  if (!cost || now - lastResize < 450) return;
+  const want = clamp(scale * Math.sqrt(11 / cost), S.phase === 'hold' ? .7 : .4, 1), step = Math.round(want * 16) / 16;
+  if (step < scale || (step > scale && cost < 8.5)) { scale = step; resizeTargets(); cost = 0; } lastResize = now;
+}
+
+/* ───────────────────────────── sound ───────────────────────────── */
+
+const sound = (() => {
+  let ac, master, wet, sub, subG, subF, wind, windF, windG, pad = [], padG, padF, shep = [], shepG, muted = false, nextBell = 0, burst;
+  const hz = m => 440 * 2 ** ((m - 69) / 12), to = (p, v, k = .25) => p.setTargetAtTime(v, ac.currentTime, k);
+  const G = (v, dst) => { const g = ac.createGain(); g.gain.value = v; if (dst) g.connect(dst); return g; };
+  function noise(sec, decay) { const b = ac.createBuffer(2, ac.sampleRate * sec, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (decay ? Math.pow(1 - i / d.length, decay) : 1); } return b; }
+  // Built at load (browsers keep it suspended), resumed by the first press.
+  function start() {
+    if (ac) { ac.resume(); return; }
+    ac = new (window.AudioContext || webkitAudioContext)();
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; comp.connect(ac.destination);
+    master = G(muted ? 0 : .75, comp); burst = noise(3, 5);
+    const conv = ac.createConvolver(); conv.buffer = noise(6, 3.2); wet = G(1, conv); conv.connect(G(.85, master));
+    subF = ac.createBiquadFilter(); subF.frequency.value = 90; subG = G(0, master); subF.connect(subG); subG.connect(G(.3, wet));
+    sub = [0, .07, 12.04].map((d, i) => { const o = ac.createOscillator(); o.type = i ? 'sawtooth' : 'sine'; o.detune.value = d * 100; const g = G([1, .4, .16][i], subF); o.connect(g); o.start(); return o; });
+    wind = ac.createBufferSource(); wind.buffer = noise(4); wind.loop = true; windF = ac.createBiquadFilter(); windF.type = 'bandpass'; windF.Q.value = 1.3; windF.frequency.value = 200; windG = G(0, master); wind.connect(windF).connect(windG); windG.connect(G(.4, wet)); wind.start();
+    padF = ac.createBiquadFilter(); padF.frequency.value = 400; padG = G(0, wet); padF.connect(padG); padG.connect(G(.35, master));
+    for (let i = 0; i < 12; i++) { const o = ac.createOscillator(), p = ac.createStereoPanner(); o.type = 'sawtooth'; o.detune.value = i % 2 ? 7 : -6; p.pan.value = i % 2 ? .6 : -.6; o.connect(G(.05)).connect(p).connect(padF); o.connect(G(.05, p)); o.start(); pad.push(o); }
+    shepG = G(0, wet); shepG.connect(G(.5, master));
+    for (let i = 0; i < 7; i++) { const o = ac.createOscillator(), g = G(0, shepG); o.connect(g); o.start(); shep.push([o, g]); }
+  }
+  function boom(v, f) {
+    if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = G(0, master); o.frequency.setValueAtTime(f * 4.5, t); o.frequency.exponentialRampToValueAtTime(f, t + .5);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + 5); o.connect(g); g.connect(G(.4, wet)); o.start(t); o.stop(t + 5.1);
+    const n = ac.createBufferSource(), nf = ac.createBiquadFilter(), ng = G(0, master); n.buffer = burst; nf.frequency.setValueAtTime(5000, t); nf.frequency.exponentialRampToValueAtTime(90, t + 2.4); ng.gain.setValueAtTime(v * .5, t); n.connect(nf).connect(ng); ng.connect(G(.7, wet)); n.start(t);
+  }
+  function bell(m, v) { const t = ac.currentTime, g = G(0, wet), p = ac.createStereoPanner(); p.pan.value = Math.random() * 1.6 - .8; p.connect(g); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + 2.6);
+    for (const [r, a] of [[1, 1], [2.756, .22], [5.4, .07]]) { const o = ac.createOscillator(); o.frequency.value = hz(m) * r; o.connect(G(a, p)); o.start(t); o.stop(t + 2.7); } }
+  function tick() { if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = G(0, master); o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(320, t + .03); g.gain.setValueAtTime(.35, t); g.gain.exponentialRampToValueAtTime(.0001, t + .07); o.connect(g); o.start(t); o.stop(t + .08); }
+  function chord(n, root, k) { pad.forEach((o, i) => to(o.frequency, hz(root + n[(i >> 1) % n.length]), k)); }
+  const DARK = [[0, 7, 12, 15, 19, 26], [-4, 3, 8, 15, 19, 24]], LIGHT = [[0, 7, 12, 16, 19, 26], [5, 12, 17, 21, 24, 28], [-3, 4, 12, 16, 19, 23], [5, 12, 17, 19, 24, 33], [0, 7, 12, 16, 19, 24]];
+  function update() {
+    if (!ac) return; const { phase: ph, t, s } = S, root = 38 + UNIVERSES[S.i].key; let sg = 0, sf = 33, sc = 90, wg = 0, wf = 200, pg = 0, pc = 300, sh = 0;
+    if (ph === 'hold') { sg = .5 * s; sf = 28 + 26 * s * s; sc = 80 + 500 * s * s; wg = .16 * s * s; wf = 160 + 1500 * s * s; chord(DARK[0], root, .05); pg = .25 * s * s; pc = 150 + 900 * s * s; }
+    else if (ph === 'collapse') { const u = t / COLLAPSE; sg = mix(.6, .34, u); sf = 34; sc = mix(420, 110, u); wg = .24 * (1 - ss(.2, .9, u)) + .02; wf = mix(1700, 240, ss(0, .8, u)); chord(DARK[0], root, .6); pg = .45; pc = mix(1000, 620, u); }
+    else if (ph === 'orbit') { sg = .3 + .3 * S.grip; sf = 34; sc = 110 + 300 * S.grip; wg = .02 + .1 * S.grip; wf = 240 + 700 * S.grip; chord(DARK[(t / 9 | 0) % 2], root, .9); pg = .5; pc = 620 + 260 * Math.sin(t * .3); }
+    else if (ph === 'fall') { const v = t / FALL, m = 1 - ss(.55, .97, v); sg = .5 * m + .1; sf = 34 - 8 * v; sc = 90 + 500 * ss(0, .5, v) * m; wg = .22 * ss(.05, .5, v) * m; wf = 260 + 1900 * ss(0, .55, v) * m; chord(DARK[1], root - v * 5, .3); pg = .45 * m; pc = 160 + 1000 * m; sh = .1 * ss(.05, .4, v) * (1 - ss(.86, 1, v)); }
+    else if (ph === 'cosmos') { const q = 1 - ss(33, COSMOS - 2.5, t), n = LIGHT[clamp(t / 9.2 | 0, 0, 4)]; sg = .4 * Math.exp(-t * .3) + .14 * q; sf = hz(root - 14 + 0); sc = 130; wg = .25 * Math.exp(-t * .7) + .1 * ss(29, 33, t) * (1 - ss(35, 42, t)); wf = 300 + 900 * Math.exp(-t) + 900 * ss(29, 38, t); chord(n, root, .35); pg = .72 * ss(.3, 4, t) * q; pc = 500 + 1900 * ss(1, 11, t) * q;
+      if (t > 3 && t < 40 && S.clock > nextBell) { nextBell = S.clock + .16 + Math.random() * (t < 28 ? .55 : .9); bell(root + 24 + n[Math.random() * 6 | 0] + (Math.random() < .3 ? 12 : 0), (.05 + .07 * Math.random()) * ss(3, 9, t) * q); } }
+    const fast = ph === 'void' ? .05 : .16;
+    to(subG.gain, sg, fast); sub.forEach(o => to(o.frequency, sf)); to(subF.frequency, sc); to(windG.gain, wg, fast); to(windF.frequency, wf); to(padG.gain, pg, ph === 'void' ? .05 : .5); to(padF.frequency, pc, .3); to(shepG.gain, sh, fast);
+    shep.forEach(([o, g], i) => { const x = ((i - S.clock * .16) % 7 + 7) % 7; o.frequency.value = 55 * 2 ** x; g.gain.value = Math.sin(Math.PI * x / 7) ** 2 * .5; });
+  }
+  return { start, boom, tick, update, mute() { muted = !muted; if (ac) to(master.gain, muted ? 0 : .75, .05); }, sleep(b) { if (ac) b ? ac.suspend() : ac.resume(); }, get ctx() { return ac; } };
+})();
+
+/* ───────────────────────────── input and loop ───────────────────────────── */
+
+function press(i) {
+  if (S.phase === 'page') { S.i = i; go('hold'); }
+  S.held = true; drag.down = performance.now(); drag.moved = 0; document.body.classList.add('held'); sound.start();
+}
+function release() { S.held = false; drag.on = false; document.body.classList.remove('held'); if (sound.ctx) sound.ctx.resume(); }
+const fingers = new Map(); let pinch = 0;
+addEventListener('pointerdown', e => {
+  if (e.button) return; const b = e.target.closest && e.target.closest('.stop');
+  if (S.phase === 'page') { if (!b) return; e.preventDefault(); press(+b.dataset.i); return; }
+  fingers.set(e.pointerId, e); drag.on = true; drag.x = e.clientX; drag.y = e.clientY; press();
+});
+addEventListener('pointermove', e => {
+  if (!drag.on) return; if (fingers.has(e.pointerId)) fingers.set(e.pointerId, e);
+  if (fingers.size === 2) { const [a, b] = [...fingers.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (pinch && S.phase === 'orbit') S.zoom = clamp(S.zoom * pinch / d, .42, 1.7); pinch = d; drag.moved = 99; return; }
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.hypot(dx, dy);
+  if (S.phase === 'hold') return; S.dAz = -dx / H * 2.6 * 14; S.dEl = dy / H * 2 * 14; S.az -= dx / H * 2.6; S.el = clamp(S.el + dy / H * 2, -1.55, 1.4); S.dAz *= .12; S.dEl *= .12;
+});
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { fingers.delete(e.pointerId); pinch = 0; release(); });
+addEventListener('blur', () => { fingers.clear(); release(); });
+addEventListener('contextmenu', e => { if (S.phase !== 'page') e.preventDefault(); });
+addEventListener('wheel', e => { if (S.phase === 'orbit') S.zoom = clamp(S.zoom * Math.exp(e.deltaY * .0009), .42, 1.7); }, { passive: true });
+addEventListener('keydown', e => {
+  if (e.key === 'm' || e.key === 'M') sound.mute();
+  if (e.key === 'Escape' && S.phase !== 'page') { release(); go('page'); sound.update(); }
+  if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { const b = document.activeElement.closest('.stop'); if (S.phase === 'page' ? b : true) { e.preventDefault(); press(b ? +b.dataset.i : S.i); } }
+});
+addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') release(); });
+document.addEventListener('visibilitychange', () => sound.sleep(document.hidden));
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 80); });
+
+// Draw one hidden frame of each half so the first press doesn't stall on shader compilation.
+function warmUp() { for (const ph of ['orbit', 'cosmos']) { S.phase = ph; S.t = 20; render(); } S.phase = 'page'; S.t = 0; }
+
+let last = 0, frozen = false;
+function loop(now) {
+  requestAnimationFrame(loop); const dt = Math.min((now - last) / 1000, .1); last = now; if (frozen) return;
+  if (S.phase !== 'page') { advance(dt); render(); govern(now); }
+  sound.update();
+}
+// Jump to any moment. Used for checking frames: fullstop.seek('collapse', 4)
+window.fullstop = { S, seek(phase, t = 0, i = S.i, extra = {}) { frozen = true; S.i = i; bakeSky(i); if (S.phase !== phase) go(phase); S.t = t; S.s = phase === 'hold' ? t : 1; Object.assign(S, extra); S.clock = 20 + t; render(); }, play() { frozen = false; }, get stats() { return { cost, scale, w: rt[0].w, h: rt[0].h }; } };
+
+if (gl) {
+  try { initGL(); document.fonts.ready.then(() => { writePage(); bakeSky(4); makeField(4); warmUp(); sound.start(); requestAnimationFrame(loop); }); }
+  catch (e) { console.error(e); textEl.textContent = 'This page needs a graphics driver that can run WebGL 2.'; }
+} else textEl.textContent = 'This page needs a browser with WebGL 2.';
+</script>
+</body>
+</html>
