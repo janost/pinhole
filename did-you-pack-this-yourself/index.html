@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Did you pack this yourself?</title>
+<meta name="description" content="An airport X-ray machine. Everybody is carrying something.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23fff'/><rect x='4' y='10' width='24' height='17' rx='3' fill='%23f6a94a' stroke='%231d4fc0' stroke-width='1.6'/><path d='M12 10V6h8v4' fill='none' stroke='%231d4fc0' stroke-width='2'/><path d='M16 23c-5-3-5-7-2.600-7 1.400 0 2.600 1.400 2.600 1.400S17.200 16 18.600 16c2.400 0 2.400 4-2.600 7z' fill='%23d3122a'/></svg>">
+<style>
+  /* B612, the typeface Airbus had drawn for its cockpits. SIL Open Font License, fonts/OFL.txt */
+  @font-face { font-family: B612; src: url(fonts/b612-regular.woff) format('woff'); font-display: swap; }
+  @font-face { font-family: B612; font-weight: 700; src: url(fonts/b612-bold.woff) format('woff'); font-display: swap; }
+  :root { --ink: #0b1420; --soft: #5b6775; --alarm: #d3122a; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: #fff; }
+  body { font: 16px/1.3 B612, Verdana, sans-serif; color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  body.night { --ink: #fff; --soft: #a9b7cc; --alarm: #ff5566; background: #02040c; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; outline: none; opacity: 0; transition: opacity 1.2s; }
+  .up canvas { opacity: 1; } .held canvas { cursor: grabbing; }
+  #side { position: fixed; left: 5vw; top: 15vh; width: 29vw; pointer-events: none; }
+  #say { font-size: clamp(24px, min(3.1vw, 6.2vh), 76px); line-height: 1.12; text-wrap: balance; pointer-events: none; transition: color .5s; }
+  #say p { opacity: 0; transform: translateY(.3em); transition: opacity .5s, transform .5s; } #say p.on { opacity: 1; transform: none; }
+  #ask { color: var(--soft); margin-bottom: .3em; } #answer { font-weight: 700; }
+  #side.plate { width: max(38vw, 380px); } #side.broad { width: 44vw; top: 9vh; } .plate #say { font-size: clamp(20px, min(2vw, 4vh), 44px); } .plate p.on { background: #fff; color: #0b1420; padding: .55em .7em; border-radius: .3em; width: fit-content; }
+  #next { margin-top: 1.7em; font: 700 clamp(17px, .7vw + .8vh, 24px)/1 B612, Verdana, sans-serif; color: #fff; background: #1746b8; border: 0; border-radius: .5em; padding: .85em 1.15em; cursor: pointer; opacity: 0; transform: translateY(.5em); transition: opacity .5s, transform .5s, background .2s; pointer-events: none; }
+  #next.on { opacity: 1; transform: none; pointer-events: auto; } #next:hover { background: #0e2f86; } #next:active { background: #091f5c; } #next.nudge { animation: nudge 2.6s ease-in-out infinite; } @keyframes nudge { 0%, 60%, 100% { box-shadow: 0 0 0 0 #1746b866; } 30% { box-shadow: 0 0 0 .7em #1746b800; } } .night #next { background: #fff; color: #0a1a44; } .night #next:hover { background: #cfe0ff; }
+  /* the keys of the machine: what to show, and the picture the other way round */
+  #keys { position: fixed; left: calc(5vw - 8px); bottom: calc(max(5.5vh, 26px) + .2em); display: flex; gap: 6px; opacity: 0; transition: opacity .6s; } .up #keys { opacity: 1; }
+  #keys button { width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 50%; }
+  #keys i { width: 24px; height: 24px; border-radius: 50%; display: block; background: var(--c); border: 2px solid var(--c); transition: background .2s, transform .2s; } #keys button:hover i { transform: scale(1.15); } #keys button[aria-pressed=false] i { background: transparent; }
+  #neg i { border-color: var(--ink) !important; background: linear-gradient(90deg, var(--ink) 50%, transparent 50%) !important; } #snd svg { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } #snd path:first-child { fill: var(--ink); } #snd[aria-pressed=false] .w { opacity: 0; } #snd[aria-pressed=true] .x { opacity: 0; }
+  :focus-visible { outline: 3px solid #1746b8; outline-offset: 3px; } .night :focus-visible { outline-color: #fff; }
+  .find { position: fixed; left: 0; top: 0; border: 2px solid var(--alarm); pointer-events: none; opacity: 0; transition: opacity .25s; will-change: transform; } .find.on { opacity: 1; }
+  .find b { position: absolute; left: -2px; bottom: 100%; background: var(--alarm); color: #fff; font-size: clamp(13px, .5vw + .7vh, 18px); line-height: 1; padding: .35em .5em .32em; white-space: nowrap; } .night .find b { color: #1a0006; } .find.low b { bottom: auto; top: 100%; } .find.end b { left: auto; right: -2px; }
+  #sorry { position: fixed; inset: 0; display: none; place-content: center; padding: 2em; text-align: center; font-size: 22px; } .dead #sorry { display: grid; } .dead #next, .dead #keys { display: none; }
+  @media (orientation: portrait) { #side, #side.plate, #side.broad { left: 6vw; right: 6vw; width: auto; top: auto; bottom: max(24px, 4vh); display: flex; flex-direction: column; justify-content: flex-end; } #say { font-size: clamp(25px, 6.4vw, 54px); min-height: 4.6em; } .plate #say { font-size: clamp(20px, 5vw, 44px); min-height: 0; } #keys { left: auto; bottom: auto; right: 10px; top: 10px; } #next { margin-top: .9em; font-size: 20px; } }
+  @media (prefers-reduced-motion: reduce) { #say p, #next, .find { transition-duration: .01s; } #next.nudge { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="The screen of an X-ray machine. Drag to turn what is on the belt."></canvas>
+<div id="finds" aria-hidden="true"></div>
+<div id="side"><div id="say" aria-live="polite"><p id="ask"></p><p id="answer"></p></div><button id="next">Next, please</button></div>
+<div id="keys">
+  <button data-on="0" aria-pressed="true" aria-label="Show organic material" title="Organic" style="--c:#f08a2c"><i></i></button>
+  <button data-on="1" aria-pressed="true" aria-label="Show mineral material" title="Mineral" style="--c:#2f9a4e"><i></i></button>
+  <button data-on="2" aria-pressed="true" aria-label="Show metal" title="Metal" style="--c:#1d56d8"><i></i></button>
+  <button id="neg" aria-pressed="false" aria-label="Negative" title="Negative"><i></i></button>
+  <button id="snd" aria-pressed="true" aria-label="Sound" title="Sound"><svg viewBox="0 0 26 26"><path d="M4 10v6h4l6 5V5L8 10z"/><path class="w" d="M17.500 9.500a5 5 0 0 1 0 7M20.500 6.500a9 9 0 0 1 0 13"/><path class="x" d="M18 10l6 6M24 10l-6 6"/></svg></button>
+</div>
+<div id="sorry"><p>This machine needs WebGL 2 to see through things.</p></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
