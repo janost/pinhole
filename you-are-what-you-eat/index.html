@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0503">
+<title>You are what you eat</title>
+<meta name="description" content="He is made entirely of what he has been fed, and he is still hungry.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231a0d06'/><circle cx='9' cy='12' r='4' fill='%23fff3dc'/><circle cx='23' cy='12' r='4' fill='%23fff3dc'/><circle cx='9.500' cy='12.500' r='1.800'/><circle cx='22.500' cy='12.500' r='1.800'/><path d='M16 9c3 5 5 7 4 10s-7 3-8 0 1-5 4-10z' fill='%23b7bf3a'/><path d='M8 25c4-3 12-3 16 0-4 3-12 3-16 0z' fill='%23d4161a'/></svg>">
+<style>
+  @font-face { font-family: Inscription; src: url(fonts/forum.woff2) format('woff2'); }
+  @font-face { font-family: 'Inscription Italic'; src: url(fonts/cormorant-italic.woff2) format('woff2'); font-style: italic; }
+  html, body { margin: 0; height: 100%; background: #0a0503; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  canvas.can { cursor: grab; } canvas.has { cursor: grabbing; } canvas.gone { cursor: none; }
+  #word { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; padding: 2em; text-align: center; color: #e8c890; font: italic 22px/1.4 'Inscription Italic', Georgia, serif; pointer-events: none; transition: opacity .8s; }
+  #word:empty { opacity: 0; }
+  #said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  button { position: fixed; right: max(14px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); width: 44px; height: 44px; padding: 10px; border: 0; background: none; color: #f0d8a8; opacity: .55; cursor: pointer; transition: opacity .2s; filter: drop-shadow(0 1px 3px #000); }
+  button:hover, button:focus-visible { opacity: 1; } button:focus-visible { outline: 2px solid; outline-offset: -4px; border-radius: 6px; }
+  button svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  button[aria-pressed=false] .on, button[aria-pressed=true] .off { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" role="img" aria-label="A portrait of a gentleman whose face is built out of fruit. There is food on the ledge in front of him. Drag something to his mouth, or press a number key, and he turns into it."></canvas>
+<p id="word" role="status"></p>
+<p id="said" aria-live="polite"></p>
+<button id="sound" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
