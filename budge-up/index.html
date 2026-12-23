@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Budge up</title>
+<meta name="description" content="A narrow hotel with infinitely many rooms, all of them taken. Ring the bell and everyone will move along one.">
+<meta name="theme-color" content="#120a14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23130b18'/><g fill='%23ffb45e'><path d='M6 17h20v9H6zM6 11h9v5H6zM17 11h9v5h-9zM6 8h4v2H6zM11.300 8h4v2h-4zM16.700 8h4v2h-4zM22 8h4v2h-4zM6 6.300h20v1H6z'/></g></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="font/chonburi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/main.js">
+</head>
+<body class="loading">
+<canvas id="c" aria-label="A tall narrow hotel at night, seen from the street. Each floor is half as high as the one below and has twice as many rooms."></canvas>
+<div id="echo" aria-hidden="true"></div>
+<header id="title"><h1>Budge up</h1><p>It is late, and you have not booked.</p></header>
+<nav id="desk">
+  <button id="bell" type="button" disabled><svg viewBox="0 0 64 48" aria-hidden="true"><path class="k" d="M29 6h6v5h-6z"/><path class="d" d="M10 34C10 20 20 11 32 11s22 9 22 23z"/><path class="g" d="M15.500 31c1-8 6-14 12.500-16"/><path class="b" d="M6 37h52v5H6z"/></svg><span>Ring</span></button>
+  <button id="party" type="button" hidden><svg viewBox="0 0 64 48" aria-hidden="true"><path class="d" d="M8 26C8 13 19 5 32 5s24 8 24 21c-3-4-9-4-12 0-3-4-9-4-12 0-3-4-9-4-12 0-3-4-9-4-12 0z"/><path class="s" d="M32 26v13c0 5-7 5-7 0"/></svg><span>Infinitely many</span></button>
+  <form id="find" hidden><label>Room <input id="number" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="240" placeholder="any number" aria-label="Room number"></label><button type="submit">Go up</button></form>
+  <button id="street" type="button" hidden>Back to the street</button>
+</nav>
+<div id="words">
+  <p id="say" role="status" aria-live="polite"></p>
+  <section id="card" hidden><h2></h2><p></p><p></p></section>
+</div>
+<button id="mute" type="button" aria-pressed="false" aria-label="Sound" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9c1.500 1.700 1.500 4.300 0 6M18.500 6.500c3 3 3 8 0 11"/></svg></button>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#ffd9a0">The hotel needs JavaScript. It is otherwise open all night.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* Chonburi, by Cadson Demak. SIL Open Font License 1.1, in font/OFL.txt. */
+@font-face { font-family: Chonburi; src: url(font/chonburi.woff2) format("woff2"); font-display: block; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #0d0710; color: #ffe3b8; font: 18px/1.4 Chonburi, Georgia, serif; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity 1.6s; outline: none; }
+#c.on { cursor: pointer; } #c.held { cursor: grabbing; }
+.loading #c { opacity: 0; }
+button, input { font: inherit; color: inherit; }
+
+#title { position: fixed; left: 5vw; bottom: calc(5vh + 132px); pointer-events: none; transition: opacity .9s, translate .9s; }
+#title h1 { font-weight: 400; font-size: min(8.4vw, 21vh); line-height: .92; letter-spacing: -.02em; color: #ffd08a; text-shadow: 0 0 60px #ff8a3a55, 0 2px 24px #000a; max-width: 3.2em; }
+#title p { margin-top: 1em; font-size: clamp(16px, 1.45vw, 24px); color: #f4d5ab; text-shadow: 0 1px 10px #000; max-width: 15em; text-wrap: balance; }
+.rung #title { opacity: 0; translate: 0 -16px; }
+
+#words { position: fixed; inset: auto 0 0 0; padding: 0 16px max(14px, env(safe-area-inset-bottom)); display: grid; justify-items: center; pointer-events: none; text-align: center; text-shadow: 0 0 16px #000, 0 0 5px #000, 0 1px 3px #000; }
+#say, #card { padding: .5em 2.6em .45em; background: radial-gradient(closest-side, #0d0710c8, #0d071088 60%, #0d071000); }
+#say { max-width: 30em; font-size: clamp(19px, 1.9vw, 30px); line-height: 1.25; text-wrap: balance; opacity: 0; transition: opacity .35s; }
+#say.on { opacity: 1; } #say:not(.on) { position: absolute; }
+#card { max-width: min(92vw, 36em); }
+#card h2 { font-weight: 400; font-size: 16px; color: #ffbf6e; overflow-wrap: anywhere; }
+#card p { font-size: clamp(18px, 1.6vw, 25px); line-height: 1.3; } #card p + p { color: #ecca9f; font-size: clamp(15px, 1.25vw, 19px); }
+
+#desk { position: fixed; left: 5vw; bottom: 5vh; display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; max-width: 330px; margin-left: -10px; }
+#desk::before { content: ""; position: absolute; z-index: -1; inset: -90px -120px -12vh -12vw; background: radial-gradient(closest-side, #0d0710d9, #0d071000); opacity: 0; transition: opacity 1s; pointer-events: none; } .rung #desk::before { opacity: 1; }
+#desk > button { border: 0; background: none; cursor: pointer; display: grid; justify-items: center; white-space: nowrap; gap: 4px; padding: 6px 10px; font-size: 16px; text-shadow: 0 1px 6px #000; border-radius: 10px; }
+#desk svg { width: 74px; height: 56px; overflow: visible; transition: transform .15s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 90%; filter: drop-shadow(0 0 16px #ffb45e66); }
+#bell .d { fill: #eeb356; } #bell .g { fill: none; stroke: #fff2d0; stroke-width: 3; stroke-linecap: round; opacity: .85; } #bell .k { fill: #ffd68c; transition: translate .08s; } #bell .b { fill: #5c2a20; }
+#party .d { fill: #e2564a; } #party .s { fill: none; stroke: #f0c98a; stroke-width: 3; stroke-linecap: round; } #party svg { filter: drop-shadow(0 0 14px #e2564a77); }
+#desk > button:hover svg { transform: scale(1.07); } #desk > button:active svg, #bell.hit svg { transform: scale(.94); } #bell.hit .k { translate: 0 4px; }
+#desk > button:disabled { opacity: .45; cursor: default; } #desk > button:disabled svg { transform: none; filter: none; }
+.ready:not(.rung) #bell svg { animation: ask 2.6s infinite; }
+@keyframes ask { 0%, 72%, 100% { rotate: 0deg; } 76% { rotate: -5deg; } 81% { rotate: 5deg; } 86% { rotate: -3deg; } 91% { rotate: 2deg; } }
+#find { display: flex; align-items: center; gap: 8px; padding-bottom: 4px; font-size: 16px; }
+#find label { display: flex; align-items: center; gap: 8px; }
+#find input { width: 9.5em; padding: 8px 12px; border: 1px solid #c98a4a88; border-radius: 8px; background: #1b0f1acc; color: #ffe3b8; font-size: 17px; }
+#find input::placeholder { color: #b08a68; }
+#find button, #street { border: 1px solid #c98a4a88 !important; background: #1b0f1acc !important; padding: 8px 14px !important; border-radius: 8px !important; cursor: pointer; font-size: 16px; }
+#street { margin-bottom: 4px; } #find button:hover, #street:hover { background: #3a1c22 !important; }
+:is(button, input):focus-visible { outline: 2px solid #ffb45e; outline-offset: 3px; }
+#mute { position: fixed; right: 14px; top: max(14px, env(safe-area-inset-top)); width: 44px; height: 44px; border: 0; background: none; cursor: pointer; opacity: .75; } #mute:hover { opacity: 1; }
+#mute svg { width: 26px; fill: #ffd9a0; } #mute .w { fill: none; stroke: #ffd9a0; stroke-width: 1.8; stroke-linecap: round; } #mute[aria-pressed=true] .w { opacity: 0; }
+
+#echo { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+#echo span { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 100px; line-height: 1; color: #fff0cc; text-shadow: 0 0 .18em #000, 0 0 .5em #000, 0 0 .12em #ff8a3a; transform-origin: 0 0; will-change: transform; }
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  #title { left: 0; right: 0; bottom: auto; top: max(4.5vh, 30px); display: grid; justify-items: center; text-align: center; } #title h1 { max-width: none; font-size: min(15.5vw, 9vh); } #title p { max-width: none; margin-top: .5em; }
+  #desk { left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); margin: auto; max-width: 400px; justify-content: center; gap: 8px 16px; } #desk::before { inset: -110px -50vw -30px; background: linear-gradient(#0d071000, #0d0710e0 60%); } #desk svg { width: 58px; height: 44px; } #find input { width: 7.4em; }
+  #words { bottom: var(--desk, 100px); padding-bottom: 14px; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { #desk svg { width: 46px; height: 34px; } #desk { gap: 4px 10px; bottom: 10px; } #title { bottom: 86px; } #title h1 { font-size: 21vh; } #words { padding-bottom: 12px; } }
