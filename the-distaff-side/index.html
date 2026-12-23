@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The distaff side</title>
+<meta name="description" content="Your mother, holding her mother's hand, holding her mother's hand, as far back as it goes. All in wool.">
+<meta name="theme-color" content="#f1e6cf">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f1e6cf'/><g fill='none' stroke='%23b01c24' stroke-width='2.4' stroke-linecap='round'><circle cx='15' cy='16' r='9'/><path d='M8 11c5 1 11 6 13 11M7 16c4 0 9 4 11 8M12 8c5 2 9 6 11 11M24 20c1 4 3 6 6 6'/></g></svg>">
+<link rel="preload" href="fonts/average-light.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas tabindex="0" role="application" aria-label="A meadow made of wool. Your mother, a felt doll, is holding her mother's hand, who is holding hers, in a line that goes over the hills and out of sight. Drag sideways, scroll or use the arrow keys to walk back along the line. Tap or press space to squeeze her hand."></canvas>
+<svg id="winding" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30C80 5 130 52 210 32S330 8 420 30s120 26 210 4 150-22 220 0 100 14 150-6"/></svg>
+<main>
+  <h1>The distaff side</h1>
+  <p id="line" class="off" aria-live="polite"></p>
+</main>
+<p id="hint" class="off"><span>Pull the thread</span><span>Squeeze</span></p>
+<p id="tag" class="off"><b></b><i></i></p>
+<button id="mute" type="button" aria-pressed="true">sound on</button>
+<p id="sorry">This one needs a browser with WebGL2. Your mother is in it. Try another browser.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
