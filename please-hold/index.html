@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1512">
+<title>Please hold</title>
+<meta name="description" content="King Canute has put the sea on hold. It will be with you shortly.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230c6f6b'/><path d='M6 22 4 9l7 6 5-9 5 9 7-6-2 13z' fill='%23f3b63f'/><path d='M7 26h18' stroke='%23f3b63f' stroke-width='2.6' stroke-linecap='round'/></svg>">
+<link rel="preload" href="pleasehold-italic.woff" as="font" type="font/woff" crossorigin>
+<style>
+  /* A subset of Almendra Italic by Ana Sanfelippo, renamed as its licence asks. SIL Open Font License 1.1, see OFL.txt. */
+  @font-face { font-family: Pleasehold; font-style: italic; src: url(pleasehold-italic.woff) format("woff"); font-display: block; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #1b1512; }
+  body { color: #fff3df; font: italic 24px/1.2 Pleasehold, Georgia, serif; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; cursor: pointer; }
+
+  /* What the recorded voice says. It stands on the sand, to the right of the king. */
+  #say { position: fixed; left: 36vw; right: 4vw; bottom: max(4.5vh, env(safe-area-inset-bottom)); text-align: center; text-wrap: balance; font-size: clamp(22px, 1.35vw + 1.5vh, 50px); text-shadow: 0 0 .7em #0a0f10a0, 0 .04em .16em #0a0f10b0; opacity: 0; transition: opacity .45s; pointer-events: none; }
+  #say.on { opacity: 1; transition-duration: .9s; }
+  #say.title { font-size: clamp(50px, 4vw + 4.6vh, 150px); line-height: 1; bottom: 13vh; }
+  #hint { position: fixed; left: 36vw; right: 4vw; bottom: 7.2vh; text-align: center; font-size: clamp(18px, .8vw + 1vh, 32px); text-shadow: 0 0 .6em #0a0f10a0, 0 .04em .16em #0a0f10b0; opacity: 0; transition: opacity .8s; pointer-events: none; }
+  #hint.on { opacity: .92; }
+  #sound { position: fixed; right: max(14px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); padding: 11px 15px 12px; border: 0; border-radius: 99em; background: none; color: inherit; font: inherit; font-size: 19px; line-height: 1; text-shadow: 0 0 .5em #0a0f10c0, 0 0 .15em #0a0f1090; opacity: 0; pointer-events: none; cursor: pointer; transition: opacity .6s; }
+  #sound.on { opacity: .8; pointer-events: auto; }
+  #sound:is(:hover, :focus-visible) { opacity: 1; text-decoration: underline; text-underline-offset: .25em; outline: none; }
+  #sorry { display: none; position: fixed; inset: 0; margin: 0; padding: 2em; place-content: center; text-align: center; text-wrap: balance; }
+  .nogl #sorry { display: grid; } .nogl :is(canvas, #sound, #say, #hint) { display: none; }
+  @media (max-aspect-ratio: 1) {
+    #say, #hint { left: 6vw; right: 6vw; }
+    #say { bottom: max(5vh, env(safe-area-inset-bottom)); } #say.title { bottom: 9vh; font-size: 17vw; } #hint { bottom: 4.6vh; }
+  }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" role="img" aria-label="King Canute on his chair at the edge of the sea. Press and hold, or hold the space bar, and he raises his hand and the sea stops and piles up in front of him. Let go and it comes in."></canvas>
+<div id="say" role="status" aria-live="polite"></div>
+<p id="hint" style="margin:0">Press anywhere, and keep pressing.</p>
+<button id="sound" type="button">sound on</button>
+<p id="sorry">All our seas are busy. This one needs WebGL&nbsp;2, and this browser does not have it.</p>
+<script type="module" src="main.js"></script>
+</body>
+</html>
