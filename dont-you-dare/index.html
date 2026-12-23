@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Don't you dare</title>
+<meta name="description" content="You are a cat. There is a snow globe on the windowsill. There is a village in it, and in the village a window, and in the window a cat.">
+<meta name="theme-color" content="#000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1020'/><circle cx='16' cy='16' r='12' fill='%23c3cc2e'/><path d='M16 5q5 11 0 22q-5-11 0-22' fill='%23060804'/></svg>">
+<style>
+  @font-face { font-family: Averia; src: url(fonts/averia-regular.woff) format('woff'); font-display: block; }
+  @font-face { font-family: Averia; font-style: italic; src: url(fonts/averia-italic.woff) format('woff'); font-display: block; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+  body { color: #fff4e2; font: 20px/1.3 Averia, Georgia, serif; user-select: none; -webkit-user-select: none; touch-action: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+  /* Said from the armchair, behind you. */
+  #say { position: fixed; left: 50%; top: max(5vh, env(safe-area-inset-top)); width: max-content; max-width: 88vw; margin: 0; transform: translateX(-50%); font-style: italic; font-size: clamp(25px, 1.5vw + 1.7vh, 52px); line-height: 1.1; text-align: center; text-wrap: balance; opacity: 0; transition: opacity .35s; pointer-events: none; text-shadow: 0 0 .7em #000c, 0 1px .2em #000b; }
+  #say.on { opacity: 1; }
+  #say.big { font-size: clamp(46px, 5vw + 4vh, 150px); line-height: .95; }
+  #hint { position: fixed; left: 50%; bottom: max(4.5vh, env(safe-area-inset-bottom)); margin: 0; transform: translateX(-50%); white-space: nowrap; font-size: clamp(18px, .7vw + .9vh, 28px); opacity: 0; transition: opacity .9s; pointer-events: none; text-shadow: 0 0 .6em #000, 0 1px .2em #000; }
+  #hint.on { opacity: 1; }
+  #sound { position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: max(6px, env(safe-area-inset-bottom)); padding: 10px 12px; border: 0; background: none; color: inherit; font: 17px Averia, Georgia, serif; opacity: 0; transition: opacity .5s; cursor: pointer; text-shadow: 0 0 6px #000, 0 0 3px #000; }
+  .ready #sound { opacity: .6; } #sound:is(:hover, :focus-visible) { opacity: 1; text-decoration: underline; text-underline-offset: .25em; outline: none; }
+  #none { display: none; position: fixed; inset: 0; place-content: center; margin: 0; padding: 2em; text-align: center; } .none #none { display: grid; } .none :is(canvas, #sound) { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" role="img" aria-label="A window at night with a snow globe in front of it. In the globe is a village, in the village is this house, and at its window is a cat, which is you. Space pats the globe, the arrow keys go down into it, L pulls the light cord."></canvas>
+<p id="say" role="status" aria-live="polite"></p>
+<p id="hint"></p>
+<button id="sound" type="button" aria-pressed="true">Sound on</button>
+<p id="none">The cat needs WebGL 2, and this browser does not have it.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
