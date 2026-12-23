@@ -1,0 +1,34 @@
+/* Everything anybody says is a teletext subtitle. Bedstead redraws the character chip that
+   British televisions used for them. This is its bold ultracondensed cut, reduced to the letters needed. Public domain. */
+@font-face { font-family: Bedstead; src: url(fonts/bedstead.woff2) format("woff2"); font-display: block; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #000; overscroll-behavior: none; }
+body { font: 26px/1.18 Bedstead, "Arial Narrow", monospace; color: #fff; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+
+/* Tall letters on black, one box to a line. */
+#sub, header, #end { position: fixed; left: 50%; translate: -50%; width: min(94vw, 60rem); text-align: center; font-size: clamp(34px, 2.1vw + 2.6vh, 68px); text-wrap: balance; }
+#sub { bottom: max(5vh, env(safe-area-inset-bottom)); pointer-events: none; }
+span, button { background: #000; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .02em .34em .06em; }
+.c { color: #5cf6ff; } .r { color: #fff; } .y { color: #ffef3d; } .g { color: #5dff6b; }
+
+button { font: inherit; border: 0; border-radius: 0; color: #5dff6b; cursor: pointer; line-height: 1.24; }
+button:hover, button:focus-visible { background: #5dff6b; color: #000; outline: none; }
+header { bottom: max(6vh, env(safe-area-inset-bottom)); opacity: 0; transition: opacity 1.2s .5s; }
+h1 { font: inherit; color: #ffef3d; margin-bottom: .22em; }
+#end { bottom: max(6vh, env(safe-area-inset-bottom)); display: none; font-size: clamp(28px, 1.5vw + 2vh, 50px); }
+#end p { margin-bottom: .4em; }
+.ready header { opacity: 1; }
+body:not(.ready) header { pointer-events: none; }
+.on header, .done header, .sorry header { display: none; }
+.done #end { display: block; animation: up 1.2s both; }
+@keyframes up { from { opacity: 0; } }
+.on canvas, .done canvas { cursor: grab; }
+.on canvas:active { cursor: grabbing; }
+
+#sound { position: fixed; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); font-size: clamp(22px, 1vw + 1vh, 32px); color: #fff; opacity: .0; transition: opacity .4s; }
+.ready #sound, .done #sound, #sound:hover, #sound:focus-visible { opacity: .85; }
+.on #sound { opacity: .4; }
+#sound:hover, #sound:focus-visible { opacity: 1; background: #fff; }
+#sorry { position: fixed; inset: 0; display: none; place-content: center; padding: 2rem; text-align: center; background: #000; }
+.sorry #sorry { display: grid; }

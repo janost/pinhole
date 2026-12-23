@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Levels</title>
+<pre>Rendering the nap without speakers…</pre>
+<script type="module">
+  // Prints peak and loudness for every five seconds of the piece.
+  import { renderAll } from '../js/sound.js';
+  const rate = 24000, b = await renderAll(206, rate), [l, r] = [0, 1].map(c => b.getChannelData(c)), db = x => (20 * Math.log10(x + 1e-9)).toFixed(1).padStart(7), out = [];
+  for (let s = 0; s < 206; s += 5) { let p = 0, q = 0, n = 0; for (let i = s * rate; i < Math.min(l.length, (s + 5) * rate); i++, n++) { p = Math.max(p, Math.abs(l[i]), Math.abs(r[i])); q += l[i] ** 2 + r[i] ** 2; } out.push(String(s).padStart(4) + ' s  peak' + db(p) + '  rms' + db(Math.sqrt(q / n / 2))); }
+  document.querySelector('pre').textContent = out.join('\n');
+</script>
