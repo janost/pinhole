@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>Sorry we missed you</title>
+<meta name="description" content="A dark bedroom, a hole in the door, and the whole street upside down on your wall. The world called while you were in.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23d8412c'/><path d='M5 13h22M9 13a7 7 0 0 0 14 0' fill='%23fff3dc' stroke='%23fff3dc' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="A dark bedroom. The street outside is projected upside down across the bed and the walls."></canvas>
+<p id="hush" class="on">Give your eyes a moment.</p>
+<div id="desk"></div>
+<p id="hint"></p>
+<nav id="days" hidden></nav>
+<div id="tools"><button id="next" hidden>Tomorrow</button><button id="sound" aria-pressed="false">Sound off</button></div>
+<div id="sorry" hidden>This needs WebGL 2 with float render targets, which this browser does not offer. The street is still out there, though. Try the door.</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
