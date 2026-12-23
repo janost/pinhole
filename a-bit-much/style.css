@@ -1,0 +1,35 @@
+@font-face { font-family: Besley; src: url(type/besley.woff2) format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: Besley; src: url(type/besley-italic.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0a100e; overflow: hidden; -webkit-user-select: none; user-select: none; touch-action: none; }
+body { color: #f6ecd6; font: 500 18px/1.3 Besley, Georgia, serif; -webkit-tap-highlight-color: transparent; }
+body.cued { cursor: pointer; }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; opacity: 0; transition: opacity 1.8s; }
+canvas.on { opacity: 1; }
+
+/* What the hen says. She is a plain speaker, so it is set plainly. */
+#speech { position: fixed; left: 50%; bottom: max(3.4vh, env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 92vw; text-align: center; pointer-events: none; text-shadow: 0 0 .15em #04100a, 0 0 .5em #04100acc, 0 .05em .1em #04100a; }
+#speech::before { content: ""; position: absolute; z-index: -1; inset: -1.2em -3em -2em; background: radial-gradient(closest-side, #04100a99, #04100a55 50%, transparent); opacity: 0; transition: opacity .6s; }
+#speech:has(.on)::before { opacity: 1; }
+#speech p { margin: 0; }
+#note, #line { font-size: clamp(22px, 3.1vmin + 6px, 42px); line-height: 1.25; opacity: 0; transition: opacity .5s; }
+#line { all: unset; font: inherit; font-size: clamp(22px, 3.1vmin + 6px, 42px); line-height: 1.25; cursor: pointer; pointer-events: auto; padding: .1em .7em; opacity: 0; transition: opacity .5s, transform .5s cubic-bezier(.2, .9, .3, 1.3), color .2s; transform: translateY(.4em); }
+#line.on, #note.on { opacity: 1; transform: none; }
+#line[hidden] { display: none; }
+@media (hover: hover) { #line.on:hover, body.cued:hover #line.on { color: #ffcf6e; } }
+#line:focus-visible { outline: 2px solid #ffcf6e; outline-offset: .1em; border-radius: .3em; }
+#line:active { transform: scale(.96); transition-duration: .06s; }
+#how { font-size: clamp(14px, 1.5vmin + 4px, 19px); font-style: italic; opacity: 0; transition: opacity .8s; min-height: 1.4em; }
+#how.on { opacity: .8; }
+
+#title { position: fixed; left: 0; right: 0; top: 7vh; text-align: center; opacity: 0; transition: opacity 2.6s; pointer-events: none; text-shadow: 0 0 .5em #1a1210aa; padding: 0 6vw; }
+#title.on { opacity: 1; }
+#title h1 { margin: 0 0 .12em; font-weight: 500; font-size: clamp(48px, 11vmin, 132px); line-height: 1; letter-spacing: -.025em; }
+#title p { margin: 0 auto; font-size: clamp(15px, 1.7vmin + 4px, 23px); font-style: italic; max-width: 34em; text-wrap: balance; text-shadow: 0 0 .3em #1a1210, 0 0 1em #1a1210; }
+#title .by { font-style: normal; font-size: clamp(13px, 1.2vmin + 4px, 17px); margin-top: .3em; opacity: .85; }
+
+#mute { all: unset; position: fixed; right: max(16px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); padding: 8px; font-size: 15px; cursor: pointer; opacity: .5; text-shadow: 0 0 4px #04100a; transition: opacity .3s; }
+#mute:hover, #mute:focus-visible { opacity: 1; }
+#mute:focus-visible { outline: 2px solid #ffcf6e; border-radius: 4px; }
+#sorry { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; margin: 0; padding: 8vw; font-size: 24px; background: #0a100e; }
+#sorry[hidden], #title[hidden] { display: none; }

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A bit much</title>
+<meta name="description" content="A peacock would like to impress you. You are a hen.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23070d0b'/><ellipse cx='16' cy='15' rx='12.5' ry='13' fill='%2395501c'/><ellipse cx='16' cy='17' rx='9' ry='9' fill='%2318b4d8'/><path d='M16 11c4 0 6 3 6 6s-3 5-4.500 5c0-2-3-2-3 0C13 22 10 20 10 17s2-6 6-6z' fill='%231b1470'/></svg>">
+<link rel="preload" href="type/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A formal garden at dusk. A peacock stands on the lawn in front of a large house. On the left, a hen is looking for something to eat. The hen is you."></canvas>
+<header id="title" hidden>
+  <h1>A bit much</h1>
+  <p>‘The sight of a feather in a peacock’s tail, whenever I gaze at it, makes me sick!’</p>
+  <p class="by">Charles Darwin, 1860</p>
+</header>
+<div id="speech" aria-live="polite"><p id="note"></p><button id="line" type="button" hidden></button><p id="how"></p></div>
+<button id="mute" type="button" aria-pressed="true">sound on</button>
+<p id="sorry" hidden>He needs a browser with WebGL2, and will be impossible until he gets one.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
