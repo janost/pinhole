@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff3da">
+<title>Wrong moon</title>
+<meta name="description" content="Your screen is the brightest thing for miles, and ten thousand moths have drawn a conclusion.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23fff0cf'/><path d='M16 13C12 6 5 6 3 8c0 5 4 8 9 8-4 1-6 4-5 8 4 1 7-2 9-6 2 4 5 7 9 6 1-4-1-7-5-8 5 0 9-3 9-8-2-2-9-2-13 5z' fill='%236b3d1c'/><path d='M16 10v13' stroke='%23291408' stroke-width='2.6' stroke-linecap='round'/></svg>">
+<link rel="preload" href="moon.jpg" as="image">
+<style>
+  /* Rosarivo by Pablo Ugerman, subset. SIL Open Font License 1.1. */
+  @font-face { font-family: Rosarivo; src: url(rosarivo-regular.woff) format('woff'); font-display: block; }
+  @font-face { font-family: Rosarivo; font-style: italic; src: url(rosarivo-italic.woff) format('woff'); font-display: block; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #fbeccb; }
+  body { color: #2e1808; font-family: Rosarivo, Georgia, serif; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: color 1.2s; }
+  body.dark { color: #f3e6cb; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* What a moth says, and which moth. Sits under the speaker, on glass the others keep clear. */
+  #say { position: fixed; left: 0; top: 0; width: max-content; max-width: min(23em, 100vw - 36px); font-size: clamp(21px, 1.15vw + 1.35vh, 44px); line-height: 1.22; text-align: center; text-wrap: balance; opacity: 0; transition: opacity .5s; pointer-events: none; }
+  #say.on { opacity: 1; }
+  #say p { margin: 0; font-style: italic; }
+  #say.all p { font-size: 1.4em; }
+  #say cite { display: block; margin-top: .55em; font-size: .56em; font-style: normal; opacity: .82; }
+  #say cite:empty { display: none; }
+  #say.title { max-width: none; }
+  #say.title p { font-size: min(17vw, 5vw + 5.5vh, 150px); line-height: 1; white-space: nowrap; }
+  .dark #say { text-shadow: 0 0 .5em #04070d, 0 0 .16em #04070d; }
+  #answers { display: flex; justify-content: center; gap: .7em; margin-top: .75em; }
+  #answers:empty { display: none; }
+  #answers button { min-width: 3.6em; padding: .32em .95em .38em; border: 1.5px solid; border-radius: 99em; background: none; color: inherit; font: inherit; font-size: .84em; cursor: pointer; transition: background .25s, color .25s; }
+  #say.on button { pointer-events: auto; }
+  @media (pointer: coarse) { #answers button { min-height: 46px; padding-inline: 1.2em; } }
+  #answers button:is(:hover, :focus-visible) { background: #2e1808; color: #fff3da; border-color: #2e1808; outline: none; }
+  .dark #answers button:is(:hover, :focus-visible) { background: #f3e6cb; color: #0a0d14; border-color: #f3e6cb; }
+
+  #sound { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); padding: 10px 15px 11px; border: 0; border-radius: 99em; background: #1a0f08a0; color: #f3e6cb; font: 17px/1 Rosarivo, Georgia, serif; opacity: 0; pointer-events: none; cursor: pointer; transition: opacity .5s; }
+  #sound.on { opacity: .75; pointer-events: auto; }
+  #sound:is(:hover, :focus-visible) { opacity: 1; text-decoration: underline; text-underline-offset: .25em; outline: none; }
+  #sorry { display: none; position: fixed; inset: 0; place-content: center; padding: 2em; font-size: 24px; text-align: center; }
+  .nogl #sorry { display: grid; }
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A bright, empty screen. A moth lands on it and asks whether it is the Moon. Then ten thousand more arrive."></canvas>
+<div id="say" role="status" aria-live="polite"><p></p><cite></cite><div id="answers"></div></div>
+<button id="sound" type="button">sound on</button>
+<p id="sorry">The moths need WebGL 2, and this browser does not have it.</p>
+<script type="module" src="main.js"></script>
+</body>
+</html>
