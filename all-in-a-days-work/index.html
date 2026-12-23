@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>All in a day's work</title>
+<meta name="description" content="Rome was not built in a day, people say. It is midnight, somebody has lit a fire by the river, and there are twenty-four hours on the clock.">
+<meta name="theme-color" content="#0b1224">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2317223f'/><circle cx='16' cy='17' r='8' fill='%23ffb45e'/><path d='M2 22h28v4a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z' fill='%23c4623a'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" role="img" aria-label="Rome from the air, being built between one midnight and the next."></canvas>
+<div id="tag" aria-hidden="true"><b></b><span></span></div>
+<header id="title">
+  <h1>All in a day’s work</h1>
+  <button id="on" type="button" disabled><span>Clock on</span></button>
+</header>
+<div id="card">
+  <div id="clock" aria-hidden="true"></div>
+  <div id="year"></div>
+  <p id="note" aria-live="polite"></p>
+</div>
+<button id="again" type="button" hidden>Same again tomorrow</button>
+<footer id="day">
+  <canvas id="rule" aria-hidden="true"></canvas>
+  <input id="time" type="range" min="0" max="1440" step="1" value="0" aria-label="Time of day">
+</footer>
+<nav id="tools">
+  <button id="play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="b" d="M8 5v14M16 5v14"/><path class="a" d="M8 5l11 7-11 7z"/></svg></button>
+  <button id="mute" type="button" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="b" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="a" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+</nav>
+<p id="credit">Streets and houses © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+<p id="sorry" hidden>This needs WebGL 2, and this browser has it switched off or does without. Rome will have to wait.</p>
+<script type="module">
+  import('./main.js').catch(e => { console.error(e); document.body.classList.add('off'); document.querySelector('#sorry').hidden = false; });
+</script>
+</body>
+</html>

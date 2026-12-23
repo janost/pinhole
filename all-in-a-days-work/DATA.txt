@@ -1,0 +1,13 @@
+rome.bin.gz is made from other people's work.
+
+Streets, buildings, the river, parks, walls and railways: (c) OpenStreetMap contributors, December 2026,
+under the Open Database License 1.0. https://www.openstreetmap.org/copyright
+The derived database (rome.bin.gz) is offered under the same licence: https://opendatacommons.org/licenses/odbl/1-0/
+workshop/bake.py is how it was derived.
+
+Terrain: Mapzen / AWS Terrain Tiles, https://registry.opendata.aws/terrain-tiles/
+SRTM data courtesy of the U.S. Geological Survey. EU-DEM produced using Copernicus data and information funded by the European Union.
+
+Only today's city comes from a map. The dates of ordinary houses, and the whole ancient and medieval street plan
+between the main roads, are guesses made by a script. The big buildings are where they stand and go up when they went up,
+to within a few years.
