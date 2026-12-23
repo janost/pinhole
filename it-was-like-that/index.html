@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>It was like that when I got here</title>
+<meta name="description" content="A blue-and-white porcelain jar in an empty museum. The painter left the dragon's eye out, and there is a sign asking you not to touch it.">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0d14'/><path d='M12 5h8v3c5 2 6 5 6 8 0 5-4 7-5 11h-10c-1-4-5-6-5-11 0-3 1-6 6-8z' fill='%23eef2f6'/><path d='M8 14c4-4 6 4 9 1s4-3 7-1M10 22h12' stroke='%23224fb8' stroke-width='2' fill='none'/><path d='M18 8l-3 6 4 4-3 9' stroke='%23e5a83a' stroke-width='1.4' fill='none'/></svg>">
+<style>
+  @font-face { font-family: Ysabeau; src: url(fonts/ysabeau.woff) format("woff"); font-weight: 1 1000; font-display: swap; }
+  @font-face { font-family: Ysabeau; src: url(fonts/ysabeau-italic.woff) format("woff"); font-weight: 1 1000; font-style: italic; font-display: swap; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07080a; color: #e9e6df; font-family: Ysabeau, "Gill Sans", sans-serif; -webkit-tap-highlight-color: transparent; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; opacity: 0; transition: opacity 1.2s; }
+  .lit canvas { opacity: 1; } canvas.over { cursor: pointer; }
+  body:is([data-phase=fly], [data-phase=call]) canvas { cursor: none; }
+
+  /* The card beside the jar. */
+  #label { position: fixed; left: max(5vw, env(safe-area-inset-left)); bottom: 11vh; width: min(17.5em, 26vw); padding: 1.15em 1.25em 1.2em; background: #ece8df; color: #1b1c20; font-size: clamp(14px, .55rem + .55vw, 19px); line-height: 1.38; pointer-events: none; box-shadow: 0 1px 0 #fff6 inset, 0 .5em 1.6em #0009; filter: brightness(.86); transition: opacity 1.1s, translate 1.1s; }
+  #label h1 { margin: 0 0 .5em; font-size: 1.32em; line-height: 1.1; font-weight: 600; } #label p { margin: 0 0 .6em; } #label .sign { margin: .95em 0 0; font-weight: 700; }
+  body:not([data-phase=still]) #label { opacity: 0; translate: 0 .6em; }
+
+  /* What gets said. */
+  #say { position: fixed; inset: auto 0 max(8vh, env(safe-area-inset-bottom)); text-align: center; pointer-events: none; opacity: 0; transition: opacity .6s; text-shadow: 0 0 .5em #000c, 0 0 1.4em #000a; padding: 0 1em; }
+  .saying #say { opacity: 1; } #line { margin: 0; font-size: clamp(22px, 1rem + 1.7vw, 42px); line-height: 1.15; font-weight: 500; } #hint { margin: .3em 0 0; font-size: clamp(16px, .8rem + .6vw, 23px); font-style: italic; color: #ffd48a; min-height: 1.3em; }
+
+  #sound { position: fixed; top: max(1.1em, env(safe-area-inset-top)); right: max(1.2em, env(safe-area-inset-right)); font: 500 15px Ysabeau, sans-serif; color: #cfd3da; background: none; border: 0; padding: .6em .7em; cursor: pointer; opacity: .6; text-shadow: 0 0 6px #000; } #sound:hover, #sound:focus-visible { opacity: 1; outline: none; text-decoration: underline; text-underline-offset: .25em; }
+  #sorry { display: none; position: fixed; inset: 0; place-content: center; text-align: center; padding: 2em; } .none #sorry { display: grid; }
+
+  @media (max-aspect-ratio: 1/1) { #label { left: 50%; translate: -50% 0; bottom: max(4vh, env(safe-area-inset-bottom)); width: min(23em, 88vw); font-size: clamp(14px, 3.7vw, 20px); padding: .9em 1.1em; } #label p { margin-bottom: .4em; } #label .sign { margin-top: .6em; } body:not([data-phase=still]) #label { translate: -50% .6em; } #say { bottom: 13vh; } }
+  @media (max-height: 460px) and (min-aspect-ratio: 1/1) { #label { bottom: 5vh; font-size: 13px; width: 30vw; } }
+</style>
+</head>
+<body data-phase="still">
+<canvas aria-label="A porcelain jar on a plinth, with a dragon painted on it"></canvas>
+<section id="label">
+  <h1>Jar with dragon</h1>
+  <p id="made">Porcelain, painted in cobalt blue under a clear glaze.</p>
+  <p id="note">The eye was left out. The painter said that with an eye it would leave.</p>
+  <p class="sign">Please do not touch.</p>
+</section>
+<div id="say" aria-live="polite"><p id="line"></p><p id="hint"></p></div>
+<button id="sound" type="button" aria-pressed="true">sound on</button>
+<p id="sorry">This jar needs WebGL 2, and this browser hasn't got it.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
