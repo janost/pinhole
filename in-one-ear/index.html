@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17070c">
+<title>In one ear</title>
+<meta name="description" content="A worm has moved into your ear. It knows one tune, the tune only goes up, and there is a chorus line.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c4163a'/><path d='M16 16c0-1.600 2.400-1.600 2.400.4 0 2.800-4.800 2.800-4.800-.6 0-4.800 7.600-4.800 7.600 1 0 6.400-11.200 6.400-11.200-1.400 0-8.400 14.400-8.400 14.400 2' fill='none' stroke='%23ffe2a0' stroke-width='2.200' stroke-linecap='round'/></svg>">
+<link rel="preload" href="fonts/limelight.woff" as="font" type="font/woff" crossorigin>
+<link rel="modulepreload" href="js/main.js">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<canvas aria-label="An ear the size of a hill, at sunrise. A sequinned worm in a small gold crown walks along it and looks into the hole."></canvas>
+<h1 id="title" class="on" aria-label="In one ear"></h1>
+<p id="said" role="status" aria-live="polite"></p>
+<div id="credit"><p>The tune is the canon <i>per tonos</i> from Bach’s <i>Musical Offering</i>. Each time round it ends a tone higher than it began. Played on notes that sound in every octave at once, it climbs for ever and never gets any higher.</p><p>Bach was given the theme by Frederick the Great, on the evening of 7 May 1747. He couldn’t get it out of his head either.</p><p>The dancers are hair cells. You were born with about sixteen thousand in each ear, and the ones at the back really do dance.</p></div>
+<button id="stop" type="button" disabled></button>
+<button id="sound" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12v8h5l7 6V6l-7 6z" fill="currentColor"/><path class="yes" d="M21 11c3 3 3 7 0 10M25 7c5 5 5 13 0 18"/><path class="no" d="M22 12l7 8M29 12l-7 8"/></svg></button>
+<p id="sorry">There is a worm in here, but this browser can’t show it to you. It needs WebGL 2.</p>
+<p id="lost">The graphics card has stopped listening. Reload the page to let it back in.</p>
+<script>
+  // Each letter of the title is smaller than the one before it by the twelfth root of two, like everything else here.
+  document.getElementById('title').innerHTML = [...'In one ear'].map((c, i) => `<span aria-hidden="true" style="font-size:${(2 ** (-i / 12)).toFixed(4)}em;--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+</script>
+</body>
+</html>
