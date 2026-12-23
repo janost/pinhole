@@ -1,0 +1,47 @@
+/* Fraunces, subset. SIL Open Font License 1.1, see fonts/OFL.txt. Its letters get softer and odder as the trip goes on. */
+@font-face { font-family: Fraunces; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+:root { --trip: 0; --k: clamp(0, var(--trip), 1); --ink: #17122e; --edge: max(18px, env(safe-area-inset-bottom)); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #101217; }
+body { color: #f6efe2; font-family: Fraunces, Georgia, serif; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s; }
+.ready canvas { opacity: 1; }
+.grab canvas { cursor: pointer; }
+h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+#talk { position: fixed; left: 0; right: 0; bottom: calc(var(--edge) + 2.2svh); padding: 0 16px; display: grid; justify-items: center; pointer-events: none; }
+#talk p, #row button, #again { margin: 0; font-variation-settings: "opsz" calc(144 - 60 * var(--k)), "wght" calc(420 + 330 * var(--k)), "SOFT" calc(100 * var(--k)), "WONK" 1; -webkit-text-stroke: calc(.26em * var(--k)) var(--ink); paint-order: stroke fill; text-shadow: 0 .05em .5em #0a0c10a0; }
+
+/* The numbers to choose from and the running total take turns in the same place. */
+#row, #count { grid-area: 2 / 1; }
+#hint { grid-row: 3; }
+#say { min-height: 1.12em; max-width: 17em; font-size: clamp(33px, 2.3vw + 3.1vh, 88px); line-height: 1.08; letter-spacing: -.018em; text-align: center; text-wrap: balance; opacity: 0; translate: 0 .18em; transition: opacity .25s, translate .25s; }
+#say.on { opacity: 1; translate: 0 0; transition: opacity .5s, translate .7s cubic-bezier(.2, .9, .3, 1.2); }
+
+#row { display: flex; justify-content: center; margin-top: .4svh; min-height: clamp(58px, 9svh, 96px); opacity: 0; translate: 0 8px; transition: opacity .3s, translate .3s; }
+#row.on { opacity: 1; translate: 0 0; transition: opacity .7s, translate .7s; }
+#row button { min-width: min(10.2vw, 1.75em); min-height: 48px; padding: 0 .12em; border: 0; background: none; color: inherit; font: inherit; font-size: clamp(30px, 1.6vw + 2.2vh, 60px); font-feature-settings: "lnum"; line-height: 1; cursor: pointer; transition: translate .35s cubic-bezier(.2, .9, .3, 1.6), color .2s; }
+#row.on button { pointer-events: auto; }
+#row.few button { padding: 0 .6em .08em; border-radius: 9em; }
+#row button:is(:hover, :focus-visible) { translate: 0 -.16em; color: #ffcf5a; outline: none; }
+#row button:focus-visible { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+
+#count { align-self: end; font-size: clamp(54px, 4vw + 6vh, 170px); line-height: .86; letter-spacing: -.03em; font-feature-settings: "lnum"; color: #fff3cf; opacity: 0; transition: opacity .4s; }
+#count.on { opacity: 1; }
+#hint { font-size: clamp(18px, .7vw + 1.1vh, 30px); line-height: 1.2; min-height: 1.3em; text-align: center; opacity: 0; transition: opacity .5s; }
+#talk #hint { font-variation-settings: "opsz" 30, "wght" calc(480 + 160 * var(--k)), "SOFT" calc(100 * var(--k)), "WONK" 0; }
+#hint.on { opacity: 1; }
+#again { position: absolute; bottom: 0; padding: .4em 1.3em .5em; border: 1.5px solid #f6efe270; border-radius: 9em; background: #17122e60; color: inherit; font: inherit; font-size: clamp(20px, .8vw + 1vh, 30px); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 1s 1s, background .2s, color .2s; }
+#again.on { opacity: 1; visibility: visible; pointer-events: auto; }
+#again:is(:hover, :focus-visible) { background: #f6efe2; color: #17122e; outline: none; }
+
+#sound { position: fixed; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); width: 48px; height: 48px; padding: 11px; border: 0; background: none; color: #f6efe2; opacity: .6; cursor: pointer; filter: drop-shadow(0 0 3px #17122e); transition: opacity .2s; }
+#sound:is(:hover, :focus-visible) { opacity: 1; outline: none; }
+#sound svg { display: block; }
+#sound[aria-pressed=true] .cross, #sound[aria-pressed=false] .waves { display: none; }
+
+#sorry, #lost { display: none; position: fixed; inset: 0; margin: 0; padding: 2em; place-content: center; text-align: center; font-size: clamp(22px, 3vmin, 34px); text-wrap: balance; background: #101217; }
+.sorry #sorry, .lost #lost { display: grid; }
+:is(.sorry, .lost) :is(#talk, #sound) { display: none; }
+@media (max-aspect-ratio: 3/4) { #talk { bottom: calc(var(--edge) + 5svh); } #say { font-size: clamp(30px, 8.6vw, 64px); max-width: 11em; } #row { flex-wrap: nowrap; } #row button { font-size: clamp(28px, 8vw, 54px); } }
+@media (max-height: 460px) { #say { font-size: 28px; } #row { min-height: 48px; } #row button { font-size: 28px; } #count { font-size: 52px; } }

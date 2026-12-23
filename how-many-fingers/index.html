@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How many fingers am I holding up?</title>
+<meta name="description" content="It was told it couldn't do hands, so it has been practising.">
+<meta name="theme-color" content="#14161c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ff4a6b'/><g stroke='%23fff3cf' stroke-width='3' stroke-linecap='round'><path d='M6 18v-6M10 16V8M14 15V6M18 15V6M22 16V8M26 18v-6'/></g><path d='M5 17h22c0 8-4 11-11 11S5 25 5 17z' fill='%23fff3cf'/></svg>">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/main.js">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas aria-label="A plaster hand in a dark studio, holding up some fingers. It asks you to count them."></canvas>
+<h1>How many fingers am I holding up?</h1>
+<div id="talk">
+  <p id="say" role="status" aria-live="polite"></p>
+  <p id="count" aria-hidden="true"></p>
+  <div id="row" role="group" aria-label="Your answer"></div>
+  <p id="hint"></p>
+  <button id="again" type="button">Again</button>
+</div>
+<button id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Sound (M)"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12v8h5l7 6V6l-7 6z" fill="currentColor"/><path class="waves" d="M21 11c3 3 3 7 0 10M25 7c5 5 5 13 0 18"/><path class="cross" d="M22 12l7 8M29 12l-7 8"/></svg></button>
+<p id="sorry">It is holding them up, but this browser can&rsquo;t draw them. It needs WebGL 2.</p>
+<p id="lost">The graphics card has let go. Reload the page to shake hands again.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
