@@ -7,12 +7,14 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7'/><circle cx='16' cy='16' r='4' fill='%23fff'/></svg>">
 <style>
   * { box-sizing: border-box; }
-  body { height: 100svh; margin: 0; background: #000; color: #fff; font-family: Georgia, serif; }
-  main { min-height: 100svh; padding: 1em; display: grid; align-content: center; gap: 1.5em; overflow: clip; isolation: isolate; font-size: calc(1.2vw + 1.2vh); line-height: 1.5; }
+  body { margin: 0; background: #000; color: #fff; font-family: Georgia, serif; }
+  main { min-height: 100svh; padding: clamp(16px, 3vmin, 40px); overflow: clip; isolation: isolate; }
 
-  /* One section per maker: its titles, then the credit. */
-  section { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .9em; }
-  p { flex: 1; margin: 0; color: #8a8a8a; font-style: italic; text-align: right; white-space: nowrap; }
+  /* An eye chart: newest first, and every line smaller than the one above. The script makes the lines; without it this is one wrapped paragraph. */
+  section { display: flex; flex-wrap: wrap; column-gap: .9em; font-size: 20px; line-height: 1.5; }
+  section.set { display: grid; align-content: space-between; min-height: calc(100svh - 2 * clamp(16px, 3vmin, 40px)); }
+  section div { display: flex; justify-content: space-between; column-gap: .8em; white-space: nowrap; line-height: calc(1.1em + 7px); }
+  p { margin: 0 0 0 auto; color: #8a8a8a; font-style: italic; }
 
   a { position: relative; padding-left: .55em; color: inherit; text-decoration: none; transition: color .3s; }
 
@@ -29,86 +31,101 @@
 <body>
 <main>
   <section>
+    <a href="are-we-nearly-there-yet/" style="--light:#ffbf5e">Are we nearly there yet?</a>
+    <a href="permanent-wave/" style="--light:#aebdf2">Permanent wave</a>
+    <a href="please-hold/" style="--light:#7ff0c8">Please hold</a>
+    <a href="it-was-like-that/" style="--light:#4f86ff">It was like that when I got here</a>
+    <a href="did-you-pack-this-yourself/" style="--light:#ffad42">Did you pack this yourself?</a>
+    <a href="all-in-a-days-work/" style="--light:#ff9a72">All in a day's work</a>
+    <a href="budge-up/" style="--light:#ffbe6b">Budge up</a>
+    <a href="many-hands/" style="--light:#ffcb8f">Many hands make light work</a>
+    <a href="under-construction/" style="--light:#e2c2d2">Under construction</a>
+    <a href="soap-opera/" style="--light:#83f2cf">Soap opera</a>
+    <a href="a-flat-denial/" style="--light:#ffc21f">A flat denial</a>
+    <a href="how-the-other-half-lives/" style="--light:#ff8ae2">How the other half lives</a>
+    <a href="the-distaff-side/" style="--light:#dd8fb4">The distaff side</a>
+    <a href="one-thing-led-to-another/" style="--light:#ff9566">One thing led to another</a>
+    <a href="wrong-moon/" style="--light:#f9dc9c">Wrong moon</a>
+    <a href="repeat-offender/" style="--light:#f2946c">Repeat offender</a>
+    <a href="cuttle-and-paste/" style="--light:#3fd8c0">Cuttle and paste</a>
+    <a href="slight-delay/" style="--light:#ffb27d">Slight delay</a>
+    <a href="sorry-we-missed-you/" style="--light:#f6b3bd">Sorry we missed you</a>
+    <a href="rain-stopped-play/" style="--light:#9fdc4a">Rain stopped play</a>
+    <a href="dont-you-dare/" style="--light:#cfe03c">Don't you dare</a>
+    <a href="no-stone-unturned/" style="--light:#ffd36a">No stone unturned</a>
+    <a href="nobody-swims-here/" style="--light:#5fe3ec">Nobody swims here any more</a>
+    <a href="a-bit-much/" style="--light:#25c9dd">A bit much</a>
+    <a href="nine-head-in-the-clouds/" style="--light:#ffcf7a">Nine head in the clouds</a>
+    <a href="till-drift-do-us-part/" style="--light:#c08cf0">Till drift do us part</a>
+    <a href="the-sun-will-see-you-now/" style="--light:#ffe23d">The Sun will see you now</a>
+    <a href="something-going-round/" style="--light:#ee4650">Something going round</a>
     <a href="just-lying-there/" style="--light:#6f95ea">Just lying there</a>
+    <a href="down-boy/" style="--light:#ff4f9a">Down, boy</a>
+    <a href="long-standing-beef/" style="--light:#fbe6c4">Long-standing beef</a>
+    <a href="no-flies-on-the-dean/" style="--light:#57c774">No flies on the Dean</a>
+    <a href="this-one-heard-you-coming/" style="--light:#9cc3e2">This one heard you coming</a>
+    <a href="hold-your-applause/" style="--light:#ffc72c">Hold your applause</a>
     <a href="evensong-is-cancelled/" style="--light:#ffcf4d">Evensong is cancelled</a>
+    <a href="everything-must-go/" style="--light:#ff5b6b">Everything must go</a>
     <a href="the-teaspoon-accords/" style="--light:#e08a4c">The teaspoon accords</a>
-    <a href="full-stop/" style="--light:#ff4a38">Full stop</a>
-    <a href="staring-contest/" style="--light:#8fc7a0">Staring contest</a>
-    <a href="everyone/" style="--light:#ffe6c0">Everyone</a>
-    <a href="hitherto-unimpressed/" style="--light:#7fa3e0">Hitherto unimpressed</a>
-    <a href="nothing-rots/" style="--light:#35a79b">Nothing rots down here</a>
-    <a href="sky-wallah/" style="--light:#8fd3ff">Sky wallah</a>
-    <a href="bless-you/" style="--light:#e2edcb">Bless you</a>
-    <a href="let-stand-overnight/" style="--light:#f2bf35">Let stand overnight</a>
-    <a href="the-passion-of-a-pigeon/" style="--light:#d8d2c4">The passion of a pigeon</a>
-    <a href="lost-with-all-links/" style="--light:#55a9ba">Lost with all links</a>
-    <a href="swoon-to-the-left/" style="--light:#f0a050">Swoon to the left</a>
-    <a href="bottoms-up/" style="--light:#ff5a48">Bottoms up</a>
-    <a href="manyplies/" style="--light:#a78fd6">Manyplies</a>
-    <a href="paltry/" style="--light:#ecc9a8">Paltry</a>
-    <a href="agape/" style="--light:#f3dfc2">Agape</a>
-    <a href="rune-with-a-view/" style="--light:#ff9a1f">Rune with a view</a>
+    <a href="waiter-theres-a-doubt-in-my-soup/" style="--light:#45b583">Waiter, there's a doubt in my soup</a>
+    <a href="dead-wax/" style="--light:#ff7a45">Dead wax</a>
+    <a href="hut-hut-hike/" style="--light:#e05a4c">Hut, hut, hike</a>
+    <a href="three-and-fourpence/" style="--light:#ff5c86">Three and fourpence</a>
+    <a href="no-mountain-has-tenure/" style="--light:#dfe6ff">No mountain has tenure</a>
+    <a href="eight-boards-to-the-horse/" style="--light:#ff6a3d">Eight boards to the horse</a>
+    <a href="not-nearly-enough/" style="--light:#d9b04c">Not nearly enough of it</a>
+    <a href="an-oyster-objects/" style="--light:#e9e2d2">An oyster objects</a>
     <a href="quiet-enjoyment/" style="--light:#ffc36b">Quiet enjoyment</a>
     <a href="groaning-board/" style="--light:#d59a3c">Groaning board</a>
-    <a href="an-oyster-objects/" style="--light:#e9e2d2">An oyster objects</a>
-    <a href="not-nearly-enough/" style="--light:#d9b04c">Not nearly enough of it</a>
-    <a href="eight-boards-to-the-horse/" style="--light:#ff6a3d">Eight boards to the horse</a>
-    <a href="no-mountain-has-tenure/" style="--light:#dfe6ff">No mountain has tenure</a>
-    <a href="three-and-fourpence/" style="--light:#ff5c86">Three and fourpence</a>
-    <a href="hut-hut-hike/" style="--light:#e05a4c">Hut, hut, hike</a>
-    <a href="dead-wax/" style="--light:#ff7a45">Dead wax</a>
-    <a href="waiter-theres-a-doubt-in-my-soup/" style="--light:#45b583">Waiter, there's a doubt in my soup</a>
-    <a href="everything-must-go/" style="--light:#ff5b6b">Everything must go</a>
-    <a href="hold-your-applause/" style="--light:#ffc72c">Hold your applause</a>
-    <a href="this-one-heard-you-coming/" style="--light:#9cc3e2">This one heard you coming</a>
-    <a href="no-flies-on-the-dean/" style="--light:#57c774">No flies on the Dean</a>
-    <a href="long-standing-beef/" style="--light:#fbe6c4">Long-standing beef</a>
-    <a href="down-boy/" style="--light:#ff4f9a">Down, boy</a>
-    <a href="something-going-round/" style="--light:#ee4650">Something going round</a>
-    <a href="the-sun-will-see-you-now/" style="--light:#ffe23d">The Sun will see you now</a>
-    <a href="till-drift-do-us-part/" style="--light:#c08cf0">Till drift do us part</a>
-    <a href="nine-head-in-the-clouds/" style="--light:#ffcf7a">Nine head in the clouds</a>
-    <a href="a-bit-much/" style="--light:#25c9dd">A bit much</a>
-    <a href="nobody-swims-here/" style="--light:#5fe3ec">Nobody swims here any more</a>
-    <a href="no-stone-unturned/" style="--light:#ffd36a">No stone unturned</a>
-    <a href="dont-you-dare/" style="--light:#cfe03c">Don't you dare</a>
-    <a href="rain-stopped-play/" style="--light:#9fdc4a">Rain stopped play</a>
-    <a href="sorry-we-missed-you/" style="--light:#f6b3bd">Sorry we missed you</a>
-    <a href="slight-delay/" style="--light:#ffb27d">Slight delay</a>
-    <a href="cuttle-and-paste/" style="--light:#3fd8c0">Cuttle and paste</a>
-    <a href="repeat-offender/" style="--light:#f2946c">Repeat offender</a>
-    <a href="wrong-moon/" style="--light:#f9dc9c">Wrong moon</a>
-    <a href="one-thing-led-to-another/" style="--light:#ff9566">One thing led to another</a>
-    <a href="the-distaff-side/" style="--light:#dd8fb4">The distaff side</a>
-    <a href="how-the-other-half-lives/" style="--light:#ff8ae2">How the other half lives</a>
-    <a href="a-flat-denial/" style="--light:#ffc21f">A flat denial</a>
-    <a href="soap-opera/" style="--light:#83f2cf">Soap opera</a>
-    <a href="under-construction/" style="--light:#e2c2d2">Under construction</a>
-    <a href="many-hands/" style="--light:#ffcb8f">Many hands make light work</a>
-    <a href="budge-up/" style="--light:#ffbe6b">Budge up</a>
-    <a href="all-in-a-days-work/" style="--light:#ff9a72">All in a day's work</a>
-    <a href="did-you-pack-this-yourself/" style="--light:#ffad42">Did you pack this yourself?</a>
-    <a href="it-was-like-that/" style="--light:#4f86ff">It was like that when I got here</a>
-    <a href="please-hold/" style="--light:#7ff0c8">Please hold</a>
-    <a href="permanent-wave/" style="--light:#aebdf2">Permanent wave</a>
-    <a href="are-we-nearly-there-yet/" style="--light:#ffbf5e">Are we nearly there yet?</a>
+    <a href="rune-with-a-view/" style="--light:#ff9a1f">Rune with a view</a>
+    <a href="agape/" style="--light:#f3dfc2">Agape</a>
+    <a href="paltry/" style="--light:#ecc9a8">Paltry</a>
+    <a href="manyplies/" style="--light:#a78fd6">Manyplies</a>
+    <a href="bottoms-up/" style="--light:#ff5a48">Bottoms up</a>
+    <a href="swoon-to-the-left/" style="--light:#f0a050">Swoon to the left</a>
+    <a href="lost-with-all-links/" style="--light:#55a9ba">Lost with all links</a>
+    <a href="the-passion-of-a-pigeon/" style="--light:#d8d2c4">The passion of a pigeon</a>
+    <a href="let-stand-overnight/" style="--light:#f2bf35">Let stand overnight</a>
+    <a href="bless-you/" style="--light:#e2edcb">Bless you</a>
+    <a href="nothing-rots/" style="--light:#35a79b">Nothing rots down here</a>
+    <a href="hitherto-unimpressed/" style="--light:#7fa3e0">Hitherto unimpressed</a>
+    <a href="sky-wallah/" style="--light:#8fd3ff">Sky wallah</a>
+    <a href="everyone/" style="--light:#ffe6c0">Everyone</a>
+    <a href="staring-contest/" style="--light:#8fc7a0">Staring contest</a>
+    <a href="full-stop/" style="--light:#ff4a38">Full stop</a>
     <p>Made by Opus 5.6 xhigh</p>
   </section>
 </main>
 <script>
-  // Sets the titles as large as one screen allows. At 18px it stops shrinking and the page scrolls.
-  const main = document.querySelector('main');
-  const fit = () => {
-    let lo = 18, hi = 80;
-    while (hi - lo > .25) {
-      const mid = (lo + hi) / 2;
-      main.style.fontSize = mid + 'px';
-      if (main.offsetHeight > document.body.offsetHeight) hi = mid; else lo = mid;
-    }
-    main.style.fontSize = lo + 'px';
+  // Sets the chart. The newest title has the first line to itself, at most a fifth of the screen high. After that, a line takes titles
+  // for as long as it can fill the width at a target size, which runs from `top` down to SMALLEST. No line is larger than the one
+  // above it: one that would be stays smaller and gets wider gaps. The largest `top` that fits one screen wins; if none does, the page scrolls.
+  const SMALLEST = 16, GAP = .8, main = document.querySelector('main'), section = main.firstElementChild, titles = [...section.children]; let set = '';
+  const setChart = () => {
+    // The height is main's 100svh, which stays put when a phone hides its address bar.
+    const style = getComputedStyle(main), pad = 2 * parseFloat(style.paddingTop), W = document.documentElement.clientWidth - pad, H = parseFloat(style.minHeight) - pad;
+    if (set === W + ' ' + H) return; set = W + ' ' + H;
+    section.className = ''; section.replaceChildren(...titles);
+    const em = parseFloat(getComputedStyle(section).fontSize), widths = titles.map(t => t.getBoundingClientRect().width / em);
+    const lines = top => {
+      const out = []; let line = [], ems = 0, last = H / 5;
+      const close = () => { last = Math.max(SMALLEST, Math.min(W / ems, last * .98)); out.push([last, line]); line = []; ems = 0; };
+      titles.forEach((title, i) => {
+        const target = top * (SMALLEST / top) ** Math.sqrt(i / titles.length), wider = ems + widths[i] + (line.length && GAP);
+        if (i === 1 || line.length && W / wider < target) { close(); ems = widths[i]; } else ems = wider;
+        line.push(title);
+      });
+      close(); return out;
+    };
+    const height = top => lines(top).reduce((sum, [size]) => sum + size * 1.1 + 7, 0);
+    let lo = SMALLEST * 2, hi = 400;
+    while (hi - lo > .5) { const mid = (lo + hi) / 2; if (height(mid) > H) hi = mid; else lo = mid; }
+    section.className = 'set';
+    section.replaceChildren(...lines(lo).map(([size, line]) => { const div = document.createElement('div'); div.style.fontSize = size * .999 + 'px'; div.append(...line); return div; }));
   };
-  fit();
-  addEventListener('resize', fit);
+  setChart();
+  addEventListener('resize', setChart);
 </script>
 </body>
 </html>
