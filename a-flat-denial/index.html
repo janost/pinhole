@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A flat denial</title>
+<meta name="description" content="A pop-up book proving that the world is flat.">
+<meta name="theme-color" content="#ffc21f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffc21f'/><circle cx='16' cy='13' r='8' fill='%231f78e6'/><path d='M11 8c3-2 5 0 4 3s-4 2-3 5c-3-1-4-5-1-8zM18 12c3-2 5 0 5 2s-3 5-5 4 1-4 0-6z' fill='%233fb757'/><path d='M3 21l13 3 13-3v5l-13 3L3 26z' fill='%23e4322b'/></svg>">
+<style>
+  @font-face { font-family: Anybody; src: url(anybody.woff) format("woff"); }
+  html, body { margin: 0; height: 100%; background: #ffc21f; color: #17131a; overflow: hidden; overscroll-behavior: none; font: 17px/1.3 Anybody, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; opacity: 0; transition: opacity .7s; outline: none; -webkit-user-select: none; user-select: none; }
+  .ready canvas { opacity: 1; }
+  .held canvas { cursor: grabbing; }
+  #hint { position: fixed; left: 0; right: 0; bottom: max(4.5vh, env(safe-area-inset-bottom)); margin: 0; text-align: center; pointer-events: none; opacity: 0; transition: opacity .6s; }
+  .ready #hint { opacity: 1; transition-delay: 1.2s; }
+  .started #hint { opacity: 0; transition-delay: 0s; }
+  #mute { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; opacity: 0; transition: opacity .4s; }
+  .started #mute { opacity: .55; } #mute:hover, #mute:focus-visible { opacity: 1; } #mute:focus-visible { outline: 2px solid; }
+  #mute svg { display: block; width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px #0009); }
+  #mute[aria-pressed=true] .on, #mute[aria-pressed=false] .off { display: none; }
+  #said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #sorry { position: fixed; inset: 0; margin: auto; width: min(28em, 84vw); height: max-content; }
+</style>
+</head>
+<body>
+<canvas tabindex="0" role="img" aria-label="A pop-up book called The World Is Flat. Turn the pages with the arrow keys."></canvas>
+<p id="hint">Open it.</p>
+<button id="mute" type="button" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<p id="said" aria-live="polite"></p>
+<p id="sorry" hidden>This book is made with WebGL 2, and this browser has it switched off or does without.</p>
+<script type="module">
+  import('./main.js').catch(e => { console.error(e); document.querySelector('#hint').hidden = true; document.querySelector('#sorry').hidden = false; });
+</script>
+</body>
+</html>
