@@ -1,0 +1,35 @@
+@font-face { font-family: Pasteboard; src: url(fonts/pasteboard.woff) format('woff'); font-display: block; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #040303; color: #fbf0d9; overflow: hidden; overscroll-behavior: none; font-family: Pasteboard, 'Abril Fatface', Georgia, serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[hidden] { display: none !important; }
+
+#talk { position: fixed; left: 0; right: 0; bottom: max(3.2vh, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 1.6vh; padding: 0 20px; text-align: center; pointer-events: none; }
+#say { margin: 0; min-height: 1.25em; font-size: clamp(22px, min(3.5vw, 4.6vh), 46px); line-height: 1.18; text-wrap: balance; text-shadow: 0 .05em 0 #1a0710, 0 0 .18em #1a0710aa, 0 0 .5em #1a0710cc, 0 0 1.4em #1a071099; transition: opacity .24s; }
+#say.big { font-size: clamp(28px, min(5vw, 6.6vh), 68px); }
+#say.gone { opacity: 0; }
+#say span { display: inline-block; animation: deal .42s cubic-bezier(.2, 1.3, .4, 1) backwards; animation-delay: calc(var(--i) * 65ms); }
+@keyframes deal { from { opacity: 0; transform: translate(.5em, .7em) rotate(9deg); } }
+
+.card, #sure button { pointer-events: auto; min-height: 46px; padding: .5em 1.05em .55em; border: 0; border-radius: .45em; background: #f6ead2; color: #c60c1f; font: inherit; font-size: clamp(17px, 2.5vh, 23px); line-height: 1; cursor: pointer; box-shadow: 0 1px 0 #fff inset, 0 .18em 0 #a98f63, 0 .5em 1.1em #0009; transition: transform .16s, box-shadow .16s; animation: up .5s .5s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+.card:hover, #sure button:hover { transform: translateY(-3px) rotate(-1.2deg); box-shadow: 0 1px 0 #fff inset, 0 .3em 0 #a98f63, 0 .8em 1.5em #000a; }
+.card:active, #sure button:active { transform: translateY(2px); box-shadow: 0 1px 0 #fff inset, 0 .06em 0 #a98f63, 0 .2em .5em #0009; }
+.card:focus-visible, #sure button:focus-visible, #sound:focus-visible { outline: 3px solid #ffb81c; outline-offset: 3px; }
+#sure { display: flex; gap: 14px; } #sure button + button { color: #14101a; }
+@keyframes up { from { opacity: 0; transform: translateY(1em); } }
+
+/* the three lots are buttons laid over the picture */
+#lots { position: fixed; inset: 0; pointer-events: none; }
+#lots button { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; outline: none; color: inherit; font: inherit; }
+#lots button::after { content: attr(data-n); position: absolute; left: 50%; bottom: -.2em; translate: -50% 100%; display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: .35em; background: #f6ead2; color: #14101a; font-size: 18px; opacity: 0; transition: opacity .2s; box-shadow: 0 2px 10px #0008; }
+#lots button:focus-visible::after { opacity: 1; }
+#lots i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#sound { position: fixed; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); width: 46px; height: 46px; padding: 11px; border: 0; border-radius: 8px; background: none; color: #f6ead2; opacity: .5; cursor: pointer; transition: opacity .2s; filter: drop-shadow(0 1px 3px #000); }
+#sound:hover, #sound:focus-visible { opacity: 1; } #sound svg { display: block; width: 100%; height: 100%; }
+#sound[aria-pressed=true] .off, #sound[aria-pressed=false] .on { display: none; }
+#wait, #sorry, #lost { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; padding: 2em; text-align: center; font-size: 22px; line-height: 1.4; pointer-events: none; }
+#wait { opacity: 0; animation: up 1s 1.2s forwards reverse, show 1s 1.2s forwards; } @keyframes show { to { opacity: .6; } }
+.ready #wait, #sorry, #lost { display: none; } .sorry #sorry, .lost #lost { display: grid; } .sorry #wait, .lost #wait, .sorry #talk, .lost #talk, .sorry canvas, .lost canvas, .sorry #sound, .lost #sound, .lost #lots { display: none; }
+@media (prefers-reduced-motion: reduce) { #say span, .card, #sure button { animation: none; } }

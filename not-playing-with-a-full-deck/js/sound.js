@@ -1,0 +1,78 @@
+// A lounge act made of oscillators: vibraphone, double bass, brushes, bongos, and people going "ooh". `scene` changes the number they are playing.
+// Every note is scheduled a little ahead by `compose`, which also works on an offline context, so levels can be measured without speakers.
+const { sin, min, max, floor, pow, exp, random } = Math;
+
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+const chord = (root, ...n) => ({ root, notes: n });
+/* bpm, swing (how late the off-beat is), how far the tape wanders, and four bars of chords, over and over */
+const NUMBERS = {
+  table: { bpm: 104, swing: .64, wow: .0006, wet: .16, chords: [chord(45, 55, 59, 60, 64), chord(38, 54, 57, 59, 64), chord(43, 54, 57, 59, 62), chord(40, 56, 59, 62, 67)] },
+  riffle: { bpm: 138, swing: .5, wow: .0022, wet: .24, chords: [chord(43, 59, 62, 66, 69), chord(46, 56, 62, 65, 68), chord(39, 58, 62, 65, 67), chord(42, 58, 61, 64, 68), chord(47, 58, 61, 63, 66), chord(38, 57, 60, 64, 66)] },
+  town: { bpm: 92, swing: .54, wow: .0012, wet: .30, chords: [chord(39, 58, 62, 65, 67), chord(37, 56, 60, 63, 65), chord(39, 58, 62, 65, 70), chord(42, 58, 61, 65, 68)] },
+  hunt: { bpm: 150, swing: .5, wow: .0016, wet: .22, chords: [chord(36, 51, 54, 60), chord(37, 52, 55, 61), chord(36, 51, 54, 60), chord(35, 50, 53, 59)] },
+  sea: { bpm: 56, swing: .5, wow: .0014, wet: .5, chords: [chord(38, 57, 60, 64, 69), chord(34, 57, 62, 64, 69), chord(41, 57, 60, 64, 67), chord(33, 55, 60, 64, 71)] },
+  field: { bpm: 62, swing: .5, wow: .0008, wet: .42, chords: [chord(43, 59, 62, 69, 74), chord(40, 59, 62, 67, 71), chord(36, 59, 64, 67, 71), chord(38, 57, 60, 64, 67)] },
+  reveal: { bpm: 112, swing: .5, wow: .0008, wet: .34, chords: [chord(38, 57, 60, 62, 66), chord(38, 58, 62, 65, 67), chord(38, 60, 64, 66, 69), chord(38, 62, 65, 68, 71)] },
+};
+
+export class Sound {
+  constructor(ctx) { this.on = true; this.name = 'table'; this.next = 0; this.step = 0; this.held = []; this.since = 0; this.hidden = false; if (ctx) { this.offline = true; this.wire(ctx); } }
+  wire(ctx) {
+    this.ctx = ctx; const g = v => { const n = ctx.createGain(); n.gain.value = v; return n; }, D = ctx.destination;
+    this.out = g(this.on ? 1 : 0); const press = ctx.createDynamicsCompressor(); press.threshold.value = -14; press.ratio.value = 3; press.attack.value = .006; press.release.value = .2; this.main = g(.80); this.main.connect(press).connect(this.out).connect(D);
+    /* the band goes to tape: a short delay whose length drifts */
+    this.band = g(.72); const tape = ctx.createDelay(.1); tape.delayTime.value = .02; this.band.connect(tape).connect(this.main); this.wow = [[.7, 1], [4.3, .22]].map(([f, k]) => { const o = ctx.createOscillator(), a = g(0); o.frequency.value = f; o.connect(a).connect(tape.delayTime); o.start(); return [a.gain, k]; });
+    this.room = g(.2); const con = ctx.createConvolver(), n = ctx.sampleRate * 2.6 | 0, b = ctx.createBuffer(2, n, ctx.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let l = 0; for (let i = 0; i < n; i++) { const t = i / ctx.sampleRate; l += ((random() * 2 - 1) - l) * (.5 - .4 * min(1, t / 1.6)); d[i] = l * exp(-t * 2.5) * min(1, t * 90); } } con.buffer = b; this.sendIn = g(1); this.sendIn.connect(con).connect(this.room).connect(this.main); tape.connect(this.sendIn);
+    this.fx = g(1); this.fx.connect(this.main); const s = g(.35); this.fx.connect(s).connect(this.sendIn);
+    const N = ctx.sampleRate * 2, nb = ctx.createBuffer(1, N, ctx.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < N; i++) d[i] = random() * 2 - 1; this.hiss = nb; this.next = ctx.currentTime + .06; this.set(this.name);
+  }
+  set(name) { this.name = name; if (!this.ctx) return; const n = NUMBERS[name], t = this.ctx.currentTime; for (const [p, k] of this.wow) p.setTargetAtTime(n.wow * k * 1.6, t, .8); this.room.gain.setTargetAtTime(n.wet * 1.9, t, .8); }
+
+  /* ---- hands ---- */
+  env(t, a, peak, d, to = this.band) { const g = this.ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.setTargetAtTime(0, t + a, d); g.connect(to); return g; }
+  tone(type, f, t, len, to, slide) { const o = this.ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); if (slide) slide(o.frequency); o.connect(to); o.start(t); o.stop(t + len); return o; }
+  pan(x, to = this.fx) { const p = this.ctx.createStereoPanner(); p.pan.value = max(-1, min(1, x)); p.connect(to); return p; }
+  noise(t, len, type, f, q, peak, d, to = this.fx, a = .001) { const s = this.ctx.createBufferSource(), b = this.ctx.createBiquadFilter(); s.buffer = this.hiss; b.type = type; b.frequency.setValueAtTime(f, t); b.Q.value = q; s.connect(b).connect(this.env(t, a, peak, d, to)); s.start(t, random() * 1.5); s.stop(t + len); return b; }
+  vibes(t, m, v = 1, long = 1) { const p = this.pan((m - 66) / 26, this.band), g = this.env(t, .003, .105 * v, .55 * long, p), am = this.ctx.createGain(); am.gain.value = .8; am.connect(g); const lfo = this.ctx.createOscillator(), k = this.ctx.createGain(); lfo.frequency.value = 5.2; k.gain.value = .2; lfo.connect(k).connect(am.gain); lfo.start(t); lfo.stop(t + 3.4 * long); this.tone('sine', hz(m), t, 3.4 * long, am); this.tone('sine', hz(m) * 3.98, t, .8, this.env(t, .001, .030 * v, .09, p)); this.tone('sine', min(11000, hz(m) * 9.8), t, .2, this.env(t, .001, .010 * v, .02, p)); }
+  bass(t, m, v = 1, d = .22) { const f = this.ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.setTargetAtTime(240, t, .07); f.connect(this.env(t, .006, .30 * v, d)); const s = q => { q.setValueAtTime(hz(m) * .97, t); q.setTargetAtTime(hz(m), t, .018); }; this.tone('triangle', hz(m), t, d * 7, f, s); this.tone('sine', hz(m), t, d * 7, f, s); this.noise(t, .03, 'bandpass', 1400, 1, .03 * v, .008, this.band); }
+  brush(t, v = 1, long = .05) { this.noise(t, .4, 'highpass', 5200, .4, .045 * v, long, this.band, long * .3); }
+  bongo(t, f, v = 1) { this.tone('sine', f, t, .4, this.env(t, .001, .17 * v, .055, this.pan(f > 300 ? .3 : -.3, this.band)), q => { q.setValueAtTime(f * 1.35, t); q.setTargetAtTime(f, t, .012); }); this.noise(t, .03, 'bandpass', f * 5, 2, .05 * v, .008, this.band); }
+  /** Somebody going "ooh". */
+  ooh(t, m, len, v = 1, x = 0, from = m, to = this.band) { const g = this.ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05 * v, t + min(1.2, len * .3)); g.gain.setValueAtTime(.05 * v, t + len * .65); g.gain.linearRampToValueAtTime(0, t + len); g.connect(this.pan(x, to)); const mix = this.ctx.createGain(); for (const [f, q, k] of [[430, 5, 1], [820, 7, .5], [2500, 6, .10]]) { const b = this.ctx.createBiquadFilter(), a = this.ctx.createGain(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; a.gain.value = k * 3; mix.connect(b).connect(a).connect(g); } const low = this.ctx.createGain(); low.gain.value = .35; mix.connect(low).connect(g); const vib = this.ctx.createOscillator(), vk = this.ctx.createGain(); vib.frequency.value = 5 + x * .4; vk.gain.setValueAtTime(0, t); vk.gain.linearRampToValueAtTime(hz(m) * .010, t + min(2, len * .5)); vib.connect(vk); vib.start(t); vib.stop(t + len); for (const [type, d, k] of [['triangle', 1, 1], ['sawtooth', 1.003, .22]]) { const a = this.ctx.createGain(); a.gain.value = k; a.connect(mix); vk.connect(this.tone(type, hz(from) * d, t, len, a, q => { q.setTargetAtTime(hz(m) * d, t + .05, .16); }).frequency); } return g; }
+  bird(t) { const f = 1700 + random() * 1500, n = 2 + floor(random() * 4), p = this.pan(random() * 1.6 - .8, this.band); for (let i = 0; i < n; i++) this.tone('sine', f, t + i * .13, .1, this.env(t + i * .13, .008, .012, .025, p), q => { q.setValueAtTime(f, t + i * .13); q.linearRampToValueAtTime(f * (random() < .5 ? 1.4 : .75), t + i * .13 + .08); }); }
+
+  /* ---- the numbers. Each gets every quaver: which one, when, the chord, and how long it lasts ---- */
+  plays = {
+    table: (i, t, c, d) => { const b = i % 8; if (!(b & 1)) this.bass(t, [c.root, c.root + 7, c.root + 12, c.root + 6][b / 2], b ? .72 : .9); this.brush(t, b % 4 === 2 ? 1.2 : b & 1 ? .35 : .6, b % 4 === 2 ? .09 : .035); if (b === 0 || b === 3 && random() < .6) for (const n of c.notes) this.vibes(t + random() * .014, n + 12, .34); else if (random() < .34) this.vibes(t, c.notes[floor(random() * c.notes.length)] + (random() < .4 ? 24 : 12), .5); },
+    riffle: (i, t, c, d) => { const b = i % 8; this.bass(t, c.root + [0, 0, 12, 7, 0, 10, 12, 4][b], .8, .13); this.brush(t, b % 2 ? .6 : 1.1, .03); this.brush(t + d / 2, .5, .02); if (b % 4 === 2) this.bongo(t, 360, .8); if (b === 7) { this.bongo(t, 300, .7); this.bongo(t + d / 2, 210, .8); } this.vibes(t, c.notes[(i * 3) % 4] + 12 + 12 * (i >> 1 & 1), .42, .45); if (b === 0) { const n = c.notes[(i >> 3) % 4] + 12; this.ooh(t, n, d * 8.4, .75, .5, n - 5); this.ooh(t, c.notes[((i >> 3) + 2) % 4], d * 8.4, .75, -.5); } },
+    town: (i, t, c, d) => { const b = i % 8; if (b === 0 || b === 3 || b === 4) this.bass(t, c.root + (b === 4 ? 7 : 0) + (c.root < 38 ? 12 : 0), .8, .3); this.brush(t, .4, .03); const k = [330, 0, 0, 330, 0, 220, 330, 0][b]; if (k) this.bongo(t, k, .6); if ([0, 2, 3, 5, 7].includes(b)) this.vibes(t, c.notes[(b + (i >> 3)) % c.notes.length] + 12 + (b === 5 ? 12 : 0), .5); if (b === 0 && !(i & 8)) c.notes.slice(0, 3).forEach((n, k) => this.ooh(t, n, d * 15.5, .42, k * .7 - .7)); if (random() < .07) this.bird(t + random() * d); },
+    hunt: (i, t, c, d) => { if (this.quiet) { if (i % 16 === 0) this.vibes(t, 84, .4, 1.6); if (i % 16 === 3) this.vibes(t, 78, .3, 1.6); return; } const b = i % 8; this.bass(t, c.root + [0, 0, 12, 0, 1, 0, 11, 6][b], .85, .12); this.brush(t, b % 2 ? .4 : .9, .025); if (b % 2 === 0) this.bongo(t, b % 4 ? 250 : 180, .8); if (b === 0 || b === 3) for (const n of c.notes) this.vibes(t, n + 12, .32, .4); },
+    sea: (i, t, c, d) => { const b = i % 8; if (b === 0) { this.bass(t, c.root, .55, .9); c.notes.slice(0, 3).forEach((n, k) => this.ooh(t + k * .1, n, d * 9, .55, k * .8 - .8)); } if (random() < .34) this.vibes(t, c.notes[floor(random() * c.notes.length)] + (random() < .5 ? 24 : 12), .4, 2); if (b === 4 && random() < .7) { const n = c.notes[floor(random() * 4)] + 12; this.ooh(t, n, d * 4, .38, .2, n - 2 - floor(random() * 4)); } },
+    field: (i, t, c, d) => { const b = i % 8; if (b % 2 === 0) this.vibes(t, c.notes[(b / 2 + (i >> 3)) % c.notes.length] + 12, b ? .34 : .5, 1.8); if (b === 0) this.bass(t, c.root, .4, .7); },
+    reveal: (i, t, c, d) => { const b = i % 8, k = min(1, i / 36); this.bass(t, c.root + (i & 1 ? 12 : 0), .4 + .5 * k, .14); for (let j = 0; j < 4; j++) this.brush(t + d * j / 4, .2 + 1.1 * k, .025); if (b % 2 === 0) for (const n of c.notes) this.vibes(t, n + 12, .14 + .22 * k, .5); if (b === 0) c.notes.forEach((n, j) => this.ooh(t, n, d * 8.5, .3 + .5 * k, j * .5 - .75, n - 1)); if (i > 40 && b % 2 === 0) this.bongo(t, 150, .8); },
+  };
+  compose(until) { if (!this.ctx) return; while (this.next < until) { const n = NUMBERS[this.name], q = 60 / n.bpm / 2, i = this.step++, off = i & 1 ? (n.swing - .5) * 2 * q : 0; if (this.next > this.ctx.currentTime - .1 && !this.rest) this.plays[this.name](i, this.next + off, n.chords[(i >> 3) % n.chords.length], q); this.next += q; } }
+
+  /* ---- what the show asks for ---- */
+  /* nothing is played into a context that is still blocked, or it would all come out at once later */
+  get live() { return this.on && (this.offline || this.ctx?.state === 'running'); }
+  get t() { return this.ctx.currentTime + .005; }
+  scene(name) { const was = this.name; this.quiet = this.rest = false; if (!this.ctx) { this.name = name; return; } for (const g of this.held) { g.gain.cancelScheduledValues(this.t); g.gain.setTargetAtTime(0, this.t, .5); } this.held = []; if (was !== name) { this.set(name); this.step = 0; this.next = max(this.next, this.t + (name === 'sea' ? 1.6 : .05)); } }
+  lamp() { if (!this.live) return; const t = this.t; this.noise(t, .05, 'bandpass', 2600, 1.2, 1.5, .009); this.noise(t + .05, .05, 'bandpass', 1500, 1.5, 1.0, .010); }
+  card(i = 0, v = 1) { if (!this.live) return; const t = this.t, p = this.pan((i % 9) / 5 - .8); this.noise(t, .09, 'bandpass', 2300 + random() * 1800, .7, .55 * v, .016, p); this.noise(t + .03, .06, 'lowpass', 420, .7, 1.1 * v, .014, p); }
+  /** Lots of cards at once: a riffle that slows down as it goes. */
+  cards(kind) { if (!this.live) return; const t = this.t, n = kind === 'gather' ? 24 : 34; for (let k = 0; k < (kind === 'gather' ? 1 : 3); k++) for (let i = 0; i < n; i++) this.noise(t + k * .54 + pow(i / n, kind === 'gather' ? 1.2 : .8) * .42, .03, 'bandpass', 2400 + 1900 * i / n, 1, .20 + .16 * i / n, .006, this.pan(sin(i) * .4)); }
+  pick(i) { if (!this.live) return; [67, 71, 74, 78].forEach((m, k) => this.vibes(this.t + k * .06, m + i * 2 + 12, .5)); }
+  thump(k) { if (!this.live) return; const t = this.t, v = min(1, k); this.tone('sine', 60, t, 1.4, this.env(t, .004, .85 * v, .24, this.fx), q => { q.setValueAtTime(105, t); q.setTargetAtTime(38, t, .06); }); this.noise(t, .5, 'lowpass', 320, .6, .9 * v, .08); for (let i = 0; i < 14 * v; i++) this.noise(t + .05 + random() * .5, .03, 'bandpass', 2500 + random() * 2500, 1, .14 * v, .006, this.pan(random() * 2 - 1)); }
+  /** Everybody stops and looks at the rabbit. */
+  freeze() { this.quiet = true; }
+  leap() { if (!this.live) return; this.quiet = false; this.rest = true; const t = this.t, g = this.ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.15, t + .1); g.gain.setValueAtTime(.15, t + 2.3); g.gain.linearRampToValueAtTime(0, t + 3); g.connect(this.fx); const o = this.tone('sine', 300, t, 3.1, g, q => { q.exponentialRampToValueAtTime(1500, t + 1.35); q.exponentialRampToValueAtTime(260, t + 3); }), v = this.ctx.createOscillator(), k = this.ctx.createGain(); v.frequency.value = 6.5; k.gain.value = 14; v.connect(k).connect(o.frequency); v.start(t); v.stop(t + 3.1); }
+  rise(i) { if (!this.live) return; const t = this.t; this.noise(t, 2.4, 'lowpass', 500, .4, .16, .6, this.fx, .5); this.held.push(this.ooh(t + .3, [38, 57, 50][i], 70, [2.4, 1.1, 1.5][i], [-.6, 0, .6][i], [31, 50, 45][i], this.fx)); }
+  duck() { if (!this.live) return; for (const [at, f] of [[0, 300], [.17, 270]]) { const t = this.t + at, b = this.ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.setValueAtTime(1500, t); b.frequency.linearRampToValueAtTime(900, t + .13); b.Q.value = 3; b.connect(this.env(t, .012, .85, .05, this.fx)); this.tone('sawtooth', f, t, .3, b, q => q.linearRampToValueAtTime(f * .72, t + .15)); } }
+  reveal() { if (!this.ctx) return; this.scene('table'); this.next = max(this.next, this.t + 1.7); if (!this.live) return; const t = this.t; [43, 55, 59, 64, 69, 74, 79, 83].forEach((m, k) => this.vibes(t + k * .045, m + 12 * (k > 0), .62, 2)); this.bass(t, 43, 1.1, .8); this.noise(t, 3.5, 'highpass', 4200, .3, .11, .75, this.fx, .004); [55, 59, 62, 69].forEach((m, k) => this.ooh(t, m, 3.6, .8, k * .5 - .75, m - 3)); }
+
+  begin() { if (this.ctx) { if (this.ctx.state === 'suspended' && !this.hidden) this.ctx.resume(); return; } const A = globalThis.AudioContext || globalThis.webkitAudioContext; if (A) this.wire(new A()); }
+  tick() { if (this.ctx?.state === 'running') { if (this.next < this.ctx.currentTime - .4) this.next = this.ctx.currentTime + .05; this.compose(this.ctx.currentTime + .22); } }
+  toggle() { this.on = !this.on; if (this.on) this.begin(); this.out?.gain.setTargetAtTime(this.on ? 1 : 0, this.ctx.currentTime, .05); return this.on; }
+  hush(h) { this.hidden = h; if (this.ctx) h ? this.ctx.suspend() : this.ctx.resume(); }
+}

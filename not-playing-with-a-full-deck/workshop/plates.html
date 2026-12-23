@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Plates</title>
+<!-- Prints every card on one sheet, or one large with ?card=Qh, or a figure with its relief with ?figure=Qh. -->
+<style>@font-face{font-family:Pasteboard;src:url(../fonts/pasteboard.woff)}body{margin:0;background:#2a4a3c;display:flex;flex-wrap:wrap;gap:6px;padding:6px}canvas{border-radius:7%/5%}</style>
+<script type="module">
+import { Plate, card, figure } from '../js/art.js';
+await document.fonts.load('40px Pasteboard'); const q = new URLSearchParams(location.search), one = q.get('card'), fig = q.get('figure');
+const INK = [[.86, .11, .2], [.97, .7, .16], [.1, .27, .64], [.075, .06, .1]], PAPER = [.975, .94, .86];
+const print = (P, w) => { const d = P.plates(), o = new ImageData(P.w, P.h); for (let i = 0; i < d.length; i += 4) { for (let c = 0; c < 3; c++) { let v = PAPER[c]; for (let k = 0; k < 4; k++) v *= 1 + (INK[k][c] - 1) * d[i + k] / 255; o.data[i + c] = v * 255; } o.data[i + 3] = 255; } const c = document.createElement('canvas'); c.width = P.w; c.height = P.h; c.style.width = w + 'px'; c.getContext('2d').putImageData(o, 0, 0); document.body.append(c); };
+if (one) { const P = new Plate(716, 1000); card(P, one); print(P, 640); }
+else if (fig) { const P = new Plate(716, 1000, true); figure(P, fig); print(P, 640); const r = P.relief(), o = new ImageData(716, 1000); for (let i = 0; i < r.length; i += 4) { o.data[i] = r[i]; o.data[i + 1] = r[i] * .5 + r[i + 1] * .5; o.data[i + 2] = r[i] * .5 + r[i + 2] * .5; o.data[i + 3] = r[i + 3]; } const c = document.createElement('canvas'); c.width = 716; c.height = 1000; c.style.width = '640px'; c.getContext('2d').putImageData(o, 0, 0); document.body.append(c); }
+else { const P = new Plate(358, 500), t = performance.now(); for (const id of (q.get('ids') || 'Kh,Ks,Kd,Kc,Qh,Qs,Qd,Qc,Jh,Js,Jd,Jc,As,Ah,Ad,Ac,2s,7d,9c,10h,ducks,joker,back,=N,+O,=D,+W,=h').split(',')) { card(P, id); print(P, +q.get('w') || 200); } document.title = Math.round(performance.now() - t) + ' ms'; }
+document.body.dataset.done = 1;
+</script>
