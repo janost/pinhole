@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060914">
+<title>Trip the light fantastic</title>
+<meta name="description" content="The chandelier has hung over every dance since 1783. Nobody has ever asked it.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230c1a3a'/><g fill='none' stroke='%23ffd27a' stroke-width='1.8' stroke-linecap='round'><path d='M16 3v5M6 17c0-6 4-9 10-9s10 3 10 9M5 17h22M8 17c1 5 4 8 8 8s7-3 8-8'/><path stroke-dasharray='.1 3.600' d='M7 20v8M12 24v6M16 27v3M20 24v6M25 20v8'/></g></svg>">
+<link rel="preload" href="fonts/pinyon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/main.js">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas tabindex="0" role="img" aria-label="An empty ballroom at night with mirrors in every wall. A crystal chandelier hangs in the middle of it, and in every mirror there is another. Once it has been asked to dance, hold the pointer or the space bar to twirl."></canvas>
+<main>
+  <h1>Trip the light fantastic</h1>
+  <p id="line">This chandelier has hung over every dance since 1783. Nobody has ever asked&nbsp;it.</p>
+  <button id="ask" type="button">May I have this dance?</button>
+</main>
+<p id="card" role="status" aria-live="polite"></p>
+<button id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Sound (M)"><svg viewBox="0 0 32 32"><path d="M12 24V7l13-3v17"/><circle cx="8.500" cy="24" r="3.500"/><circle cx="21.500" cy="21" r="3.500"/><path class="off" d="M4 4l24 24"/></svg></button>
+<p id="sorry">The chandelier would love to, but this browser can&rsquo;t light it. It needs WebGL 2.</p>
+<p id="lost">The graphics card has let go. Reload the page and ask again.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

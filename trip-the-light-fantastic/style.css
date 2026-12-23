@@ -1,0 +1,33 @@
+@font-face { font-family: Pinyon; src: url(fonts/pinyon.woff2) format('woff2'); }
+@font-face { font-family: Bodoni; font-style: italic; src: url(fonts/bodoni-italic.woff2) format('woff2'); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #060914; color: #fff1d6; overflow: hidden; overscroll-behavior: none; }
+body { font: italic 20px/1.4 Bodoni, 'Bodoni MT', Didot, Georgia, serif; -webkit-tap-highlight-color: transparent; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; user-select: none; -webkit-user-select: none; }
+
+/* The invitation, on a little dusk of its own so that it can be read against the gilding. */
+main { position: fixed; inset: auto 0 0; padding: 14vh 20px max(3.2vh, env(safe-area-inset-bottom)); text-align: center; background: radial-gradient(ellipse 72% 100% at 50% 100%, rgb(4 7 18 / .93) 25%, rgb(4 7 18 / .62) 55%, transparent); opacity: 0; transition: opacity 1.4s; pointer-events: none; }
+.wait main, .thanks main { opacity: 1; }
+h1 { margin: 0; font: 400 clamp(44px, 8.2vmin + 1.2vw, 116px)/1 Pinyon, cursive; letter-spacing: .005em; color: #fff6e2; --x: .4; text-shadow: calc(var(--x) * .028em) 0 rgb(255 60 50 / .6), calc(var(--x) * -.028em) 0 rgb(60 120 255 / .7), 0 0 .5em rgb(6 9 20 / .8); }
+#line { margin: .5em auto .95em; max-width: 34em; color: #f2dfbd; text-wrap: balance; }
+.thanks h1 { font-size: clamp(38px, 6.2vmin + 1vw, 88px); }
+.thanks #line { display: none; } .thanks h1 { margin-bottom: .3em; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+#ask { padding: .5em 1.5em .56em; font-size: clamp(20px, 2.9vmin, 27px); color: #ffe9bf; background: rgb(8 12 28 / .55); outline: 1px solid #d9a857; outline-offset: -5px; border: 1px solid #d9a857; border-radius: 3px; transition: background .3s, color .3s; pointer-events: none; }
+.wait #ask, .thanks #ask { pointer-events: auto; }
+#ask:hover, #ask:focus-visible { background: #f3cd85; color: #1a1020; }
+
+/* The dance card. */
+#card { position: fixed; inset: auto 0 max(5.5vh, env(safe-area-inset-bottom)); margin: 0 auto; width: fit-content; max-width: 92vw; padding: .3em 1.3em; text-align: center; font-size: clamp(22px, 3.4vmin, 32px); color: #fff6e2; background: radial-gradient(closest-side, rgb(6 9 20 / .62), transparent); text-shadow: 0 0 .4em rgb(6 9 20 / .9), 0 0 .12em rgb(6 9 20 / .9); opacity: 0; transition: opacity .9s; pointer-events: none; }
+#card.on { opacity: 1; }
+
+#sound { position: fixed; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); width: 48px; height: 48px; padding: 10px; opacity: .75; transition: opacity .2s; filter: drop-shadow(0 0 4px rgb(6 9 20 / .9)); }
+#sound:hover, #sound:focus-visible { opacity: 1; } #sound:focus-visible { outline: 2px solid; outline-offset: -4px; border-radius: 8px; }
+#sound svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#sound[aria-pressed=true] .off { display: none; }
+
+#sorry, #lost { position: fixed; inset: 0; display: none; place-content: center; margin: 0; padding: 2em; text-align: center; font-size: 24px; background: #060914; }
+.sorry #sorry, .lost #lost { display: grid; } .sorry #sound, .lost #sound { display: none; }
+@media (max-width: 600px) { body { font-size: 18px; } #line { max-width: 19em; } h1 { font-size: 15vw; } .thanks h1 { font-size: 11.5vw; } }
+@media (max-height: 460px) { main { padding-top: 6vh; } #line { margin: .2em auto .5em; font-size: 16px; } h1 { font-size: 40px; } #ask { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { main, #card { transition: none; } }
