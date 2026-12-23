@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060d">
+<title>How the other half lives</title>
+<meta name="description" content="Outside it has always been midnight. Inside it has always been noon. The ground between them is about to be turned inside out.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2305060d'/><circle cx='16' cy='16' r='10.5' fill='%23ffc566' stroke='%23345' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%23fff'/></svg>">
+<link rel="preload" href="fonts/sortsmill-italic.woff" as="font" type="font/woff" crossorigin>
+<style>
+  /* Sorts Mill Goudy by Barry Schwartz, subset. SIL Open Font License 1.1.
+     The outside speaks in italics and the inside in roman. */
+  @font-face { font-family: Goudy; src: url(fonts/sortsmill.woff) format('woff'); font-display: block; }
+  @font-face { font-family: Goudy; font-style: italic; src: url(fonts/sortsmill-italic.woff) format('woff'); font-display: block; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #05060d; }
+  body { color: #fff6e4; font-family: Goudy, Georgia, serif; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 2.5s; cursor: grab; }
+  .ready canvas { opacity: 1; }
+  canvas:active { cursor: grabbing; }
+
+  h1 { position: fixed; left: 0; right: 0; bottom: 13svh; margin: 0; padding: 0 5vw; font-size: clamp(40px, 5.2vw + 1.6vh, 118px); font-weight: 400; font-style: italic; line-height: 1; letter-spacing: -.012em; text-align: center; text-wrap: balance; text-shadow: 0 0 .5em #05060dcc; opacity: 0; transition: opacity 1.6s; pointer-events: none; }
+  h1.on { opacity: 1; }
+  #say { position: fixed; left: 50%; bottom: calc(92px + 3svh + env(safe-area-inset-bottom)); translate: -50%; width: max-content; max-width: min(25em, 100vw - 40px); margin: 0; font-size: clamp(23px, 1.1vw + 1.5vh, 46px); font-variant-numeric: lining-nums; line-height: 1.18; text-align: center; text-wrap: balance; text-shadow: 0 0 .12em #0a0806, 0 0 .5em #0a0806e0, 0 0 1.4em #0a0806a0; opacity: 0; transition: opacity .7s; pointer-events: none; }
+  #say.on { opacity: 1; }
+  #say::before { content: ""; position: absolute; inset: -1.1em -2.6em; z-index: -1; background: radial-gradient(closest-side, #0a0806b0, #0a080670 45%, #0a080600); }
+  #say.out { font-style: italic; }
+
+  /* One line across the bottom: the button, how far round the world is, and where you are watching from. */
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 max(18px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); display: grid; grid-template-columns: 1fr minmax(120px, 26em) 1fr; align-items: center; gap: 4px 20px; font-size: clamp(17px, .5vw + .8vh, 24px); opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+  #bar:is(.on, :focus-within) { opacity: 1; }
+  #bar.on > * { pointer-events: auto; }
+  #bar::before { content: ""; position: absolute; inset: -60px 0 0; z-index: -1; background: linear-gradient(#0000, #0a0806a0); pointer-events: none; }
+  button { min-height: 44px; padding: .35em .1em .45em; border: 0; background: none; color: inherit; font: inherit; text-align: left; white-space: nowrap; cursor: pointer; opacity: .78; transition: opacity .3s; }
+  button:is(:hover, :focus-visible, [aria-pressed=true]) { opacity: 1; }
+  button:focus-visible { outline: 1px solid; outline-offset: 2px; }
+  #go { justify-self: end; opacity: 1; padding: .4em 1.05em .52em; border: 1px solid #fff6e480; border-radius: 99em; background: #0a080660; transition: background .3s, color .3s, box-shadow .6s; }
+  #go:hover { background: #fff6e4; color: #14100a; }
+  #go.now { background: #ffd98f; border-color: #ffd98f; color: #14100a; animation: breathe 2.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { box-shadow: 0 0 2.2em #ffc86acc; } }
+  #from { display: flex; justify-content: flex-end; gap: 1.1em; }
+  #from button { padding-bottom: .3em; border-bottom: 1px solid transparent; }
+  #from button[aria-pressed=true] { border-color: currentColor; }
+  #from #sound { margin-left: .4em; }
+
+  input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+  input::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(90deg, #7f95d8, #ffd98f var(--at, 0%), #fff6e450 var(--at, 0%)); }
+  input::-moz-range-track { height: 2px; border-radius: 2px; background: #fff6e450; }
+  input::-moz-range-progress { height: 2px; background: #ffd98f; }
+  input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border: 5px solid #26336b; border-radius: 50%; background: #ffd98f; box-shadow: 0 0 14px #ffc86a90; }
+  input::-moz-range-thumb { width: 12px; height: 12px; border: 5px solid #26336b; border-radius: 50%; background: #ffd98f; }
+  input:focus-visible { outline: 1px solid; outline-offset: -8px; border-radius: 99em; }
+
+  @media (max-width: 820px) {
+    #bar { grid-template-columns: auto 1fr; gap: 0 14px; font-size: 17px; }
+    #go { justify-self: start; }
+    #from { grid-column: 1 / -1; justify-content: space-between; gap: .3em; }
+    #from #sound { margin: 0; }
+    #say { bottom: calc(136px + 2svh + env(safe-area-inset-bottom)); }
+  }
+  @media (prefers-reduced-motion: reduce) { #go.now { animation: none; } }
+  @media (max-height: 460px) { #say { bottom: 66px; } h1 { bottom: 80px; } }
+  #sorry { display: none; position: fixed; inset: 0; place-content: center; padding: 2em; font-size: 24px; text-align: center; }
+  .nogl :is(#sorry) { display: grid; } .nogl :is(#bar, h1, #say) { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A small round world at night, covered in lit windows, with a beam of light coming out of a well at the top. Inside it, around a small sun, is another country where it is always noon."></canvas>
+<h1>How the other half lives</h1>
+<p id="say" role="status" aria-live="polite"></p>
+<div id="bar">
+  <button id="go" type="button">Turn it inside out</button>
+  <input id="how" type="range" min="0" max="1000" value="0" step="1" aria-label="How far inside out the world is">
+  <div id="from"><button type="button" data-from="follow" aria-pressed="true">Follow</button><button type="button" data-from="night" aria-pressed="false">One half</button><button type="button" data-from="noon" aria-pressed="false">The other half</button><button type="button" data-from="afar" aria-pressed="false">Afar</button><button id="sound" type="button" aria-pressed="false">Sound</button></div>
+</div>
+<p id="sorry">This world needs WebGL 2 with float textures, and this browser does not have it.</p>
+<script type="module" src="main.js"></script>
+</body>
+</html>
