@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1322">
+<title>Running a temperature</title>
+<meta name="description" content="The machine is not very well. It has been put to bed under a patchwork quilt, and the quilt has started looking back.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23162a4a'/><rect x='6' y='5' width='19' height='20' rx='3' fill='%23e4dac2'/><rect x='9' y='8' width='13' height='9' rx='1' fill='%23163037'/><path d='M11 13h3M17 13h3' stroke='%23bff6d6' stroke-width='1.6'/><path d='M16 21l12 5' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/><path d='M18 21.800l7 3' stroke='%23e8261a' stroke-width='1.500'/></svg>">
+<link rel="preload" href="goudy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/main.js">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A small computer in bed under a patchwork quilt, with a thermometer in its mouth"></canvas>
+<header>
+  <h1 class="tape">Running a temperature</h1>
+  <p class="tape">Drag the thermometer. Hold anywhere to cool its brow.</p>
+</header>
+<p id="poem" class="tape" aria-live="off"></p>
+<section id="end" class="tape">
+  <p>Everything on the quilt was dreamt just now, by the machine in front of you: half of a neural network from 2014, looking for eyes, dogs and churches in printed cotton. The poem is by Robert Louis Stevenson. Each word and each note was drawn at the temperature on the thermometer.</p>
+  <button type="button">Catch it again</button>
+</section>
+<label id="dial"><span class="hide">Temperature</span><i></i><b id="read">0.0</b><small style="--at:0">as written</small><small style="--at:.5">as remembered</small><small style="--at:1">as dreamt</small><input type="range" min="0" max="2" step="0.01" value="0"></label>
+<button id="sound" type="button" aria-pressed="true">Sound on</button>
+<p id="sorry" role="status"></p>
+</body>
+</html>

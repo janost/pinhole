@@ -1,0 +1,59 @@
+/* Goudy Bookletter 1911, subset. SIL Open Font License 1.1, see goudy-OFL.txt. */
+@font-face { font-family: Goudy; src: url(goudy.woff2) format('woff2'); font-display: block; }
+:root { --cotton: #f5ecd7; --thread: #a31f1c; --edge: max(18px, env(safe-area-inset-bottom)); --side: max(clamp(14px, 2.6vw, 44px), env(safe-area-inset-right)); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0a1322; overflow: hidden; overscroll-behavior: none; }
+body { font-family: Goudy, "Goudy Old Style", Georgia, serif; color: var(--thread); user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+h1, p { margin: 0; font-weight: 400; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#c:active { cursor: grabbing; }
+.hide { position: absolute; clip-path: inset(50%); }
+
+/* All the writing is on woven name tape, the kind that gets sewn into pyjamas. */
+.tape { position: relative; width: fit-content; padding: .28em .95em .3em; line-height: 1.12; color: var(--thread); border-block: 1px solid #a31f1c3d;
+  background: linear-gradient(90deg, #0002, #0000 .9em calc(100% - .9em), #0002), repeating-linear-gradient(0deg, #7a5a2a14 0 1px, #0000 1px 3px), repeating-linear-gradient(90deg, #7a5a2a0f 0 1px, #0000 1px 3px), var(--cotton); box-shadow: 0 2px 3px #0006, 0 8px 26px #0005; }
+.tape::before, .tape::after { content: ""; position: absolute; top: .22em; bottom: .22em; width: 0; border-left: 2px dashed #6b8f96; }
+.tape::before { left: .36em; } .tape::after { right: .36em; }
+
+header { position: fixed; left: 50%; bottom: calc(var(--edge) + 5vh); translate: -50% 0; display: grid; justify-items: center; gap: 12px; width: max-content; max-width: 94vw; pointer-events: none; }
+header .tape { opacity: 0; transition: opacity .8s, translate .8s; translate: 0 10px; }
+h1 { font-size: clamp(34px, 6.4vw, 104px); rotate: -.7deg; text-align: center; letter-spacing: -.012em; }
+header p { font-size: clamp(17px, 1.7vw, 27px); rotate: .5deg; text-align: center; text-wrap: balance; }
+.ready.top header .tape { opacity: 1; translate: 0 0; transition: opacity 1.4s 1s, translate 1.4s 1s; }
+.ready.top header p { transition-delay: 2.6s; }
+
+#poem { position: fixed; left: 50%; bottom: calc(var(--edge) + 3.4vh); translate: -50% 6px; rotate: -.35deg; max-width: min(92vw, 44em); width: max-content; font-size: clamp(20px, 2.5vw, 40px); text-align: center; text-wrap: balance; opacity: 0; transition: opacity .55s, translate .55s; pointer-events: none; }
+#poem.on { opacity: 1; translate: -50% 0; }
+#poem span { opacity: 0; transition: opacity .3s; } #poem .said { opacity: 1; } #poem .odd { color: #17616b; }
+
+/* The thermometer */
+#dial { position: fixed; right: var(--side); top: 50%; translate: 0 -54%; width: 26px; height: min(56vh, 520px); opacity: 0; transition: opacity 1.2s; cursor: ns-resize; }
+.ready #dial { opacity: 1; transition-delay: 1.4s; }
+#dial::before { content: ""; position: absolute; inset: -16px 0 -34px; border-radius: 13px; background: linear-gradient(90deg, #ffffff70, #ffffff24 30%, #ffffff14 60%, #ffffff50); box-shadow: 0 0 0 1px #ffffff66, 0 6px 24px #0007, inset 0 0 8px #fff5; backdrop-filter: blur(5px); }
+#dial::after { content: ""; position: absolute; left: 5px; width: 16px; height: 16px; bottom: -28px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9a88, #e3261a 45%, #8f0f0c); }
+#dial i { position: absolute; left: 9.5px; width: 7px; bottom: -16px; height: calc(16px + 100% * var(--t, 0)); border-radius: 4px 4px 0 0; background: linear-gradient(90deg, #ff7565, #e3261a 50%, #a01410); }
+#read { position: absolute; right: calc(100% + 9px); bottom: calc(100% * var(--t, 0)); translate: 0 50%; padding: .1em .5em .12em; font-size: clamp(22px, 2vw, 32px); font-weight: 400; line-height: 1.1; background: var(--cotton); box-shadow: 0 2px 8px #0007; }
+#dial small { position: absolute; right: calc(100% + 9px); bottom: calc(100% * var(--at)); translate: 0 50%; padding: .1em .55em .16em; font-size: clamp(15px, 1.15vw, 19px); white-space: nowrap; background: var(--cotton); box-shadow: 0 2px 8px #0007; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.top #dial small, #dial:hover small, #dial:focus-within small { opacity: 1; }
+#dial small[style='--at:0'] { translate: calc(-10px - 3.5em) 50%; }
+#dial input { position: absolute; inset: -22px -14px; width: auto; height: calc(100% + 44px); min-width: 54px; margin: 0; opacity: 0; writing-mode: vertical-lr; direction: rtl; cursor: ns-resize; touch-action: none; }
+#dial:has(input:focus-visible)::before { box-shadow: 0 0 0 3px #fff, 0 6px 24px #0007; }
+
+button { font: inherit; font-size: clamp(16px, 1.25vw, 20px); color: inherit; background: none; border: 0; padding: .35em .6em; cursor: pointer; }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#sound { position: fixed; left: max(8px, env(safe-area-inset-left)); top: max(8px, env(safe-area-inset-top)); color: #fff; text-shadow: 0 1px 3px #000, 0 0 12px #000c; opacity: 0; transition: opacity .8s; }
+.ready #sound { opacity: .85; } #sound:hover { opacity: 1; }
+
+#end { position: fixed; left: max(clamp(14px, 2.6vw, 44px), env(safe-area-inset-left)); bottom: calc(var(--edge) + 1.5vh); width: min(25em, 30vw); min-width: 19em; padding: .9em 1.6em .7em; font-size: clamp(16px, 1.3vw, 22px); line-height: 1.32; rotate: -.4deg; opacity: 0; visibility: hidden; transition: opacity 1s, visibility 1s; }
+#end p { text-wrap: pretty; } #end button { font-size: 1.15em; margin: .35em 0 0; padding-inline: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.end #end { opacity: 1; visibility: visible; }
+
+#sorry { position: fixed; inset: 0; display: none; place-content: center; padding: 2em; font-size: 24px; line-height: 1.35; text-align: center; color: var(--cotton); background: #0a1322; }
+.sorry #sorry { display: grid; } .sorry :is(header, #dial, #sound, #poem, #end) { display: none; }
+
+@media (max-width: 640px) {
+  #dial { height: 38vh; translate: 0 -78%; } #dial small { display: none; }
+  header { bottom: calc(var(--edge) + 4vh); }
+  #end { left: 4vw; width: 92vw; padding: .8em 1.5em .6em; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .tape, #poem { transition-duration: .01s !important; } }
