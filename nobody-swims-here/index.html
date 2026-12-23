@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nobody swims here any more</title>
+<meta name="description" content="The last day of the season at an empty lido, where the sunlight on the bottom of the pool is people swimming.">
+<meta name="theme-color" content="#1fa3b5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314879c'/><g fill='none' stroke='%23eafff6' stroke-width='3' stroke-linecap='round'><circle cx='16' cy='7.500' r='1.800' fill='%23eafff6'/><path d='M6 9l7 5h6l7-5M14 14l-1 6-4 7M18 14l1 6 4 7'/></g></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="An art deco swimming pool by the sea, empty. The sunlight on the bottom of the pool takes the shape of people swimming."></canvas>
+<p id="wait">Filling the pool</p>
+<div id="talk"><p id="say" aria-live="polite"></p><p id="hint">Touch the water. Hold to go under.</p></div>
+<nav><button id="sound" type="button" aria-pressed="false">Sound on</button><button id="later" type="button">Later</button></nav>
+<p id="closed">The pool is closed. It needs a browser with WebGL 2.</p>
+<script src="gl.js"></script><script src="water.js"></script><script src="nobody.js"></script><script src="lido.js"></script><script src="shaders.js"></script><script src="world.js"></script><script src="show.js"></script><script src="sound.js"></script><script src="story.js"></script><script src="main.js"></script>
+</body>
+</html>
