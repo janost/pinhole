@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ece0c1">
+<title>Repeat offender</title>
+<meta name="description" content="A block-printed wallpaper with several hundred identical thrushes in it. One of them is not keeping to the pattern.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23142647'/><path d='M4 23c5 0 7-3 9-7 1-4 4-7 8-7 3 0 5 2 5 4l3 1-3 1c0 6-4 10-10 10-5 0-8-2-12-2z' fill='%23ecd6a2'/><circle cx='22.5' cy='12.5' r='1.5'/></svg>">
+<style>
+  /* Goudy Bookletter 1911 by Barry Schwartz, subset. SIL Open Font License 1.1. */
+  @font-face { font-family: Bookletter; src: url(goudy.woff) format('woff'); font-display: block; }
+  html, body { margin: 0; height: 100%; background: #ece0c1; overflow: hidden; overscroll-behavior: none; }
+  body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+  /* The maker's label: a slip of the same paper, pasted on. */
+  #label { position: fixed; left: 0; right: 0; bottom: max(5vh, env(safe-area-inset-bottom)); display: grid; justify-items: center; pointer-events: none;
+    font: clamp(21px, 1.35vw + 1.1vh, 40px)/1.18 Bookletter, 'Goudy Old Style', Georgia, serif; color: #2b1a10; text-align: center; }
+  #label > div { max-width: min(88vw, 30em); box-sizing: border-box; padding: .52em 1.1em .58em; background: #f5ecd6; outline: 1px solid #2b1a10; outline-offset: -.24em; box-shadow: 0 .05em .1em #0006, 0 .3em .9em #0005;
+    text-wrap: balance; opacity: 0; transform: translateY(.25em); transition: opacity .22s, transform .22s; }
+  #label.on > div { opacity: 1; transform: none; }
+  #label.title > div { padding: .8em min(1.7em, 5vw) .85em; outline-offset: -.32em; }
+  #label h1 { margin: 0; font-size: min(2.05em, 10.4vw); font-weight: 400; line-height: 1; letter-spacing: .005em; }
+  #label p { margin: .5em 0 0; }
+  #label.inks > div { min-width: 7em; }
+  #label q { quotes: none; }
+  #label cite { display: block; margin-top: .3em; font-size: .78em; font-style: normal; }
+  @media (prefers-reduced-motion: reduce) { #label > div { transition: opacity .22s; transform: none; } }
+  #sorry { display: none; position: fixed; inset: 0; place-content: center; padding: 2em; text-align: center; font: 24px/1.4 Bookletter, Georgia, serif; color: #2b1a10; }
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A wallpaper of thrushes, strawberries and acanthus leaves. Every bird does what every other bird does, except one. When he is found out, they all leave."></canvas>
+<div id="label" aria-live="polite"><div></div></div>
+<p id="sorry">This wallpaper needs WebGL 2, which this browser does not have.</p>
+<noscript>This wallpaper is drawn with JavaScript.</noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>
