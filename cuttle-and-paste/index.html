@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cuttle and paste</title>
+<meta name="description" content="A cuttlefish will try to look like whatever you put underneath it. It is colour-blind. Nobody has told it.">
+<meta name="theme-color" content="#c9a873">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f0c35a'/><path d='M5 11q3 13 6 6 3-8 5 0t5 0q3-7 6-6' fill='none' stroke='%23140c08' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+<canvas id="c" role="img" aria-label="Sunlit sand seen through shallow water. There is a cuttlefish in this picture."></canvas>
+<h1 id="title">Cuttle <span>and</span> paste</h1>
+<div id="card" role="status" aria-live="polite"><p id="say"></p><p id="hint"></p></div>
+<nav id="bar" aria-label="What to put underneath it">
+  <div id="tiles"></div>
+  <button id="eye" type="button" aria-pressed="false" title="See what it sees (hold its eye, or E)" aria-label="See what it sees"><svg viewBox="0 0 32 32"><path d="M5 11q3 13 6 6 3-8 5 0t5 0q3-7 6-6"/></svg></button>
+  <button id="snd" type="button" aria-pressed="false" title="Sound (M)" aria-label="Sound"><svg viewBox="0 0 32 32"><path class="f" d="M6 12h5l7-6v20l-7-6H6z"/><path class="w" d="M22 11q4 5 0 10M25.500 7.500q7 8.500 0 17"/></svg></button>
+</nav>
+<input id="file" type="file" accept="image/*" hidden>
+<p id="no" hidden>This one needs a browser with WebGL2.</p>
+<script src="js/gl.js"></script>
+<script src="js/anatomy.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/sheets.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/story.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
