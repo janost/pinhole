@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One thing led to another</title>
+<meta name="description" content="A domino can knock over a domino one and a half times its size. The first of these is five millimetres tall. There are a hundred and sixty-seven.">
+<meta name="theme-color" content="#1a0b10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='21' width='4' height='7' rx='1' fill='%23d9cba8'/><rect x='10' y='15' width='6' height='13' rx='1.4' fill='%23e9dcbc'/><rect x='19' y='4' width='10' height='24' rx='2' fill='%23f6eed8'/><circle cx='24' cy='10' r='2' /><path d='M20 16h8' stroke='%23000' stroke-width='.8'/><circle cx='21.8' cy='19.4' r='1.5'/><circle cx='26.2' cy='24.4' r='1.5'/></svg>">
+<style>
+  /* Libre Caslon, Latin part only. SIL Open Font License 1.1. */
+  @font-face { font-family: Caslon; src: url(fonts/caslon-italic.woff2) format("woff2"); font-style: italic; }
+  @font-face { font-family: Caslon; src: url(fonts/caslon.woff2) format("woff2"); }
+  @font-face { font-family: "Caslon Display"; src: url(fonts/caslon-display.woff2) format("woff2"); }
+  * { box-sizing: border-box; }
+  html { height: 100%; background: #0b0508; }
+  body { margin: 0; height: 100%; overflow: hidden; color: #fff6e6; font: italic clamp(17px, 1.05vw + 10px, 27px)/1.35 Caslon, Georgia, serif; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+  canvas.held { cursor: grabbing; }
+  .over { position: fixed; pointer-events: none; margin: 0; text-shadow: 0 0 2px #0008, 0 1px 14px #0009, 0 0 40px #0006; transition: opacity .9s; }
+  .off { opacity: 0; }
+  h1 { left: max(6vw, env(safe-area-inset-left)); top: 8vh; font: 400 clamp(42px, 6.4vw, 118px)/.92 "Caslon Display", Caslon, serif; letter-spacing: -.02em; max-width: 5.4em; }
+  #line { left: max(6vw, env(safe-area-inset-left)); bottom: max(8vh, env(safe-area-inset-bottom)); max-width: min(21em, 58vw); text-wrap: balance; transition-duration: .5s; }
+  #count { right: max(5vw, env(safe-area-inset-right)); bottom: max(7.4vh, env(safe-area-inset-bottom)); text-align: right; font-style: normal; font-variant-numeric: lining-nums; }
+  #count b { display: block; font: 400 2.7em/1 "Caslon Display", Caslon, serif; letter-spacing: -.01em; }
+  #count b small { font-size: .5em; margin-right: .22em; }
+  button { position: fixed; right: max(1.2vw, 12px); top: max(1.6vh, 12px); width: 44px; height: 44px; padding: 11px; border: 0; background: none; color: inherit; opacity: .55; cursor: pointer; transition: opacity .3s; }
+  button:hover, button:focus-visible { opacity: 1; } button:focus-visible { outline: 1px solid; }
+  button svg { display: block; width: 100%; filter: drop-shadow(0 0 5px #0009); } button[aria-pressed=true] .on { display: none; } button[aria-pressed=false] .mute { display: none; }
+  #sorry { position: fixed; inset: 0; margin: auto; height: 3em; text-align: center; padding: 0 2em; }
+  @media (max-aspect-ratio: 4/5) { h1 { top: 9vh; } #line { bottom: calc(max(5vh, env(safe-area-inset-bottom)) + 5.6em); max-width: 84vw; } #count { bottom: max(5vh, env(safe-area-inset-bottom)); right: 6vw; } }
+  @media (max-height: 460px) { h1 { font-size: 13vh; } }
+</style>
+</head>
+<body>
+<canvas tabindex="0" role="img" aria-label="A row of dominoes on a picnic blanket. The first is five millimetres tall and each one is half as big again as the last."></canvas>
+<h1 id="title" class="over off">One thing led to another</h1>
+<p id="line" class="over off" aria-live="polite"></p>
+<p id="count" class="over off"><b><small>No.</small><span id="num">1</span></b><span id="size">5 mm</span></p>
+<button id="mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="mute" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<script type="module" src="main.js"></script>
+</body>
+</html>
