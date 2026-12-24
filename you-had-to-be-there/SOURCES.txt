@@ -1,0 +1,20 @@
+You had to be there: what it is made of
+
+Pictures
+  Albrecht Dürer, Johannes Stabius and Conrad Heinfogel, two woodcut star maps, Nuremberg 1515.
+  Imagines coeli septentrionales cum duodecim imaginibus zodiaci, Rijksmuseum RP-P-OB-1493
+    http://hdl.handle.net/10934/RM0001.COLLECT.107192
+  Imagines coeli meridionales, Rijksmuseum RP-P-OB-1494
+    http://hdl.handle.net/10934/RM0001.COLLECT.107193
+  Both scans are published by the Rijksmuseum under CC0 1.0 (public domain dedication).
+  data/ink.webp, data/paint.webp and data/mesh.bin are made from them. The cutting out and the colouring are new.
+
+Stars
+  AT-HYG v3.2, "HYG-like" subset, by David Nash (astronexus): https://codeberg.org/astronexus/hyg
+  Compiled from Gaia DR3, Hipparcos, Tycho-2, the Yale Bright Star Catalog and the Gliese catalogue.
+  Licence: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  data/stars.bin and data/names.json are adapted from it: stars without a usable distance and stars more than 20,000 light years
+  away are left out, positions are turned to ecliptic coordinates, and numbers are rounded to fit in eleven bytes a star.
+  These two files, and the star positions in data/figures.json, are under the same licence.
+
+workshop/ has the scripts that made the files in data/.

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You had to be there</title>
+<meta name="description" content="The Great Bear only works from here.">
+<meta name="theme-color" content="#0b1440">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'><rect x='-16' y='-16' width='32' height='32' rx='7' fill='%231c3384'/><path d='M0-13 1.900-4.600 9.200-9.200 4.600-1.900 13 0 4.600 1.900 9.200 9.200 1.900 4.600 0 13-1.900 4.600-9.200 9.200-4.600 1.900-13 0-4.600-1.900-9.200-9.200-1.900-4.600Z' fill='%23ffd06a' stroke='%23170d14' stroke-width='1.200'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas tabindex="0" role="img" aria-label="The night sky painted ultramarine, with the animals and people of the old constellations in woodcut and paint, each one pinned to its real stars. Move and they come apart. Click a star to go there and see another sky."></canvas>
+<h1>You had to be there</h1>
+<div id="sun" aria-hidden="true"><b>home</b></div>
+<div id="star" aria-hidden="true"><i></i><p><b></b><span></span></p></div>
+<p id="place" aria-live="polite"><b></b><span></span><i></i></p>
+<nav>
+  <button id="home" type="button">Go home</button>
+  <button id="hush" type="button" aria-label="Quiet" aria-pressed="false"><svg viewBox="-9 -9 18 18"><path d="M-7-2.500H-4L0-6V6L-4 2.500H-7Z"/><path class="w" d="M3-3.200A4.500 4.500 0 0 1 3 3.200M5.200-5.600A8 8 0 0 1 5.200 5.600"/></svg></button>
+  <button id="what" type="button" aria-expanded="false" aria-controls="about">What is real</button>
+</nav>
+<section id="about" hidden>
+  <p><b>The stars are real.</b> 118,583 of them stand where they were measured, most of them by the Gaia satellite, so every sky you visit is worked out from that place. The far bright ones are the least certain: some of those distances may be off by a fifth. Stars too faint for the catalogue are missing, nothing moves with the years, and the dust in between is left out.</p>
+  <p><b>The animals are Albrecht Dürer’s.</b> He drew all forty-eight for two woodcut star maps in 1515, with the stars placed by Conrad Heinfogel. I cut them out, took away the grid and most of the numbers, moved them a degree or two to sit on the measured stars, and coloured them. Each one is pinned to the brightest stars inside its outline, sixteen at most, at their real distances. The skin between the pins is my guess, and so is every colour.</p>
+  <p><b>The other skies are nobody’s.</b> Anywhere but home, the same animals are tried thousands of times over the stars that are bright there, and each goes where its own stars fit best, pulled into place a little. The golden globe that marks home is drawn far too big, or you would never find it. The Milky Way is painted, but in the right place.</p>
+  <p>The year is today’s date minus the light years. Drag to look round, scroll or pinch to step outside, click a star to go. On a keyboard: arrows, plus, minus, Enter, and H for home.</p>
+</section>
+<p id="sorry">The sky is there, but this browser can’t show it. It needs WebGL 2.</p>
+<p id="lost">The graphics card has let go of the sky. Reload the page to hang it up again.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
