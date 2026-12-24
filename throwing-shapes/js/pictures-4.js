@@ -1,0 +1,80 @@
+// T to Z: grid, scissors, stripes, silkscreen, liquid light, pixels, and what the dance is really made of.
+export default [
+{ key: 'T', when: '1942', where: 'New York, late', dance: ['house', 'lock', 'toprock'], cast: () => [{ x: 0, fat: 1.16, head: 1.12, tail: 0 }],
+  main: `
+  vec3 tone(float r){ return r < .36 ? hex(0xc8281c) : r < .7 ? hex(0x1c3c94) : r < .84 ? hex(0xb9bab4) : hex(0xf3cf2e); }
+  bool lane(float x, float n, out float at){ x += .5 * .062; float k = floor(x / .062); at = k; float r = h1(vec2(k, n)); return r < .13 && h1(vec2(k - 1., n)) >= .13; }
+  vec3 pic(vec2 p, vec2 f){
+    const float S = .062; vec3 white = hex(0xeeece2), yel = hex(0xf0c91c), c = white; float i, j; bool v = lane(p.x, 3., i), h = lane(p.y, 8., j); vec2 cell = floor(p / S + .5), q = p / S + .5 - cell - .5; float go = floor(uBeat * 2.) + smoothstep(0., .5, fract(uBeat * 2.));
+    if (v || h) { c = yel; float dir = v ? (h1(vec2(i, 1)) < .5 ? 1. : -1.) : (h1(vec2(j, 2)) < .5 ? 1. : -1.), t = (v ? p.y : p.x) / S * 1. + .5 - dir * go; float k = floor(t), r = h1(vec2(k, v ? i * 3. + 1. : j * 3. + 2.)); if (v && h) c = tone(h1(cell + floor(uBeat) * 3.)); else if (r > .56) c = tone(fract(r * 37.)); }
+    else { vec2 b = floor(p / (S * 5.)); float r = h1(b + 70.); vec2 u = fract(p / (S * 5.)); if (r > .90 && u.x > .2 && u.x < .8 && u.y > .2 && u.y < .8) { c = tone(fract(r * 91.)); if (abs(u.x - .5) < .1 && abs(u.y - .5) < .1) c = yel; } }
+    // The dancer lights up the same grid, one square at a time.
+    vec2 m = cell * S; Body b = body(m); int k = kind(b.part); if (b.d < .012) { float r = h1(cell + 9.); vec3 a = k == 3 ? hex(0xc8281c) : k == 6 || k == 7 ? (left(b.part) ? hex(0x1c3c94) : hex(0x15151a)) : k == 4 || k == 5 ? (left(b.part) ? hex(0x1c3c94) : hex(0xc8281c)) : hairy(b) ? hex(0x15151a) : hex(0xf0c91c); if (k == 3 && r > .80) a = yel; if (k == 6 && r > .86) a = hex(0xc8281c); if (h1(cell + floor(uBeat) * 5.) > .94) a = white; if (k == 7) a = hex(0x15151a); c = a; float e = max(abs(q.x), abs(q.y)); c = mix(c, white, smoothstep(.47, .485, e) * .55); }
+    return c * (.955 + .05 * vn(p * vec2(40., 9.)) + .03 * vn(p * 150.));
+  }` },
+
+{ key: 'U', when: '1947', where: 'Vence, with scissors, from a bed', dance: ['twirl', 'reach', 'solo3'], fps: 8, cast: () => [{ x: 0, fat: 1.2, head: 1.05, tail: 1 }],
+  ground: `
+  float frond(vec2 q, float k, float s){ float r = length(q), a = atan(q.y, q.x); return (r - s * (.52 + .42 * cos(a * k) * smoothstep(.1, .5, r / s) + .05 * sin(a * 3.))) * .7; }
+  float kelp(vec2 q, float s){ q.x += .12 * s * sin(q.y / s * 2.6); float d = box(q, vec2(.045 * s, s)); float u = clamp((q.y + s) / (2. * s), 0., 1.), k; vec2 l; float len, e; for (int o = 0; o < 2; o++) { k = (floor(q.y / (.40 * s)) + float(o)) * .40 * s - .16 * s; l = vec2(abs(q.x), q.y - k); len = .50 * s * sqrt(max(.10, 1. - abs((k + .1 * s) / s))); vec2 mid = vec2(len * .62, .02 * s), tip = vec2(len, .24 * s); e = min(seg(l, vec2(0), mid) - .085 * s, seg(l, mid, tip) - .105 * s); if (abs(k) < s * .95) d = min(d, e); } return d - .012 * s; }
+  vec4 pic(vec2 p, vec2 f){
+    float W = hi().x, H = hi().y - lo().y; vec2 g = vec2((p.x + W) / .78, (p.y - lo().y) / (H / 2.)); g.x += .5 * floor(g.y) * .6; vec2 id = floor(g), u = fract(g); vec3 pal[7] = vec3[7](hex(0xe8447c), hex(0xf28a1c), hex(0x1f8a5a), hex(0xf6cf3c), hex(0x7a3f98), hex(0x18a0b4), hex(0xe03a28)); int a = int(mod(id.x * 3. + id.y * 2. + 1., 7.)); vec3 c = pal[a];
+    vec2 q = (u - .5) * vec2(.78, H / 2.); float r = h1(id + 5.), tilt = (r - .5) * .9; vec2 qq = rot(tilt) * q; float d = r < .45 ? kelp(qq, .42) : r < .75 ? frond(qq, 5., .40) : frond(qq, 8., .36); vec3 l = a == 3 ? hex(0x1c4fa8) : a == 5 ? hex(0xf6cf3c) : a == 2 ? hex(0xf4e8d0) : r < .3 ? hex(0x1a1a22) : hex(0xf4ecdc);
+    float sh = smoothstep(.018, -.004, (r < .45 ? kelp(rot(tilt) * (q - vec2(.008, -.010)), .42) : r < .75 ? frond(rot(tilt) * (q - vec2(.008, -.010)), 5., .40) : frond(rot(tilt) * (q - vec2(.008, -.010)), 8., .36))); c *= 1. - .22 * sh; c = mix(c, l, ink(d)); float br = vn(p * vec2(7., 90.) + id * 9.) * .5 + vn(p * vec2(80., 6.) + id * 5.) * .5; c *= .90 + .18 * br; vec2 e = min(u, 1. - u) * vec2(.78, H / 2.); c *= mix(.84, 1., smoothstep(0., .005, min(e.x, e.y))); return vec4(c, 1);
+  }`,
+  main: `
+  float piece(vec2 p){ vec2 q = p + .005 * vec2(sin(p.y * 47.), cos(p.x * 41.)); Body b = body(q); float cut = b.part == 7 || b.part == 9 || b.part == 10 ? .03 : 0.; return max(b.d, .0085 - b.e - cut); }
+  vec3 pic(vec2 p, vec2 f){
+    vec3 c = ground(f).rgb; float card = body(p).soft - .055 - .012 * sin(p.x * 9.) * sin(p.y * 7.); c *= 1. - .28 * smoothstep(.02, -.01, body(p - vec2(.010, -.013)).soft - .055 - .012 * sin(p.x * 9.) * sin(p.y * 7.)); c = mix(c, hex(0xf6f1e4) * (.97 + .04 * vn(p * 60.)), ink(card)); float d = piece(p), s = piece(p - vec2(.007, -.009)); c *= 1. - .30 * smoothstep(.010, -.004, s) * ink(card - .02); float br = vn(p * vec2(9., 110.)) * .5 + vn(p * vec2(95., 8.) + 7.) * .5; c = mix(c, mix(hex(0x123c9c), hex(0x2a62c8), br), ink(d)); return c;
+  }`,
+  shapes(d, s) { const c = [[.95, .8, .2], [.93, .3, .25], [.98, .95, .88]], n = Math.floor(s.beat / 2); for (let i = 0; i < 9; i++) { const h = k => { const v = Math.sin((n + i * 7) * 12.9898 + k * 78.233) * 43758.5; return v - Math.floor(v); }, a = i / 9 * 6.283 + h(1) * .5, r = 1.02 + .3 * h(2), x = Math.sin(a) * r * 1.25, y = 1.0 + Math.cos(a) * r, k = .035 + .03 * h(3), t = h(4) * 6.28; if (y < .05 || Math.abs(x) > s.x1) continue; for (let q = 0; q < 3; q++) { d.wedge(x + .006, y - .008, k * 1.1, k * .85, t + q * 2.094, [0, 0, 0], 0, .16); } for (let q = 0; q < 3; q++) d.wedge(x, y, k * 1.1, k * .85, t + q * 2.094, c[i % 3]); } } },
+
+{ key: 'V', when: '1961', where: 'London, please do not stare', dance: ['wave', 'sway', 'jack'], cast: () => [{ x: 0, skirt: .6, fat: 1.08 }], margin: 9,
+  main: `
+  float stripes(vec2 p){
+    Body b = body(p); float P = .0455, far = p.y + .055 * sin(p.x * 2.1 + uBeat * .19635) * sin(p.y * 1.3 + .4) + .02 * sin(p.x * 5. - uBeat * .39); float swell = exp(-max(b.soft, 0.) * 7.) * .07; far += swell * sign(p.y - uJ[0].y) * smoothstep(0., .25, abs(p.y - uJ[0].y));
+    float x = far / P; if (b.d < 0.) { float bulge = sqrt(max(0., 1. - b.v * b.v)); vec2 n = vec2(b.dir.y, -b.dir.x); x = (p.x * .94 + p.y * .34) / P + 1.25 * bulge * (b.dir.x > 0. ? 1. : -1.); if (kind(b.part) == 8) x = b.v * 9. + b.u * 2.; if (kind(b.part) == 3) x = (p.x * .94 + p.y * .34) / P + 14. * (p.x - chest().x) * (p.x - chest().x) * 4.; if (hairy(b)) x = length(p - head()) / P * 1.25; }
+    return x; }
+  vec3 pic(vec2 p, vec2 f){ float c = 0.; for (int i = 0; i < 4; i++) { vec2 o = (vec2(i & 1, i >> 1) - .5) * .5 * px(); float x = stripes(p + o); c += smoothstep(-.06, .06, abs(fract(x) - .5) - .25); } c *= .25; Body b = body(p); float e = b.d < -.002 ? line(b.e, .008) : 0.; c = mix(c, 0., max(e, line(b.d, .009))); return mix(hex(0x15151a), hex(0xeae6dc), c); }` },
+
+{ key: 'W', when: '1964', where: 'a loft on East 47th Street', dance: ['point', 'frame', 'tango'], alone: true, cast: () => [{ x: 0, tail: 1, fat: 1.03 }], margin: .2,
+  main: `
+  vec3 pal(float i){ i = mod(i, 8.); return i < 1. ? hex(0xf4289a) : i < 2. ? hex(0xf8d91c) : i < 3. ? hex(0x18b4c8) : i < 4. ? hex(0xf0541e) : i < 5. ? hex(0x5c2c98) : i < 6. ? hex(0x7cc832) : i < 7. ? hex(0xf8a0b8) : hex(0x1c50c8); }
+  vec3 pic(vec2 p, vec2 f){
+    float H = hi().y - lo().y, W = 2. * hi().x; float rows = W > H ? 2. : 4., cols = max(1., floor(W / (H / rows) + .5)); vec2 cs = vec2(W / cols, H / rows), g = (p - lo()) / cs, id = floor(g), u = fract(g); float n = id.x + id.y * cols, turn = floor((uBeat + n) / (cols * rows)) + n * 3.; float s = 2.16 / min(cs.x * 1.05, cs.y); vec2 q = (u - .5) * cs * s + vec2(uJ[0].x * .6, .97);
+    vec2 slip = (h2(id + floor(turn)) - .5) * .05; vec3 bg = pal(turn), skin = pal(turn + 3.), dress = pal(turn + 5.), hair = pal(turn + 1.); vec3 c = bg; Body b = body(q + slip); int k = kind(b.part); float d1 = b.d - .012; vec3 a = k == 3 || b.part == 11 || b.part == 16 || b.part == 21 || b.part == 24 ? dress : hairy(b) ? hair : k == 7 ? hair : skin; c = mix(c, a, clamp(.5 - d1 * uView.z / s, 0., 1.)); c *= .95 + .08 * vn(p * vec2(30., 140.));
+    Body t = body(q); float sh = 0.; if (t.d < 0.) { int kk = kind(t.part); sh = kk == 3 ? .30 + 2.6 * (q.x - chest().x) : .5 + .5 * t.v; if (hairy(t)) sh = .95; if (kk == 7) sh = .9; sh = smoothstep(.36, 1.05, sh); if (t.part == 0 && !hairy(t)) { vec2 m = face(q), e = vec2(abs(m.x), m.y); sh = .15 + max(0., m.x) * 6.; if (seg(e, vec2(.018, .010), vec2(.044, .014)) < .0075 || seg(e, vec2(.016, .036), vec2(.046, .042)) < .005) sh = 1.; if (length((m + vec2(0, .042)) * vec2(.62, 1.2)) < .013) sh = 1.; } }
+    else sh = .16 * smoothstep(.2, 1., length(u - .5) * 1.5); float D = 7.5 * px(); vec2 h = rot(.7854) * p / D, hc = fract(h) - .5; float dot_ = length(hc) - sqrt(sh) * .72; c = mix(c, hex(0x14121a), smoothstep(.09, -.09, dot_) * step(.01, sh)); if (t.d < 0.) c = mix(c, hex(0x14121a), smoothstep(.009, .004, t.e) * .95); c = mix(c, hex(0x14121a), clamp(.5 + (.007 - abs(t.d)) * uView.z / s, 0., 1.));
+    float mess = smoothstep(.72, .80, fbm(p * vec2(3., 1.4) + turn)); c = mix(c, bg, mess * .35); vec2 ed = min(u, 1. - u) * cs; return mix(hex(0xf4efe6), c, smoothstep(.008, .011, min(ed.x, ed.y)));
+  }` },
+
+{ key: 'X', when: '1967', where: 'San Francisco, somewhere inside the music', dance: ['solo4', 'street2', 'sway'], margin: 9, cast: () => [{ x: 0, skirt: .9, fat: 1.05 }],
+  main: `
+  vec3 ramp(float t){ t = fract(t) * 6.; float i = floor(t), f = smoothstep(.30, .70, fract(t)); vec3 k[6] = vec3[6](hex(0xff2a6d), hex(0xff8a00), hex(0xffe014), hex(0x18c878), hex(0x1464ff), hex(0x9a1cf0)); return mix(k[int(i)], k[int(mod(i + 1., 6.))], f); }
+  vec3 pic(vec2 p, vec2 f){
+    float t = uBeat * .125; vec2 w = p; for (int i = 0; i < 3; i++) { float n = float(i) + 1.; w += .13 / n * vec2(sin(w.y * 2.3 * n + t * 2.1 + n), cos(w.x * 2.1 * n - t * 1.7 + n * 2.)); }
+    Body b = body(mix(p, w, .10)), far = body(mix(p, w, smoothstep(0., .9, b.soft) * .8)); float tr = 0., d = far.soft; for (int i = 0; i < 10; i++) { float a = float(i) * 2.4; tr += exp(-age(p + .013 * sqrt(float(i)) * vec2(cos(a), sin(a)) * 1.6) * 1.4); } tr *= .1; float ring = d * 3.1 - uBeat * .25 + .22 * sin(atan(p.y - 1., p.x) * 5. + t * 3. + d * 4.) * smoothstep(.05, .8, d) + .3 * tr;
+    vec3 c = ramp(ring); float l = abs(fract(ring * 6. + .5) - .5); c = mix(c, hex(0x1a0838), smoothstep(.10, .04, l) * .9); float fine = abs(fract(ring * 24.) - .5); c *= .90 + .14 * smoothstep(.2, .3, fine);
+    vec2 bl = w * 1.6 + vec2(0, t); float bub = fbm(bl) + .4 * fbm(w * 3.7 - t); c = mix(c, c.gbr, smoothstep(.78, .80, bub) * .85); c += .22 * smoothstep(.035, .0, abs(bub - .79)) * vec3(1., .9, .6);
+    if (b.d < 0.) { float e = min(b.e, .2), inn = e * 6. + p.y * .45 + uBeat * .25 + .12 * sin(p.x * 9. + p.y * 6. + t * 4.); int k = kind(b.part); c = ramp(inn + (k == 8 ? .5 + .22 * sin(b.v * 9.) : .33)); float l2 = abs(fract(inn * 6. + .5) - .5); c = mix(c, hex(0xfff2d0), smoothstep(.09, .03, l2) * .85); if (b.part == 0 && !hairy(b)) { vec2 m = face(p), a = vec2(abs(m.x), m.y); c = mix(c, hex(0xfff2d0), .75); float r = length(a - vec2(.034, .012)); c = mix(c, ramp(r * 26. - uBeat * .25), ink(r - .022)); c = mix(c, hex(0x1a0838), max(ink(r - .006), line(r - .022, .005))); c = mix(c, hex(0xff2a6d), ink(length((m + vec2(0, .046)) * vec2(.6, 1.2)) - .015)); } c = mix(c, hex(0x1a0838), smoothstep(.011, .004, b.e)); }
+    c = mix(c, hex(0x1a0838), line(b.d, .018)); return c;
+  }` },
+
+{ key: 'Y', when: '1985', where: 'Kyoto, two hundred and fifty-six dots across', dance: ['house', 'toprock', 'street1'], fps: 12, cast: () => [{ x: 0, fat: 1.12, head: 1.22, tail: 1 }],
+  main: `
+  vec3 pic(vec2 p, vec2 f){
+    float S = max(.0170, (hi().x - lo().x) / 256.); vec2 q = (floor(p / S) + .5) * S, id = floor(p / S); float W = hi().x, chk = mod(id.x + id.y, 2.), st = floor(uBeat * 6.) / 6.; vec3 K = hex(0x0c0a1c), c;
+    float y = q.y; float t = (y - .55) / 1.75 * 5. + (chk - .5) * .9; vec3 sky[6] = vec3[6](hex(0xf87858), hex(0xd84878), hex(0x8838a8), hex(0x4428a8), hex(0x201868), hex(0x0c0a34)); c = sky[int(clamp(floor(t + .5), 0., 5.))];
+    vec2 si = floor(q / (S * 9.)); if (h1(si + 3.) > .86 && y > 1.1) { vec2 l = floor(q / S) - (si * 9. + floor(h2(si) * 7.)); if (abs(l.x) + abs(l.y) < (mod(floor(uBeat) + h1(si) * 4., 4.) < 1. ? 1.5 : .5)) c = hex(0xfcfcfc); } vec2 m = q - vec2(W * .55, 1.72); if (length(m) < .24) { c = hex(0xf8d878); if (length(m - vec2(.06, .05)) < .055 || length(m + vec2(.08, .06)) < .04) c = hex(0xe8a048); }
+    for (int l = 0; l < 2; l++) { float s = l == 0 ? .35 : .9, x = q.x + floor(st * s * 8.) * S * 1., bw = l == 0 ? .29 : .41, n = floor(x / bw), h = (l == 0 ? .72 : .42) + floor(h1(vec2(n, float(l) + 20.)) * 8.) * .075 - (l == 0 ? 0. : .05), u = fract(x / bw) * bw; if (y < h && u > S) { c = l == 0 ? hex(0x382878) : hex(0x181038); vec2 g = vec2(u, y) / (S * 5.), gi = floor(g), gf = fract(g); if (gf.x > .35 && gf.y > .35 && u < bw - S * 2. && y < h - S * 3. && h1(gi + n * 9.) > (l == 0 ? .55 : .62)) c = l == 0 ? hex(0x7858c8) : hex(0xf8b800); if (y > h - S) c = l == 0 ? hex(0x5840a8) : hex(0x403080); } }
+    if (y < .03) { float x = q.x + floor(st * 8.) * S * 2., row = floor(y / (S * 8.)); vec2 g = vec2(x + mod(row, 2.) * S * 8., y) / (S * vec2(16., 8.)), gf = fract(g) * vec2(16., 8.); c = gf.x < 1. || gf.y < 1. ? K : gf.y > 6.9 || gf.x < 2. ? hex(0xfcbcb0) : hex(0xc84c0c); if (y > .03 - S * 2.) c = hex(0x58d854); }
+    Body b = body(q); int k = kind(b.part); float sh = length((q - vec2(uJ[0].x, .0)) * vec2(1., 5.)); if (y < .03 && sh < .3) c *= .55;
+    if (b.d < S * 1.0) c = K; if (b.d < 0.) { float l = b.v + (chk - .5) * .5; vec3 a, d; if (k == 3) { a = hex(0xf83800); d = hex(0xa81000); l = (q.x - chest().x) * 9. + (chk - .5) * .5; } else if (k == 6) { a = hex(0x0078f8); d = hex(0x0040b8); } else if (k == 7) { a = hex(0xfcfcfc); d = hex(0xb8b8c8); } else if (hairy(b)) { a = hex(0xf8b800); d = hex(0xac7c00); } else { a = hex(0xfcd8a8); d = hex(0xe09058); } if (b.part == 11 || b.part == 16) { a = hex(0xf83800); d = hex(0xa81000); } c = l > .25 ? d : a; if (l < -.75 && k != 0) c = mix(a, vec3(1), .5); if (b.e < S * .75) c = d * .45; if (b.part == 0 && !hairy(b)) { vec2 e = face(q); if (abs(abs(e.x) - .036) < S * .55 && abs(e.y - .008) < S * 1.1) c = K; if (abs(e.y + .046) < S * .55 && abs(e.x) < S * 1.2) c = hex(0xd82800); } }
+    vec2 cell = fract(p / S); float scan = .80 + .20 * smoothstep(.0, .35, min(cell.y, 1. - cell.y) * 2.); vec3 rgb = .92 + .08 * cos(6.283 * (cell.x + vec3(0., .33, .66))); vec2 u = p / hi(); u.y = (p.y - (hi().y + lo().y) * .5) / ((hi().y - lo().y) * .5); return c * scan * rgb * 1.08 * (1. - .22 * pow(max(abs(u.x), abs(u.y)), 6.));
+  }` },
+
+{ key: 'Z', when: 'now', where: 'the dance itself: AIST++, CC BY 4.0', dance: ['solo1', 'solo2', 'solo3', 'solo4'], cast: () => [{ x: 0 }],
+  main: `
+  vec3 pic(vec2 p, vec2 f){ vec3 c = vec3(.012, .013, .016); vec2 q = vec2(p.x / (1. - p.y * 1.0), 1. / (1. - p.y * 1.)); if (p.y < 0.) { vec2 g = abs(fract(vec2(p.x / (.9 - p.y * 1.4), -1.4 / (p.y - .10)) * 2.) - .5); c += .07 * smoothstep(.04, .0, min(g.x, g.y * .4)) * smoothstep(0., -.18, p.y); } float a = age(p); c += vec3(.05, .055, .07) * exp(-a * 2.2) * step(a, 3.) * step(.0, body(p).d); return c + (h1(f + floor(uT * 20.)) - .5) * .012; }`,
+  shapes(d, s) { for (const j of s.joints) { const js = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 39, 16, 17, 18, 19, 20, 21, 24, 25, 28, 29]; for (let t = 7; t > 0; t--) { const P = s.dance.at(t * .11); for (const i of [20, 21, 24, 25, 7, 8, 39]) { const f = 6 / (6 - P[i * 3 + 2]); d.oval(P[i * 3] * f + (j.dx || 0), P[i * 3 + 1] * f, .0065, .0065, 0, [.75, .82, 1], .42 * (1 - t / 8)); } } for (const i of js) { const [x, y, z, f] = j.p(i), r = .0155 * f * f * (1 + .25 * s.hit); d.oval(x, y, r * 2.6, r * 2.6, 0, [.8, .87, 1], .10); d.oval(x, y, r, r, 0, [1, 1, 1]); } } } },
+];

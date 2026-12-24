@@ -1,0 +1,40 @@
+/* Anybody, by Etcetera Type Co, SIL Open Font License: type/OFL.txt */
+@font-face { font-family: Anybody; src: url(type/anybody.woff) format('woff'); font-weight: 100 900; font-stretch: 50% 150%; font-display: block; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #000; color: #fff; font-family: Anybody, 'Arial Narrow', sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+.up canvas { opacity: 1; }
+
+/* The whole interface is an alphabet. White with a black edge reads on a cave wall, on stripes and on a cartoon. */
+#keys, #tip { --e: 1.5px; text-shadow: var(--e) 0 #000, calc(-1 * var(--e)) 0 #000, 0 var(--e) #000, 0 calc(-1 * var(--e)) #000, 1px 1px #000, -1px 1px #000, 1px -1px #000, -1px -1px #000; }
+#keys { position: fixed; left: 0; right: 0; bottom: 0; display: flex; padding: 0 max(18px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); touch-action: none; }
+#keys button { position: relative; flex: 1 1 0; min-width: 0; height: clamp(46px, 7vh, 64px); padding: 0; background: none; border: 0; color: #fff; font: inherit; text-shadow: inherit; cursor: pointer; transition: flex-grow .28s cubic-bezier(.2, 1.4, .4, 1); }
+#keys b { display: block; font-size: clamp(15px, 1.3vw, 25px); font-weight: 700; font-stretch: 60%; line-height: 1; transition: font-size .2s, font-weight .2s, font-stretch .2s; }
+#keys button:hover b { font-weight: 800; font-stretch: 100%; }
+#keys .on { flex-grow: 2.6; }
+#keys .on b { font-size: clamp(24px, 2.7vw, 50px); font-weight: 900; font-stretch: calc(70% + 80% * var(--hit, 0)); transition: none; }
+#keys.many .on { flex-grow: 1; } #keys.many .on b { font-size: clamp(14px, 1.7vw, 32px); font-stretch: calc(60% + 60% * var(--hit, 0)); }
+#keys button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+#keys i { position: absolute; left: 50%; bottom: 100%; padding-bottom: 10px; translate: calc(var(--shift, -50%)) 0; font-style: normal; font-size: clamp(13px, .95vw, 18px); font-weight: 700; font-stretch: 85%; line-height: 1.35; white-space: nowrap; text-align: center; opacity: 0; pointer-events: none; transition: opacity .3s; }
+#keys .on i { opacity: 1; } #keys.many i { opacity: 0; }
+#keys button:first-child { --shift: 0%; text-align: left; } #keys button:first-child i { left: 0; text-align: left; }
+#keys button:last-child { text-align: right; } #keys button:last-child, #keys button:nth-last-child(2) { --shift: 0%; } #keys button:last-child i, #keys button:nth-last-child(2) i { left: auto; right: 0; text-align: right; }
+
+#sound { position: fixed; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+#sound svg { display: block; width: 26px; height: 26px; margin: 9px; overflow: visible; }
+#sound svg { filter: drop-shadow(1px 0 #000) drop-shadow(-1px 0 #000) drop-shadow(0 1px #000) drop-shadow(0 -1px #000); }
+#sound path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+#sound:not(.playing) .wave { display: none; } #sound.playing .cross { display: none; }
+#sound:focus-visible { outline: 2px solid #fff; }
+
+#tip { position: fixed; left: max(18px, env(safe-area-inset-left)); top: max(16px, env(safe-area-inset-top)); max-width: 70vw; font-size: clamp(17px, 1.6vw, 30px); font-weight: 800; font-stretch: 85%; line-height: 1.25; pointer-events: none; opacity: 0; transition: opacity .8s; }
+.up #tip { opacity: 1; } .up #tip.done { opacity: 0; }
+#say { position: fixed; inset: 0; display: grid; place-content: center; padding: 2rem; text-align: center; font-size: 20px; font-weight: 600; pointer-events: none; }
+#say[hidden], .out #keys, .out #tip, .out #sound { display: none; }
+
+@media (max-width: 700px) { /* three rows of letters, big enough for thumbs */
+  #keys { flex-wrap: wrap; } #keys button:nth-child(n) { text-align: center; } #keys button { flex: 1 0 11%; height: 44px; } #keys .on { flex-grow: 1; } #keys b { font-size: 18px; } #keys .on b { font-size: 28px; font-stretch: calc(60% + 50% * var(--hit, 0)); }
+  #keys i { position: fixed; left: 0 !important; right: 0 !important; bottom: calc(144px + env(safe-area-inset-bottom)); translate: 0 0; font-size: 13px; text-align: center !important; white-space: normal; } #keys .on:not(.lead) i { opacity: 0; }
+}
+@media (max-height: 460px) { #keys button { height: 36px; } #keys i { padding-bottom: 4px; } }

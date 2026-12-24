@@ -1,0 +1,13 @@
+// Renders each band on its own and prints how loud it is, its spectral balance and what each instrument contributes.
+// node listen.mjs [letters] [folder for wav files]
+import { writeFileSync } from 'fs';
+import { play, RATE } from '../js/synth.js'; import { SCORE } from '../js/score.js';
+const keys = (process.argv[2] || Object.keys(SCORE).join('')).split(''), save = process.argv[3], cache = new Map(); let total = 0, secs = 0;
+for (const k of keys) { const s = SCORE[k], L = new Float32Array(RATE * 18), parts = {}; const t0 = performance.now();
+  for (const [st, i, m, l, g] of s.notes) { const dur = Math.round(l * .125 * .94 * 100) / 100, id = i + m + '|' + dur; if (!cache.has(id)) { cache.set(id, play(i, m, dur)); total += cache.get(id).length * 4; } const x = cache.get(id), at = Math.round((st + (s.swing && st % 4 >= 2 ? (st % 4 === 2 ? .667 : .333) : 0)) * .125 * RATE); let e = 0; for (let n = 0; n < x.length && at + n < L.length; n++) { L[at + n] += x[n] * g; e += (x[n] * g) ** 2; } parts[i] = (parts[i] || 0) + e; }
+  const ms = performance.now() - t0; secs += ms; let peak = 0, sum = 0; const N = RATE * 16; for (let n = 0; n < N; n++) { peak = Math.max(peak, Math.abs(L[n])); sum += L[n] ** 2; }
+  // band energies with one-pole splits
+  let a = 0, b = 0, lo = 0, mid = 0, hi = 0; const c1 = 1 - Math.exp(-6.283 * 200 / RATE), c2 = 1 - Math.exp(-6.283 * 2500 / RATE); for (let n = 0; n < N; n++) { a += (L[n] - a) * c1; b += (L[n] - b) * c2; lo += a * a; mid += (b - a) ** 2; hi += (L[n] - b) ** 2; } const T = lo + mid + hi;
+  console.log(k, 'rms', (10 * Math.log10(sum / N)).toFixed(1), 'loud', (() => { let p = 0, e = 0; for (let n = 0; n < N; n++) { p += (L[n] - p) * .035; e += (L[n] - p * .72) ** 2; } return (10 * Math.log10(e / N)).toFixed(1); })(), 'peak', peak.toFixed(2), 'low/mid/high %', [lo, mid, hi].map(v => Math.round(v / T * 100)).join('/'), Math.round(ms) + 'ms', Object.entries(parts).map(([i, e]) => i + ':' + Math.round(e / sum * 100)).join(' '));
+  if (save) { const w = Buffer.alloc(44 + N * 2); w.write('RIFF', 0); w.writeUInt32LE(36 + N * 2, 4); w.write('WAVEfmt ', 8); w.writeUInt32LE(16, 16); w.writeUInt16LE(1, 20); w.writeUInt16LE(1, 22); w.writeUInt32LE(RATE, 24); w.writeUInt32LE(RATE * 2, 28); w.writeUInt16LE(2, 32); w.writeUInt16LE(16, 34); w.write('data', 36); w.writeUInt32LE(N * 2, 40); for (let n = 0; n < N; n++) w.writeInt16LE(Math.max(-32767, Math.min(32767, L[n] / Math.max(1, peak) * 30000)), 44 + n * 2); writeFileSync(`${save}/${k}.wav`, w); } }
+console.log(cache.size, 'notes', (total / 1e6).toFixed(1), 'MB', Math.round(secs), 'ms');

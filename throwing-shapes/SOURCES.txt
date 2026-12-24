@@ -1,0 +1,12 @@
+The dance
+  dance.bin is made from 29 recordings of the AIST++ Dance Motion Dataset, by workshop/pack.py.
+  "The annotations are licensed by Google LLC under CC BY 4.0 license."
+  https://google.github.io/aistplusplus_dataset/  https://creativecommons.org/licenses/by/4.0/
+  Changes: phrases of 16 beats cut out, retimed to 120 beats a minute, turned to face the viewer, kept near the middle, put on a plain skeleton of my own.
+  Ruilong Li, Shan Yang, David A. Ross, Angjoo Kanazawa. AI Choreographer: Music Conditioned 3D Dance Generation with AIST++. ICCV 2021.
+  Shuhei Tsuchida, Satoru Fukayama, Masahiro Hamasaki, Masataka Goto. AIST Dance Video Database. ISMIR 2019.
+
+The letters
+  type/anybody.woff is a subset of Anybody by Etcetera Type Co, SIL Open Font License 1.1, see type/OFL.txt.
+
+Pictures, tune and instruments are drawn, written and calculated here. No painting, photograph or recording was used.
