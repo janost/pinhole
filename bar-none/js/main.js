@@ -13,7 +13,8 @@ let coarse = 1, slow = 0; // a machine that cannot keep up gets bigger dots
 const animals = new Map(), sheet = [null, null, null]; // sheet: what each of the three inks holds now
 const first = Math.max(0, CAST.findIndex(c => c.name === location.hash.slice(1)));
 // at: angle of the bars in eighths of a turn. slide: how far they have moved across, in pitches. edge: how far they cover the paper, 0 not at all, 1 all of it
-const bars = { moved: 0, at: first, home: first, slide: 0, speed: 0, edge: 0, on: false, held: false }, idle = { since: 0, turns: 0 };
+const FASTEST = 1.4;
+const bars = { moved: 0, owed: 0, at: first, home: first, slide: 0, speed: 0, edge: 0, on: false, held: false }, idle = { since: 0, turns: 0 };
 
 function load(name) { if (!animals.has(name)) animals.set(name, loadAnimal(gl, name).then(a => (animals.set(name, a), a), () => { animals.set(name, null); setTimeout(() => animals.delete(name), 6000); return null; })); const a = animals.get(name); return a instanceof Promise ? null : a; }
 const ready = c => { let all = true; for (const h of c.herd ?? [{}]) if (!load(h.name ?? c.name)) all = false; return all; };
@@ -49,7 +50,7 @@ function pull(x, y, dx, dy) {
   const [c, s] = across(), arm = x * c + y * s, along = dy * c - dx * s, lever = Math.min(size[0], size[1]) / dpr * .45, grip = Math.max(Math.abs(arm), lever * .4) * (arm < 0 ? -1 : 1);
   bars.at += grip * along / (grip * grip + lever * lever) * 4 / Math.PI; push(dx, dy);
 }
-function push(dx, dy) { const [c, s] = across(); const d = (dx * c + dy * s) / STROKE; bars.slide += d; bars.moved += d; }
+function push(dx, dy) { const [c, s] = across(); const d = (dx * c + dy * s) / STROKE; bars.owed += d; }
 function settle(way = 0) { // let go: the bars drop into the nearest angle that has something in it, a little ahead of the way they were going
   bars.home = Math.round(bars.at + clamp(way, -1, 1) * .28);
 }
@@ -70,13 +71,13 @@ for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, e => 
 });
 let wheel = 0, notch = 0;
 canvas.addEventListener('wheel', e => {
-  if (e.ctrlKey) return; e.preventDefault(); touch(); const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1, y = e.deltaY * unit, x = e.deltaX * unit, now = performance.now(); if (Math.abs(x) > Math.abs(y)) { bars.slide -= x / STROKE; return; }
+  if (e.ctrlKey) return; e.preventDefault(); touch(); const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1, y = e.deltaY * unit, x = e.deltaX * unit, now = performance.now(); if (Math.abs(x) > Math.abs(y)) { bars.owed -= x / STROKE; return; }
   if (Math.abs(y) >= 90 && y === Math.trunc(y)) { if (now - notch > 160) turnTo(bars.home + Math.sign(y)); notch = now; return; } // a wheel with clicks
   if (!wheel) grab = { at: bars.at }; clearTimeout(wheel); bars.held = true; bars.at += y / 330; wheel = setTimeout(() => { wheel = 0; bars.held = hands.size > 0; settle((bars.at - grab.at) * 3); }, 170);
 }, { passive: false });
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target.closest?.('button'); if (t && (e.key === ' ' || e.key === 'Enter')) return;
-  const go = { ArrowUp: () => turnTo(bars.home + 1), ArrowDown: () => turnTo(bars.home - 1), ArrowRight: () => { bars.slide += .12; touch(); }, ArrowLeft: () => { bars.slide -= .12; touch(); }, ' ': () => lift(), Enter: () => lift() }[e.key]; if (go) { go(); hear(); e.preventDefault(); } else if (e.key === 'm') $('sound').click();
+  const go = { ArrowUp: () => turnTo(bars.home + 1), ArrowDown: () => turnTo(bars.home - 1), ArrowRight: () => { bars.owed += .12; touch(); }, ArrowLeft: () => { bars.owed -= .12; touch(); }, ' ': () => lift(), Enter: () => lift() }[e.key]; if (go) { go(); hear(); e.preventDefault(); } else if (e.key === 'm') $('sound').click();
 });
 $('turn').onclick = () => turnTo(bars.home + 1); $('lift').onclick = () => lift();
 
@@ -107,6 +108,8 @@ function tick(now) {
   if (!bars.held) { const d = bars.home - bars.at; bars.turning = (bars.turning ?? 0) + (d * 14 - (bars.turning ?? 0) * 7.2) * dt; bars.turning = clamp(bars.turning, -.9, .9); bars.at += bars.turning * dt; if (Math.abs(d) < 4e-4 && Math.abs(bars.turning) < .004) { bars.at = bars.home; bars.turning = 0; } } else bars.turning = 0;
   // sliding: they drift by themselves, and stand still in a hand
   const beat = who(Math.round(bars.at)).beat * (calm.matches ? .4 : 1); bars.speed += ((bars.held ? 0 : beat) - bars.speed) * (1 - Math.exp(-dt * (bars.held ? 14 : 2.2))); bars.slide += bars.speed * dt;
+  // However fast the hand is, the bars follow at no more than FASTEST steps of the walk a second, or the picture would flash. What they can't keep up with is let go.
+  const step = clamp(bars.owed, -FASTEST * dt, FASTEST * dt); bars.slide += step; bars.moved += step; bars.owed = clamp(bars.owed - step, -.25, .25);
   // covering the paper: the whole grille comes in from one side, and its slits come with it
   const R = reach(), e0 = bars.edge, want = bars.on ? 1 : 0; bars.edge += (want - bars.edge) * (1 - Math.exp(-dt * 2.6)); if (Math.abs(want - bars.edge) < .002) bars.edge = want; const swept = (bars.edge - e0) * 2 * R / (press.pitch || 9);
   bars.slide += swept; const blur = Math.min(1 - SLIT, Math.abs(bars.slide - was.slide)); was.slide = bars.slide;
