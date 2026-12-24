@@ -1,0 +1,15 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #5d7038; overscroll-behavior: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: crosshair; }
+.ready canvas { opacity: 1; }
+#wait { --far: 0; position: fixed; left: 0; bottom: 0; height: 3px; width: 100%; background: #f3ecd6; transform: scaleX(var(--far)); transform-origin: left; }
+#wait[hidden], [hidden] { display: none; }
+button { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 50%; background: #23301acc; color: #f3ecd6; cursor: pointer; }
+button svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+button.on .no { display: none; }
+.met button:not(.on) svg { animation: ring 5s 2s infinite; transform-origin: 50% 15%; } /* there is something to hear */
+@keyframes ring { 0%, 16%, 100% { transform: none; } 3%, 9% { transform: rotate(14deg); } 6%, 12% { transform: rotate(-14deg); } }
+@media (prefers-reduced-motion: reduce) { .met button:not(.on) svg { animation: none; } canvas { transition: none; } }
+button:focus-visible { outline: 3px solid #f3ecd6; outline-offset: 2px; }
+p { position: fixed; inset: auto 0 45% 0; margin: 0 auto; width: min(30em, 86%); padding: 1em 1.2em; background: #f3ecd6; color: #23301a; font: 1.05rem/1.45 Georgia, "Times New Roman", serif; text-align: center; border-radius: 4px; }

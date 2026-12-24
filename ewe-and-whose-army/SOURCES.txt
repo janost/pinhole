@@ -1,0 +1,11 @@
+Music
+  "Schafe können sicher weiden" (Sheep may safely graze), aria from the cantata BWV 208 by Johann Sebastian Bach, 1713.
+  Notes from the Mutopia Project, piece 1794, typeset by Jeremy Visser after Breitkopf & Härtel, 1881.
+  Placed in the public domain by the typesetter. The first twenty bars were turned into js/tune.js by workshop/notes.py.
+  It is sung and played by code. There are no recordings in this piece.
+
+The horse
+  Its joints were read by eye from Eadweard Muybridge, Animal Locomotion, plate 626 ("Annie G." at a gallop), 1887.
+  Public domain. No picture is included, only the positions.
+
+Everything else (the land, the sheep, the dog, the shepherd, the sounds) was made for this piece.
