@@ -1,0 +1,6 @@
+doodles.json holds drawings from the Quick, Draw! dataset by Google (raw files, github.com/googlecreativelab/quickdraw-dataset), made by
+people all over the world in 2017 while playing a game. Licence: Creative Commons Attribution 4.0 International
+(creativecommons.org/licenses/by/4.0). I picked these from the files, scaled them to 255 units and kept the place of the hand every 40 ms,
+so that they are drawn again in the rhythm they were drawn in. workshop/doodles.mjs does that.
+
+Everything else in this folder was made for this piece.

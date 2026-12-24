@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>From scratch</title>
+<meta name="description" content="Scratch something into the black. It will have to learn to walk.">
+<meta name="theme-color" content="#060507">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23060507'/><path d='M7 25l4-9 9-3 3 11M11 16l-3-7M20 13l4-6' fill='none' stroke='%23ff5fb0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas aria-label="Black scratch paper. Whatever is scratched into it comes off the sheet, learns to walk and joins the others on a small round planet"></canvas>
+<div class="stick" id="other" aria-hidden="true"><svg viewBox="0 0 18 210"><path class="shade" d="M9 210L3.500 184V4q5.500-4 11 0v180z"/><path fill="#c79a62" d="M9 210L3.500 184V4q5.500-4 11 0v180z"/><path fill="#e8c48c" d="M9 210L5 184V3.200q2-1 4-1z"/><path fill="#8a6236" d="M9 210l5.500-26V4q-1.500-1-2.600-1.400V184z"/><path fill="#3a2c22" d="M9 210l-1.600-7.500h3.200z"/></svg></div>
+<div class="stick" id="stick" aria-hidden="true"><svg viewBox="0 0 18 210"><path class="shade" d="M9 210L3.500 184V4q5.500-4 11 0v180z"/><path fill="#c79a62" d="M9 210L3.500 184V4q5.500-4 11 0v180z"/><path fill="#e8c48c" d="M9 210L5 184V3.200q2-1 4-1z"/><path fill="#8a6236" d="M9 210l5.500-26V4q-1.500-1-2.600-1.400V184z"/><path fill="#3a2c22" d="M9 210l-1.600-7.500h3.200z"/></svg></div>
+<button id="sound" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3.200 9.400l.3 7.500 5-.2 6.300 5.300-.4-18.300-6 5.500z"/><path class="on" d="M18.500 8.500q3.200 4.300.2 8.800M22.400 5.200q5.600 7.300.3 15.600"/><path class="off" d="M18.600 9.300l7.200 7.900M25.900 9l-7.600 8.300"/></svg></button>
+<p id="say" role="status" hidden></p>
+<noscript><p id="say">This piece is drawn with JavaScript and WebGL2.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

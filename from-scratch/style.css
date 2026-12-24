@@ -1,0 +1,11 @@
+html, body { margin: 0; height: 100%; background: #060507; overflow: hidden; overscroll-behavior: none; }
+canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
+.stick { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none; will-change: transform; z-index: 1; }
+.stick svg { position: absolute; left: -9px; bottom: 0; width: 18px; height: 210px; overflow: visible; }
+.stick .shade { fill: #000; opacity: calc(.75 - .35 * var(--up, 1)); transform: translate(calc(5px + 9px * var(--up, 1)), calc(1px + 7px * var(--up, 1))); }
+#say { position: fixed; inset: auto 0 12vh; margin: 0; text-align: center; font: 16px/1.4 Georgia, serif; color: #cfc6d6; }
+#sound { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); width: 46px; height: 42px; padding: 8px; border: 0; background: none; cursor: pointer; opacity: .55; transition: opacity .25s; -webkit-tap-highlight-color: transparent; }
+#sound:is(:hover, :focus-visible) { opacity: 1; }
+#sound:focus-visible { outline: 1.5px solid #ff7ab8; outline-offset: -2px; border-radius: 8px; }
+#sound path { fill: none; stroke: #ff8cc0; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#sound[aria-pressed=true] .off, #sound[aria-pressed=false] .on { display: none; }
