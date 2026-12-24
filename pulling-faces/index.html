@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pulling faces</title>
+<meta name="description" content="Two thousand years of people who had to sit still for their portrait. They don't have to any more.">
+<meta name="theme-color" content="#090807">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b8893a'/><rect x='4' y='4' width='24' height='24' rx='2' fill='%23231a14'/><path d='M9 13c0-5 3-7 7-7s7 2 7 6c0 2 6 4 6 6s-5 1-7 2c-1 4-3 6-6 6-4 0-7-6-7-13z' fill='%23edc39b'/><circle cx='13' cy='13' r='1.300'/><circle cx='18.500' cy='13' r='1.300'/><path d='M12 21c2 1 5 1 7-1' fill='none' stroke='%23a3423a' stroke-width='1.600' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="faces/heads.json" as="fetch" crossorigin>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<canvas role="img" aria-label="A painted face that follows the pointer with its eyes and turns into another portrait whenever it has to look another way"></canvas>
+<p id="sign" class="card on">Sending for 639 people.</p>
+<div id="who" class="card"><a target="_blank" rel="noopener"><b></b><span></span><small></small></a></div>
+<nav>
+  <button id="all" aria-label="One face, or all of them" title="One face, or all of them"><svg viewBox="0 0 24 24"><path d="M4 4h6.500v7H4zM13.500 4H20v7h-6.500zM4 14h6.500v6H4zM13.500 14H20v6h-6.500z"/></svg></button>
+  <button id="sound" aria-label="Sound" aria-pressed="false" title="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15 9c1.600 1.700 1.600 4.300 0 6M17.500 6.500c3 3.100 3 7.900 0 11"/><path class="off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
+</nav>
+<p id="sorry" class="card" hidden></p>
+</body>
+</html>

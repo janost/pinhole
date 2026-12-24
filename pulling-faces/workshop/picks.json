@@ -1,0 +1,6392 @@
+[
+{
+"id": "wdQ12418",
+"voice": "f",
+"title": "Mona Lisa",
+"by": "Leonardo da Vinci",
+"when": "1503",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+"year": 1503
+},
+{
+"id": "fm18",
+"voice": "f",
+"title": "Mummy portrait",
+"by": "unknown",
+"when": "130",
+"at": "",
+"page": "https://commons.wikimedia.org/wiki/File:Fayum-34.jpg",
+"year": 130
+},
+{
+"id": "fv3",
+"voice": "f",
+"title": "A Bar at the Folies-Bergère",
+"by": "Édouard Manet",
+"when": "1882",
+"at": "Courtauld Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Edouard_Manet,_A_Bar_at_the_Folies-Bergère.jpg",
+"year": 1882
+},
+{
+"id": "fm22",
+"voice": "m",
+"title": "Mummy portrait",
+"by": "unknown",
+"when": "130",
+"at": "",
+"page": "https://commons.wikimedia.org/wiki/File:Fayum-01.jpg",
+"year": 130
+},
+{
+"id": "fv1",
+"voice": "f",
+"title": "The Birth of Venus",
+"by": "Sandro Botticelli",
+"when": "1485",
+"at": "Uffizi, Florence",
+"page": "https://commons.wikimedia.org/wiki/File:Venus_botticelli_detail.jpg",
+"year": 1485
+},
+{
+"id": "fm13",
+"voice": "m",
+"title": "Martin Luther",
+"by": "Lucas Cranach the Elder",
+"when": "1528",
+"at": "Veste Coburg",
+"page": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.Ä._-_Martin_Luther,_1528_(Veste_Coburg).jpg",
+"year": 1528
+},
+{
+"id": "fm21",
+"voice": "f",
+"title": "Mummy portrait",
+"by": "unknown",
+"when": "130",
+"at": "",
+"page": "https://commons.wikimedia.org/wiki/File:Fayum-11.jpg",
+"year": 130
+},
+{
+"id": "fm14",
+"voice": "m",
+"title": "Henry VIII",
+"by": "after Hans Holbein the Younger",
+"when": "1537",
+"at": "Walker Art Gallery, Liverpool",
+"page": "https://commons.wikimedia.org/wiki/File:After_Hans_Holbein_the_Younger_-_Portrait_of_Henry_VIII_-_Google_Art_Project.jpg",
+"year": 1537
+},
+{
+"id": "fm3",
+"voice": "f",
+"title": "The Milkmaid",
+"by": "Johannes Vermeer",
+"when": "1658",
+"at": "Rijksmuseum, Amsterdam",
+"page": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg",
+"year": 1658
+},
+{
+"id": "fm5",
+"voice": "m",
+"title": "Self-Portrait",
+"by": "Vincent van Gogh",
+"when": "1887",
+"at": "Art Institute of Chicago",
+"page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_(454045).jpg",
+"year": 1887
+},
+{
+"id": "fm0",
+"voice": "f",
+"title": "Girl with a Pearl Earring",
+"by": "Johannes Vermeer",
+"when": "1665",
+"at": "Mauritshuis, The Hague",
+"page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+"year": 1665
+},
+{
+"id": "wdQ474338",
+"voice": "f",
+"title": "Lady with an Ermine",
+"by": "Leonardo da Vinci",
+"when": "1490",
+"at": "Czartoryski Museum",
+"page": "https://commons.wikimedia.org/wiki/File:Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg",
+"year": 1490
+},
+{
+"id": "wdQ152867",
+"voice": "f",
+"title": "La maja desnuda",
+"by": "Francisco Goya",
+"when": "1795",
+"at": "Prado, Madrid",
+"page": "https://commons.wikimedia.org/wiki/File:Maja_desnuda_(museo_del_Prado).jpg",
+"year": 1795
+},
+{
+"id": "wdQ661378c",
+"voice": "m",
+"title": "The Anatomy Lesson of Dr. Nicolaes Tulp",
+"by": "Rembrandt",
+"when": "1632",
+"at": "Mauritshuis",
+"page": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg",
+"year": 1632
+},
+{
+"id": "wdQ220859",
+"voice": "m",
+"title": "Arnolfini Portrait",
+"by": "Jan van Eyck",
+"when": "1434",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg",
+"year": 1434
+},
+{
+"id": "wdQ220859b",
+"voice": "f",
+"title": "Arnolfini Portrait",
+"by": "Jan van Eyck",
+"when": "1434",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg",
+"year": 1434
+},
+{
+"id": "wdQ1267893",
+"voice": "f",
+"title": "Ginevra de' Benci",
+"by": "Leonardo da Vinci",
+"when": "1476",
+"at": "National Gallery of Art, Washington",
+"page": "https://commons.wikimedia.org/wiki/File:Ginevra_de'_Benci_-_National_Gallery_of_Art.jpg",
+"year": 1476
+},
+{
+"id": "wdQ354396",
+"voice": "f",
+"title": "Portrait of Adele Bloch-Bauer I",
+"by": "Gustav Klimt",
+"when": "1907",
+"at": "Neue Galerie",
+"page": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt,_1907,_Adele_Bloch-Bauer_I,_Neue_Galerie_New_York.jpg",
+"year": 1907
+},
+{
+"id": "wdQ656434",
+"voice": "f",
+"title": "La Belle Ferronnière",
+"by": "Leonardo da Vinci",
+"when": "1495",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:La_Belle_Ferronière_-_Google_Arts.jpg",
+"year": 1495
+},
+{
+"id": "wdQ1212937c",
+"voice": "m",
+"title": "The Ambassadors",
+"by": "Hans Holbein the Younger",
+"when": "1533",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
+"year": 1533
+},
+{
+"id": "wdQ1212937b",
+"voice": "m",
+"title": "The Ambassadors",
+"by": "Hans Holbein the Younger",
+"when": "1533",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
+"year": 1533
+},
+{
+"id": "wdQ3869871b",
+"voice": "f",
+"title": "When Will You Marry?",
+"by": "Paul Gauguin",
+"when": "1892",
+"at": "Staechelin collection",
+"page": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin,_Nafea_Faa_Ipoipo?_(When_Will_You_Marry?)_1892,_oil_on_canvas,_101_x_77_cm.jpg",
+"year": 1892
+},
+{
+"id": "wdQ153441",
+"voice": "f",
+"title": "La fornarina",
+"by": "Raphael",
+"when": "1519",
+"at": "Galleria Nazionale d'Arte Antica",
+"page": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_La_Fornarina_(ca._1519-1520).jpg",
+"year": 1519
+},
+{
+"id": "wdQ3869871",
+"voice": "f",
+"title": "When Will You Marry?",
+"by": "Paul Gauguin",
+"when": "1892",
+"at": "Staechelin collection",
+"page": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin,_Nafea_Faa_Ipoipo?_(When_Will_You_Marry?)_1892,_oil_on_canvas,_101_x_77_cm.jpg",
+"year": 1892
+},
+{
+"id": "wdQ1215604",
+"voice": "f",
+"title": "The Source",
+"by": "Jean-Auguste-Dominique Ingres",
+"when": "1856",
+"at": "Musée d'Orsay",
+"page": "https://commons.wikimedia.org/wiki/File:Jean_Auguste_Dominique_Ingres_-_The_Spring_-_Google_Art_Project_2.jpg",
+"year": 1856
+},
+{
+"id": "wdQ2546309",
+"voice": "m",
+"title": "Self-Portrait with Fur-Trimmed Robe",
+"by": "Albrecht Durer",
+"when": "1500",
+"at": "Bavarian State Painting Collections",
+"page": "https://commons.wikimedia.org/wiki/File:Dürer_Alte_Pinakothek.jpg",
+"year": 1500
+},
+{
+"id": "wdQ1217003",
+"voice": "f",
+"title": "Portrait of an Unknown Woman",
+"by": "Ivan Kramskoi",
+"when": "1883",
+"at": "Tretyakov Gallery",
+"page": "https://commons.wikimedia.org/wiki/File:Kramskoy_Portrait_of_a_Woman.jpg",
+"year": 1883
+},
+{
+"id": "wdQ2735507",
+"voice": "f",
+"title": "The Clothed Maja",
+"by": "Francisco Goya",
+"when": "1800",
+"at": "Prado, Madrid",
+"page": "https://commons.wikimedia.org/wiki/File:Goya_Maja_ubrana2.jpg",
+"year": 1800
+},
+{
+"id": "wdQ2338404",
+"voice": "m",
+"title": "Portrait of a Musician",
+"by": "Leonardo da Vinci",
+"when": "1485",
+"at": "Pinacoteca Ambrosiana",
+"page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Portrait_of_a_Musician_-_Pinacoteca_Ambrosiana.jpg",
+"year": 1485
+},
+{
+"id": "wdQ2409245",
+"voice": "f",
+"title": "Portrait of a Young Girl",
+"by": "Petrus Christus",
+"when": "1470",
+"at": "Gemäldegalerie",
+"page": "https://commons.wikimedia.org/wiki/File:Petrus_Christus_-_Portrait_of_a_Young_Woman_-_Google_Art_Project.jpg",
+"year": 1470
+},
+{
+"id": "wdQ2439462",
+"voice": "f",
+"title": "Portrait of a Lady",
+"by": "Rogier van der Weyden",
+"when": "1460",
+"at": "National Gallery of Art, Washington",
+"page": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_-_Portrait_of_a_Lady_-_Google_Art_Project.jpg",
+"year": 1460
+},
+{
+"id": "wdQ2610936",
+"voice": "m",
+"title": "Boy with a Basket of Fruit",
+"by": "Caravaggio",
+"when": "1594",
+"at": "Galleria Borghese, Rome",
+"page": "https://commons.wikimedia.org/wiki/File:Boy_with_a_Basket_of_Fruit-Caravaggio_(1593).jpg",
+"year": 1594
+},
+{
+"id": "wdQ655705",
+"voice": "f",
+"title": "The Musicians",
+"by": "Caravaggio",
+"when": "1595",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:The_Musicians_MET_DP-687-001.jpg",
+"year": 1595
+},
+{
+"id": "wdQ555821",
+"voice": "m",
+"title": "Self-portrait",
+"by": "Raphael",
+"when": "1505",
+"at": "Uffizi, Florence",
+"page": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio.jpg",
+"year": 1505
+},
+{
+"id": "wdQ930535",
+"voice": "f",
+"title": "Tahitian Women on the Beach",
+"by": "Paul Gauguin",
+"when": "1890",
+"at": "Musée d'Orsay",
+"page": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_056.jpg",
+"year": 1890
+},
+{
+"id": "wdQ2501284",
+"voice": "f",
+"title": "Les Grandes Baigneuses",
+"by": "Pierre-Auguste Renoir",
+"when": "1885",
+"at": "Philadelphia Museum of Art",
+"page": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir,_French_-_The_Large_Bathers_-_Google_Art_Project.jpg",
+"year": 1885
+},
+{
+"id": "wdQ2278818",
+"voice": "f",
+"title": "Agostina Segatori Sitting in the Café du Tambourin",
+"by": "Vincent van Gogh",
+"when": "1887",
+"at": "Van Gogh Museum",
+"page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_In_the_café_-_Agostina_Segatori_in_Le_Tambourin_-_Google_Art_Project_2.jpg",
+"year": 1887
+},
+{
+"id": "wdQ2610729b",
+"voice": "m",
+"title": "Portrait of Leo X",
+"by": "Raphael",
+"when": "1518",
+"at": "Galleria Palatina",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Pope_Leo_X_and_his_cousins,_cardinals_Giulio_de'_Medici_and_Luigi_de'_Rossi_(by_Raphael).jpg",
+"year": 1518
+},
+{
+"id": "wdQ2610729",
+"voice": "m",
+"title": "Portrait of Leo X",
+"by": "Raphael",
+"when": "1518",
+"at": "Galleria Palatina",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Pope_Leo_X_and_his_cousins,_cardinals_Giulio_de'_Medici_and_Luigi_de'_Rossi_(by_Raphael).jpg",
+"year": 1518
+},
+{
+"id": "wdQ1212098",
+"voice": "f",
+"title": "The Railway",
+"by": "Édouard Manet",
+"when": "1873",
+"at": "National Gallery of Art, Washington",
+"page": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Le_Chemin_de_fer_-_Google_Art_Project.jpg",
+"year": 1873
+},
+{
+"id": "wdQ2344396",
+"voice": "f",
+"title": "Portrait of a Lady with a Unicorn",
+"by": "Raphael",
+"when": "1505",
+"at": "Galleria Borghese, Rome",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Lady_with_a_Unicorn_by_Raphael.jpg",
+"year": 1505
+},
+{
+"id": "wdQ2528145",
+"voice": "m",
+"title": "Allegory of Prudence",
+"by": "Titian",
+"when": "1550",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Titian_-_Allegorie_der_Zeit.jpg",
+"year": 1550
+},
+{
+"id": "wdQ1328065b",
+"voice": "c",
+"title": "Portrait of Eleanor of Toledo and her son Giovanni de' Medici",
+"by": "Bronzino",
+"when": "1544",
+"at": "Uffizi, Florence",
+"page": "https://commons.wikimedia.org/wiki/File:Eleanor_of_Toledo_with_her_son_Giovanni_de'_Medici_by_Agnolo_Bronzino.jpg",
+"year": 1544
+},
+{
+"id": "wdQ1328065",
+"voice": "f",
+"title": "Portrait of Eleanor of Toledo and her son Giovanni de' Medici",
+"by": "Bronzino",
+"when": "1544",
+"at": "Uffizi, Florence",
+"page": "https://commons.wikimedia.org/wiki/File:Eleanor_of_Toledo_with_her_son_Giovanni_de'_Medici_by_Agnolo_Bronzino.jpg",
+"year": 1544
+},
+{
+"id": "wdQ1282840",
+"voice": "m",
+"title": "Napoleon I on his Imperial Throne",
+"by": "Jean-Auguste-Dominique Ingres",
+"when": "1806",
+"at": "Musée de l'Armée",
+"page": "https://commons.wikimedia.org/wiki/File:Ingres,_Napoleon_on_his_Imperial_throne.jpg",
+"year": 1806
+},
+{
+"id": "wdQ2400652",
+"voice": "f",
+"title": "The Wayfarer",
+"by": "Hieronymus Bosch",
+"when": "1500",
+"at": "Museum Boijmans Van Beuningen",
+"page": "https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_-_The_Pedlar_-_Google_Art_Project.jpg",
+"year": 1500
+},
+{
+"id": "wdQ1659469",
+"voice": "f",
+"title": "In the Summer",
+"by": "Pierre-Auguste Renoir",
+"when": "1868",
+"at": "Alte Nationalgalerie",
+"page": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_En_été_-_La_bohémienne_-_Google_Art_Project.jpg",
+"year": 1868
+},
+{
+"id": "wdQ6402081",
+"voice": "m",
+"title": "The Nobleman with his Hand on his Chest",
+"by": "El Greco",
+"when": "1580",
+"at": "Prado, Madrid",
+"page": "https://commons.wikimedia.org/wiki/File:El_caballero_de_la_mano_en_el_pecho,_by_El_Greco,_from_Prado_in_Google_Earth.jpg",
+"year": 1580
+},
+{
+"id": "wdQ546977",
+"voice": "m",
+"title": "Portrait of Baldassare Castiglione",
+"by": "Raphael",
+"when": "1515",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Baldassare_Castiglione,_by_Raffaello_Sanzio,_from_C2RMF_retouched.jpg",
+"year": 1515
+},
+{
+"id": "wdQ4156438",
+"voice": "c",
+"title": "Girl with peaches",
+"by": "Valentin Serov",
+"when": "1887",
+"at": "Tretyakov Gallery",
+"page": "https://commons.wikimedia.org/wiki/File:Valentin_Serov_-_Девочка_с_персиками._Портрет_В.С.Мамонтовой_-_Google_Art_Project.jpg",
+"year": 1887
+},
+{
+"id": "wdQ2899286",
+"voice": "f",
+"title": "Berthe Morisot with a Bouquet of Violets",
+"by": "Édouard Manet",
+"when": "1872",
+"at": "Musée d'Orsay",
+"page": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Berthe_Morisot_With_a_Bouquet_of_Violets_-_Google_Art_Project.jpg",
+"year": 1872
+},
+{
+"id": "wdQ536024",
+"voice": "f",
+"title": "Nana",
+"by": "Édouard Manet",
+"when": "1877",
+"at": "Hamburger Kunsthalle",
+"page": "https://commons.wikimedia.org/wiki/File:1877_Manet_Nana_anagoria.jpg",
+"year": 1877
+},
+{
+"id": "wdQ2388965",
+"voice": "m",
+"title": "Self-Portrait",
+"by": "Albrecht Durer",
+"when": "1498",
+"at": "Prado, Madrid",
+"page": "https://commons.wikimedia.org/wiki/File:Selbstporträt,_by_Albrecht_Dürer,_from_Prado_in_Google_Earth.jpg",
+"year": 1498
+},
+{
+"id": "wdQ512971",
+"voice": "f",
+"title": "The Shepherdess",
+"by": "William-Adolphe Bouguereau",
+"when": "1889",
+"at": "Philbrook Museum of Art",
+"page": "https://commons.wikimedia.org/wiki/File:William-Adolphe_Bouguereau_-_The_Little_Shepherdess_-_Google_Art_Project.jpg",
+"year": 1889
+},
+{
+"id": "wdQ23922",
+"voice": "f",
+"title": "Woman with a Mirror",
+"by": "Titian",
+"when": "1515",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_d'une_Femme_à_sa_Toilette,_by_Titian,_from_C2RMF_retouched.jpg",
+"year": 1515
+},
+{
+"id": "wdQ2627028",
+"voice": "f",
+"title": "Portrait of Elisabetta Gonzaga",
+"by": "Raphael",
+"when": "1504",
+"at": "Uffizi, Florence",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Elisabetta_Gonzaga,_Duchess_of_Urbino_(by_Raffaello_Sanzio)_–_Galleria_degli_Uffizi,_Florence_FXD.jpg",
+"year": 1504
+},
+{
+"id": "wdQ965124",
+"voice": "m",
+"title": "Laughing Cavalier",
+"by": "Frans Hals",
+"when": "1624",
+"at": "Wallace Collection",
+"page": "https://commons.wikimedia.org/wiki/File:Frans_Hals_–_The_Laughing_Cavalier.jpg",
+"year": 1624
+},
+{
+"id": "wdQ3137278",
+"voice": "f",
+"title": "Madame Moitessier",
+"by": "Jean-Auguste-Dominique Ingres",
+"when": "1856",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Dominique_Ingres_-_Mme_Moitessier.jpg",
+"year": 1856
+},
+{
+"id": "wdQ958088",
+"voice": "f",
+"title": "Study of a Young Woman",
+"by": "Johannes Vermeer",
+"when": "1665",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:Vermeer-Portrait_of_a_Young_Woman.jpg",
+"year": 1665
+},
+{
+"id": "wdQ4062416",
+"voice": "f",
+"title": "Alice",
+"by": "Amedeo Modigliani",
+"when": "1918",
+"at": "National Gallery of Denmark",
+"page": "https://commons.wikimedia.org/wiki/File:Alice_(Amedeo_Modigliani).jpg",
+"year": 1918
+},
+{
+"id": "wdQ2428778",
+"voice": "f",
+"title": "Portrait of the Artist Holding a Thistle",
+"by": "Albrecht Durer",
+"when": "1493",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_de_l'artiste_tenant_un_chardon_-_Albrecht_Dürer_-_Musée_du_Louvre_Peintures_RF_2382.jpg",
+"year": 1493
+},
+{
+"id": "wdQ22329831",
+"voice": "m",
+"title": "Self-portrait without beard",
+"by": "Vincent van Gogh",
+"when": "1889",
+"at": "",
+"page": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_102.jpg",
+"year": 1889
+},
+{
+"id": "wdQ571416b",
+"voice": "f",
+"title": "Rubens and Isabella Brant in the honeysuckle bower",
+"by": "Peter Paul Rubens",
+"when": "1609",
+"at": "Bavarian State Painting Collections",
+"page": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Rubens_and_Isabella_Brant_in_the_honeysuckle_bower.jpg",
+"year": 1609
+},
+{
+"id": "wdQ2528106",
+"voice": "m",
+"title": "Portrait of Bindo Altoviti",
+"by": "Raphael",
+"when": "1515",
+"at": "National Gallery of Art, Washington",
+"page": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_Ritratto_di_Bindo_Altoviti.jpg",
+"year": 1515
+},
+{
+"id": "wdQ571416",
+"voice": "m",
+"title": "Rubens and Isabella Brant in the honeysuckle bower",
+"by": "Peter Paul Rubens",
+"when": "1609",
+"at": "Bavarian State Painting Collections",
+"page": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Rubens_and_Isabella_Brant_in_the_honeysuckle_bower.jpg",
+"year": 1609
+},
+{
+"id": "wdQ1555137",
+"voice": "f",
+"title": "Portrait of Wally",
+"by": "Egon Schiele",
+"when": "1912",
+"at": "Leopold Museum",
+"page": "https://commons.wikimedia.org/wiki/File:Egon_Schiele_-_Portrait_of_Wally_Neuzil_-_Google_Art_Project.jpg",
+"year": 1912
+},
+{
+"id": "wdQ3206722",
+"voice": "f",
+"title": "Gipsy Girl",
+"by": "Frans Hals",
+"when": "1626",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:La_Bohémienne_-_Frans_Hals_-_Musée_du_Louvre_Peintures_MI_926.jpg",
+"year": 1626
+},
+{
+"id": "wdQ4717953",
+"voice": "m",
+"title": "Portrait of Juan de Pareja",
+"by": "Diego Velázquez",
+"when": "1650",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:Retrato_de_Juan_Pareja,_by_Diego_Velázquez.jpg",
+"year": 1650
+},
+{
+"id": "wdQ9397770",
+"voice": "f",
+"title": "Jewess with Oranges",
+"by": "Aleksander Gierymski",
+"when": "1880",
+"at": "National Museum in Warsaw",
+"page": "https://commons.wikimedia.org/wiki/File:Aleksander_Gierymski,_Żydówka_z_pomarańczami.jpg",
+"year": 1880
+},
+{
+"id": "wdQ1150782",
+"voice": "m",
+"title": "Léal Souvenir",
+"by": "Jan van Eyck",
+"when": "1432",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Eyck,_Jan_van_-_Portrait_of_a_Young_Man_(Tymotheos)_-_National_Gallery,_London.jpg",
+"year": 1432
+},
+{
+"id": "wdQ2276546",
+"voice": "f",
+"title": "La donna gravida",
+"by": "Raphael",
+"when": "1505",
+"at": "Galleria Palatina",
+"page": "https://commons.wikimedia.org/wiki/File:Raphael-LaDonnaGravida(1505-1506).jpg",
+"year": 1505
+},
+{
+"id": "wdQ3234845",
+"voice": "f",
+"title": "The Models",
+"by": "Georges Seurat",
+"when": "1886",
+"at": "Barnes Foundation",
+"page": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_Models_(Poseuses)_-_BF811_-_Barnes_Foundation.jpg",
+"year": 1886
+},
+{
+"id": "wdQ1111394b",
+"voice": "f",
+"title": "Rembrandt and Saskia in the parable of the Prodigal Son",
+"by": "Rembrandt",
+"when": "1635",
+"at": "Staatliche Kunstsammlungen Dresden",
+"page": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Rembrandt_and_Saskia_in_the_Scene_of_the_Prodigal_Son_-_Google_Art_Project.jpg",
+"year": 1635
+},
+{
+"id": "wdQ180632",
+"voice": "m",
+"title": "Pope Paul III and His Grandsons",
+"by": "Titian",
+"when": "1546",
+"at": "Museo di Capodimonte",
+"page": "https://commons.wikimedia.org/wiki/File:Titian_–_Portrait_of_Pope_Paul_III_with_his_Grandsons_–_Google_Art_Project_–_edited.jpg",
+"year": 1546
+},
+{
+"id": "wdQ2985455",
+"voice": "m",
+"title": "Portrait of Monsieur Bertin",
+"by": "Jean-Auguste-Dominique Ingres",
+"when": "1832",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Louis-Francois_Bertin.jpg",
+"year": 1832
+},
+{
+"id": "wdQ7232350",
+"voice": "f",
+"title": "Portrait of the Artist's Mother",
+"by": "Vincent van Gogh",
+"when": "1888",
+"at": "Norton Simon Museum",
+"page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Bildnis_der_Mutter_des_Künstlers.jpeg",
+"year": 1888
+},
+{
+"id": "wdQ2024709",
+"voice": "m",
+"title": "The Spanish Singer",
+"by": "Édouard Manet",
+"when": "1860",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:The_Spanish_Singer_MET_dp130799.jpg",
+"year": 1860
+},
+{
+"id": "wdQ1523789",
+"voice": "m",
+"title": "Self-Portrait with Death Playing the Fiddle",
+"by": "Arnold Böcklin",
+"when": "1872",
+"at": "Alte Nationalgalerie",
+"page": "https://commons.wikimedia.org/wiki/File:Arnold_Boecklin-fiedelnder_Tod.jpg",
+"year": 1872
+},
+{
+"id": "wdQ2535563",
+"voice": "m",
+"title": "Portrait of a Cardinal",
+"by": "Raphael",
+"when": "1510",
+"at": "Prado, Madrid",
+"page": "https://commons.wikimedia.org/wiki/File:Rafael_-_Retrato_de_um_Cardeal.jpg",
+"year": 1510
+},
+{
+"id": "wdQ3751961",
+"voice": "m",
+"title": "The Wounded Man",
+"by": "Gustave Courbet",
+"when": "1849",
+"at": "Musée d'Orsay",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_of_the_Artist_called_The_Wounded_Man_(L'homme_blessé)_by_Gustave_Courbet.jpg",
+"year": 1849
+},
+{
+"id": "wdQ3035829",
+"voice": "c",
+"title": "Manuel Osorio Manrique de Zúñiga",
+"by": "Francisco Goya",
+"when": "1787",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:Don_Manuel_Osorio_Manrique_de_Zúñiga.jpg",
+"year": 1787
+},
+{
+"id": "wdQ3222585",
+"voice": "m",
+"title": "Le Désespéré",
+"by": "Gustave Courbet",
+"when": "1844",
+"at": "Art Mill Museum",
+"page": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_Le_Désespéré_(1843).jpg",
+"year": 1844
+},
+{
+"id": "wdQ3700536",
+"voice": "f",
+"title": "Portrait of a Lady in Blue",
+"by": "Thomas Gainsborough",
+"when": "1780",
+"at": "Hermitage, Saint Petersburg",
+"page": "https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Portrait_of_a_Lady_in_Blue_-_WGA8414.jpg",
+"year": 1780
+},
+{
+"id": "wdQ7715071",
+"voice": "f",
+"title": "The Awakening Conscience",
+"by": "William Holman Hunt",
+"when": "1853",
+"at": "Tate Britain",
+"page": "https://commons.wikimedia.org/wiki/File:William_Holman_Hunt_-_The_Awakening_Conscience_-_Google_Art_Project.jpg",
+"year": 1853
+},
+{
+"id": "wdQ1759759",
+"voice": "m",
+"title": "Portrait of Doge Leonardo Loredan",
+"by": "Giovanni Bellini",
+"when": "1500",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Giovanni_Bellini,_portrait_of_Doge_Leonardo_Loredan.jpg",
+"year": 1500
+},
+{
+"id": "wdQ1633898",
+"voice": "f",
+"title": "La Schiavona",
+"by": "Titian",
+"when": "1510",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:La_Schiavona_by_Titian.jpg",
+"year": 1510
+},
+{
+"id": "wdQ3630751",
+"voice": "m",
+"title": "Self-Portrait at the Age of 34",
+"by": "Rembrandt",
+"when": "1640",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Rembrandt,_Self_Portrait_at_the_Age_of_34.jpg",
+"year": 1640
+},
+{
+"id": "wdQ2264914",
+"voice": "c",
+"title": "Infanta Margarita Teresa in a Blue Dress",
+"by": "Diego Velázquez",
+"when": "1659",
+"at": "Kunsthistorisches Museum, Vienna",
+"page": "https://commons.wikimedia.org/wiki/File:Diego_Rodriguez_de_Silva_y_Velázquez_-_Infanta_Margarita_Teresa_in_a_Blue_Dress_-_Google_Art_Project.jpg",
+"year": 1659
+},
+{
+"id": "wdQ2734111",
+"voice": "m",
+"title": "Portrait of Maffeo Barberini, later Pope Urban VIII",
+"by": "Caravaggio",
+"when": "1598",
+"at": "Galleria Nazionale d'Arte Antica",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Maffeo_Barberini-Caravaggio_(c._1598).jpg",
+"year": 1598
+},
+{
+"id": "wdQ2902188",
+"voice": "f",
+"title": "The Green Stripe",
+"by": "Henri Matisse",
+"when": "1905",
+"at": "National Gallery of Denmark",
+"page": "https://commons.wikimedia.org/wiki/File:La_Raie_verte,_par_Henri_Matisse.jpg",
+"year": 1905
+},
+{
+"id": "wdQ2275653",
+"voice": "m",
+"title": "Self-portrait with a friend",
+"by": "Raphael",
+"when": "1518",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_Self-portrait_with_a_friend_-_Google_Art_project.jpg",
+"year": 1518
+},
+{
+"id": "wdQ493792",
+"voice": "m",
+"title": "Portrait of Andrea Doria as Neptune",
+"by": "Bronzino",
+"when": "1545",
+"at": "Pinacoteca di Brera",
+"page": "https://commons.wikimedia.org/wiki/File:Andrea_Doria_as_Neptune._Bronzino_(Agnolo_di_Cosimo)_c._1545-6._Paolo_Giovo_collection._Pinacoteca_di_Brera.jpg",
+"year": 1545
+},
+{
+"id": "wdQ1585399",
+"voice": "f",
+"title": "Portrait of Doña Isabel de Porcel",
+"by": "Francisco Goya",
+"when": "1805",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Doña_Isabel_de_Porcel_by_Francisco_de_Goya.jpg",
+"year": 1805
+},
+{
+"id": "wdQ1224572",
+"voice": "m",
+"title": "Bonaparte Crossing the Alps",
+"by": "Paul Delaroche",
+"when": "1848",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Bonaparte_franchissant_les_Alpes_-_Paul_Delaroche_-_Musée_du_Louvre_Peintures_RF_1982_75.jpg",
+"year": 1848
+},
+{
+"id": "wdQ1990128",
+"voice": "f",
+"title": "Portrait of Lucrezia Panciatichi",
+"by": "Bronzino",
+"when": "1545",
+"at": "Uffizi, Florence",
+"page": "https://commons.wikimedia.org/wiki/File:Agnolo_di_Cosimo_Tori_detto_Bronzino_(Firenze,_1503-1572)_-_Ritratto_di_Lucrezia_Panciatichi_-_736_-_Uffizi_Gallery.jpg",
+"year": 1545
+},
+{
+"id": "wdQ3807740",
+"voice": "f",
+"title": "Portrait of the actress Jeanne Samary",
+"by": "Pierre-Auguste Renoir",
+"when": "1877",
+"at": "Pushkin Museum of Fine Arts",
+"page": "https://commons.wikimedia.org/wiki/File:Renoir_-_Portrait_of_Jeanne_Samary_(1877_Pushkin_Museum).jpg",
+"year": 1877
+},
+{
+"id": "wdQ4936154",
+"voice": "f",
+"title": "Bocca Baciata",
+"by": "Dante Gabriel Rossetti",
+"when": "1859",
+"at": "Museum of Fine Arts Boston",
+"page": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_Bocca_Baciata_1859.png",
+"year": 1859
+},
+{
+"id": "wdQ3853901",
+"voice": "f",
+"title": "Portrait of Isabella d'Este",
+"by": "Titian",
+"when": "1535",
+"at": "Kunsthistorisches Museum, Vienna",
+"page": "https://commons.wikimedia.org/wiki/File:Tizian_-_Porträt_der_Isabella_d'Este.jpg",
+"year": 1535
+},
+{
+"id": "wdQ15644879",
+"voice": "f",
+"title": "La Parisienne",
+"by": "Pierre-Auguste Renoir",
+"when": "1874",
+"at": "Amgueddfa Cymru – Museum Wales",
+"page": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_Y_Ferch_o_Baris_-_La_Parisienne_-_197108.jpeg",
+"year": 1874
+},
+{
+"id": "wdQ5296650",
+"voice": "m",
+"title": "Portrait of Sir Thomas More",
+"by": "Hans Holbein the Younger",
+"when": "1527",
+"at": "The Frick Collection",
+"page": "https://commons.wikimedia.org/wiki/File:Hans_Holbein,_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg",
+"year": 1527
+},
+{
+"id": "wdQ699319",
+"voice": "f",
+"title": "Self-portrait in a Convex Mirror",
+"by": "Parmigianino",
+"when": "1523",
+"at": "Kunsthistorisches Museum, Vienna",
+"page": "https://commons.wikimedia.org/wiki/File:Parmigianino_Selfportrait.jpg",
+"year": 1523
+},
+{
+"id": "wdQ3998985",
+"voice": "m",
+"title": "Charles I in Three Positions",
+"by": "Anthony van Dyck",
+"when": "1635",
+"at": "Royal Collection",
+"page": "https://commons.wikimedia.org/wiki/File:Sir_Anthony_Van_Dyck_-_Charles_I_(1600-49)_-_Google_Art_Project.jpg",
+"year": 1635
+},
+{
+"id": "wdQ4681871",
+"voice": "f",
+"title": "Adele Bloch-Bauer II",
+"by": "Gustav Klimt",
+"when": "1912",
+"at": "",
+"page": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_047.jpg",
+"year": 1912
+},
+{
+"id": "wdQ919861",
+"voice": "f",
+"title": "Portrait of a Young Woman",
+"by": "Raphael",
+"when": "1507",
+"at": "Galleria Nazionale delle Marche",
+"page": "https://commons.wikimedia.org/wiki/File:Raffael_043.jpg",
+"year": 1507
+},
+{
+"id": "wdQ3553389",
+"voice": "m",
+"title": "Portrait of a Man with a Blue Chaperon",
+"by": "Jan van Eyck",
+"when": "1435",
+"at": "Brukenthal National Museum",
+"page": "https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_-_Man_in_a_Blue_Cap_(c.1430).jpg",
+"year": 1435
+},
+{
+"id": "wdQ7232319",
+"voice": "m",
+"title": "Portrait of a Carthusian",
+"by": "Petrus Christus",
+"when": "1446",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:Christus_carthusian.jpg",
+"year": 1446
+},
+{
+"id": "wdQ10466368",
+"voice": "f",
+"title": "The Lady with the Veil",
+"by": "Alexander Roslin",
+"when": "1768",
+"at": "Nationalmuseum",
+"page": "https://commons.wikimedia.org/wiki/File:The_Lady_with_the_Veil_(the_Artist's_Wife)_(Alexander_Roslin)_-_Nationalmuseum_-_21152.tif",
+"year": 1768
+},
+{
+"id": "wdQ3998985b",
+"voice": "m",
+"title": "Charles I in Three Positions",
+"by": "Anthony van Dyck",
+"when": "1635",
+"at": "Royal Collection",
+"page": "https://commons.wikimedia.org/wiki/File:Sir_Anthony_Van_Dyck_-_Charles_I_(1600-49)_-_Google_Art_Project.jpg",
+"year": 1635
+},
+{
+"id": "wdQ595707",
+"voice": "f",
+"title": "Laura",
+"by": "Giorgione",
+"when": "1506",
+"at": "Kunsthistorisches Museum, Vienna",
+"page": "https://commons.wikimedia.org/wiki/File:Giorgio_da_Castelfranco,_gen._Giorgione,_,_Kunsthistorisches_Museum_Wien,_Gemäldegalerie_-_Bildnis_einer_jungen_Frau_(\"Laura\")_-_GG_31_-_Kunsthistorisches_Museum.jpg",
+"year": 1506
+},
+{
+"id": "wdQ19363211",
+"voice": "m",
+"title": "Self-Portrait with Bandaged Ear",
+"by": "Vincent van Gogh",
+"when": "1889",
+"at": "Courtauld Gallery",
+"page": "https://commons.wikimedia.org/wiki/File:Self-Portrait_with_a_Bandaged_Ear_-_Vincent_van_Gogh.jpg",
+"year": 1889
+},
+{
+"id": "wdQ18344787",
+"voice": "f",
+"title": "Lady Agnew of Lochnaw",
+"by": "John Singer Sargent",
+"when": "1892",
+"at": "National Galleries Scotland",
+"page": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_Lady_Agnew_of_Lochnaw_(1892).jpeg",
+"year": 1892
+},
+{
+"id": "wdQ1211943",
+"voice": "f",
+"title": "The Lady with a Fan",
+"by": "Diego Velázquez",
+"when": "1637",
+"at": "Wallace Collection",
+"page": "https://commons.wikimedia.org/wiki/File:La_dama_del_abanico,_por_Diego_Velázquez.jpg",
+"year": 1637
+},
+{
+"id": "wdQ18222055",
+"voice": "f",
+"title": "The Princesse de Broglie",
+"by": "Jean-Auguste-Dominique Ingres",
+"when": "1900",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:Joséphine-Éléonore-Marie-Pauline_de_Galard_de_Brassac_de_Béarn_(1825–1860),_Princesse_de_Broglie_MET_DT717.jpg",
+"year": 1900
+},
+{
+"id": "wdQ2713823",
+"voice": "m",
+"title": "Portrait of a Young Man with an Apple",
+"by": "Raphael",
+"when": "1504",
+"at": "Uffizi, Florence",
+"page": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_(Urbino_1483_-_Roma_1520)_-_Ritratto_di_giovane_con_pomo_-_8760_-_Uffizi_Gallery.jpg",
+"year": 1504
+},
+{
+"id": "wdQ19826371",
+"voice": "f",
+"title": "Gabrielle Cot",
+"by": "William-Adolphe Bouguereau",
+"when": "1890",
+"at": "National Museum of Western Art",
+"page": "https://commons.wikimedia.org/wiki/File:William-Adolphe_Bouguereau_-_Gabrielle_Cot_-_Sotheby's.jpg",
+"year": 1890
+},
+{
+"id": "wdQ23008305c",
+"voice": "c",
+"title": "Portrait of the Artist's Sisters Playing Chess",
+"by": "Sofonisba Anguissola",
+"when": "1555",
+"at": "National Museum in Poznań",
+"page": "https://commons.wikimedia.org/wiki/File:The_Chess_Game_(Sofonisba_Anguissola)_1555_(4096x3236px).jpg",
+"year": 1555
+},
+{
+"id": "wdQ24011",
+"voice": "f",
+"title": "Mademoiselle Caroline Rivière",
+"by": "Jean-Auguste-Dominique Ingres",
+"when": "1806",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Mademoiselle_Caroline_Rivière_-_Jean-Auguste-Dominique_Ingres_-_Musée_du_Louvre_Peintures_MI_1447.jpg",
+"year": 1806
+},
+{
+"id": "wdQ3937621",
+"voice": "f",
+"title": "Marie Antoinette and Her Children",
+"by": "Élisabeth Louise Vigée Le Brun",
+"when": "1787",
+"at": "Musée de l'Histoire de France",
+"page": "https://commons.wikimedia.org/wiki/File:Louise_Elisabeth_Vigée-Lebrun_-_Marie-Antoinette_de_Lorraine-Habsbourg,_reine_de_France_et_ses_enfants_-_Google_Art_Project.jpg",
+"year": 1787
+},
+{
+"id": "wdQ2872725",
+"voice": "m",
+"title": "Self Portrait with Two Circles",
+"by": "Rembrandt",
+"when": "1665",
+"at": "Kenwood House",
+"page": "https://commons.wikimedia.org/wiki/File:Rembrandt_Self-portrait_(Kenwood).jpg",
+"year": 1665
+},
+{
+"id": "wdQ1848811",
+"voice": "m",
+"title": "Man with a Glove",
+"by": "Titian",
+"when": "1520",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Tizian_079.jpg",
+"year": 1520
+},
+{
+"id": "wdQ136433749",
+"voice": "f",
+"title": "Portrait of Elisabeth Lederer",
+"by": "Gustav Klimt",
+"when": "1914",
+"at": "",
+"page": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Bildnis_der_Elisabeth_Lederer_(1914-1916).jpg",
+"year": 1914
+},
+{
+"id": "wdQ3937568",
+"voice": "m",
+"title": "Portrait of Hieronymus Holzschuher",
+"by": "Albrecht Durer",
+"when": "1526",
+"at": "Gemäldegalerie",
+"page": "https://commons.wikimedia.org/wiki/File:Dürer_-_Hieronymus_Holzschuher_(1469-1529)_mit_Deckel,_1526,_557E.jpg",
+"year": 1526
+},
+{
+"id": "wdQ2607055",
+"voice": "f",
+"title": "Portrait of Maddalena Doni",
+"by": "Raphael",
+"when": "1505",
+"at": "Galleria Palatina",
+"page": "https://commons.wikimedia.org/wiki/File:Ritratto_di_maddalena_strozzi.jpg",
+"year": 1505
+},
+{
+"id": "wdQ949323",
+"voice": "m",
+"title": "Fray Hortensio Félix Paravicino",
+"by": "El Greco",
+"when": "1609",
+"at": "Museum of Fine Arts Boston",
+"page": "https://commons.wikimedia.org/wiki/File:El_Greco_(Domenikos_Theotokopoulos)_-_Fray_Hortensio_Félix_Paravicino_-_Google_Art_Project.jpg",
+"year": 1609
+},
+{
+"id": "wdQ3399498",
+"voice": "m",
+"title": "Portrait of Cardinal Niccolò Albergati",
+"by": "Jan van Eyck",
+"when": "1438",
+"at": "Kunsthistorisches Museum, Vienna",
+"page": "https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_-_Kardinal_Niccolò_Albergati_-_Google_Art_Project.jpg",
+"year": 1438
+},
+{
+"id": "wdQ4179482",
+"voice": "f",
+"title": "Tahitian Woman with a Flower",
+"by": "Paul Gauguin",
+"when": "1891",
+"at": "Ny Carlsberg Glyptotek",
+"page": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Tahitian_Woman_with_a_Flower_-_Google_Art_Project.jpg",
+"year": 1891
+},
+{
+"id": "wdQ3937621b",
+"voice": "c",
+"title": "Marie Antoinette and Her Children",
+"by": "Élisabeth Louise Vigée Le Brun",
+"when": "1787",
+"at": "Musée de l'Histoire de France",
+"page": "https://commons.wikimedia.org/wiki/File:Louise_Elisabeth_Vigée-Lebrun_-_Marie-Antoinette_de_Lorraine-Habsbourg,_reine_de_France_et_ses_enfants_-_Google_Art_Project.jpg",
+"year": 1787
+},
+{
+"id": "wdQ2269788",
+"voice": "m",
+"title": "Portrait of Doctor Felix Rey",
+"by": "Vincent van Gogh",
+"when": "1889",
+"at": "Pushkin Museum of Fine Arts",
+"page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Portrait_of_Doctor_Félix_Rey_(F500).jpg",
+"year": 1889
+},
+{
+"id": "wdQ28442857",
+"voice": "f",
+"title": "Portrait of a Lady",
+"by": "Gustav Klimt",
+"when": "1916",
+"at": "Galleria d'arte moderna Ricci Oddi",
+"page": "https://commons.wikimedia.org/wiki/File:Gustav-Klimt,_Portrait_of_a_Lady,_1917,_Galleria_d'Arte_Moderna_Ricci_Oddi.jpg",
+"year": 1916
+},
+{
+"id": "wdQ21260816",
+"voice": "f",
+"title": "Portrait of a violinist",
+"by": "Anne Vallayer-Coster",
+"when": "1773",
+"at": "Nationalmuseum",
+"page": "https://commons.wikimedia.org/wiki/File:Portait_of_a_violinist_(Anne_Vallayer-Coster)_-_Nationalmuseum_-_177753.tif",
+"year": 1773
+},
+{
+"id": "wdQ3228387",
+"voice": "f",
+"title": "Portrait of Susanna Lunden",
+"by": "Peter Paul Rubens",
+"when": "1622",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Susanna_Lunden_by_Peter_Paul_Rubens.jpg",
+"year": 1622
+},
+{
+"id": "wdQ1844748",
+"voice": "c",
+"title": "Boy Carrying a Sword",
+"by": "Édouard Manet",
+"when": "1861",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:Édouard_Manet_-_L'Enfant_à_l'épée.jpg",
+"year": 1861
+},
+{
+"id": "wdQ3766167",
+"voice": "f",
+"title": "Naked Young Woman in Front of the Mirror",
+"by": "Giovanni Bellini",
+"when": "1515",
+"at": "Kunsthistorisches Museum, Vienna",
+"page": "https://commons.wikimedia.org/wiki/File:Giovanni_Bellini_-_Giovane_donna_nuda_allo_specchio.jpg",
+"year": 1515
+},
+{
+"id": "wdQ3387944",
+"voice": "m",
+"title": "Pierrot",
+"by": "Jean-Antoine Watteau",
+"when": "1718",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Pierrot_-_Antoine_Watteau_-_Musée_du_Louvre_Peintures_MI_1121_-_après_restauration_2024.jpg",
+"year": 1718
+},
+{
+"id": "wdQ11695670",
+"voice": "f",
+"title": "Girl in a Picture Frame",
+"by": "Rembrandt",
+"when": "1641",
+"at": "Royal Castle in Warsaw",
+"page": "https://commons.wikimedia.org/wiki/File:Rembrandt_Girl_in_a_Picture_Frame.jpg",
+"year": 1641
+},
+{
+"id": "wdQ3937485b",
+"voice": "m",
+"title": "Charles I at the Hunt",
+"by": "Anthony van Dyck",
+"when": "1635",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_de_Charles_1er,_roi_d'Angleterre,_à_la_chasse_-_Antoon_van_Dyck_-_Musée_du_Louvre_Peintures_INV_1236_;_MR_666.jpg",
+"year": 1635
+},
+{
+"id": "wdQ17189258",
+"voice": "f",
+"title": "Comtesse d'Haussonville",
+"by": "Jean-Auguste-Dominique Ingres",
+"when": "1845",
+"at": "The Frick Collection",
+"page": "https://commons.wikimedia.org/wiki/File:Jean-Auguste-Dominique_Ingres_-_Comtesse_d'Haussonville_-_Google_Art_Project.jpg",
+"year": 1845
+},
+{
+"id": "wdQ2515309",
+"voice": "m",
+"title": "Portrait of Agnolo Doni",
+"by": "Raphael",
+"when": "1500",
+"at": "Galleria Palatina",
+"page": "https://commons.wikimedia.org/wiki/File:Agnolo_Doni's_portrait_paintings_by_Raffaello_Sanzio.jpg",
+"year": 1500
+},
+{
+"id": "wdQ99569815",
+"voice": "m",
+"title": "Young Man Holding a Roundel",
+"by": "Sandro Botticelli",
+"when": "1480",
+"at": "",
+"page": "https://commons.wikimedia.org/wiki/File:Botticelli_-_Portrait_of_a_Young_Man_Holding_a_Roundel.jpg",
+"year": 1480
+},
+{
+"id": "wdQ1282978",
+"voice": "m",
+"title": "Bonaparte at the Pont d'Arcole",
+"by": "Antoine-Jean Gros",
+"when": "1796",
+"at": "Château de Compiègne",
+"page": "https://commons.wikimedia.org/wiki/File:1801_Antoine-Jean_Gros_-_Bonaparte_on_the_Bridge_at_Arcole.jpg",
+"year": 1796
+},
+{
+"id": "wdQ3399452",
+"voice": "f",
+"title": "Portrait of Margareta van Eyck",
+"by": "Jan van Eyck",
+"when": "1439",
+"at": "Groeningemuseum",
+"page": "https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_-_Portrait_of_Margaret_van_Eyck_(1439).jpg",
+"year": 1439
+},
+{
+"id": "wdQ19363214",
+"voice": "m",
+"title": "Self-Portrait With a Bandaged Ear",
+"by": "Vincent van Gogh",
+"when": "1889",
+"at": "",
+"page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Selbstbildnis_mit_verbundenem_Ohr_und_Pfeife.jpeg",
+"year": 1889
+},
+{
+"id": "wdQ1994442",
+"voice": "f",
+"title": "Portrait of a Woman inspired by Lucretia",
+"by": "Lorenzo Lotto",
+"when": "1530",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Lorenzo_Lotto_046.jpg",
+"year": 1530
+},
+{
+"id": "wdQ3319184",
+"voice": "m",
+"title": "Myself: Portrait – Landscape",
+"by": "Henri Rousseau",
+"when": "1890",
+"at": "National Gallery Prague",
+"page": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Myself-_Portrait_–_Landscape_-_Google_Art_Project.jpg",
+"year": 1890
+},
+{
+"id": "wdQ18552705",
+"voice": "f",
+"title": "Madame de Pompadour",
+"by": "François Boucher",
+"when": "1759",
+"at": "Wallace Collection",
+"page": "https://commons.wikimedia.org/wiki/File:Madame_de_Pompadour_1759_-_François_Boucher.jpg",
+"year": 1759
+},
+{
+"id": "wdQ698993",
+"voice": "m",
+"title": "Portrait of Jacopo Strada",
+"by": "Titian",
+"when": "1567",
+"at": "Kunsthistorisches Museum, Vienna",
+"page": "https://commons.wikimedia.org/wiki/File:Tiziano_Vecellio,_called_Titian_-_Jacopo_Strada_-_Google_Art_Project.jpg",
+"year": 1567
+},
+{
+"id": "wdQ2311238",
+"voice": "m",
+"title": "Portrait of a Couple probably Isaac Massa and Beatrix van der Laen",
+"by": "Frans Hals",
+"when": "1622",
+"at": "Rijksmuseum",
+"page": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_een_stel_in_een_landschap_-_Google_Art_Project.jpg",
+"year": 1622
+},
+{
+"id": "wdQ1238886",
+"voice": "m",
+"title": "Portrait of Gerolamo (?) Barbarigo",
+"by": "Titian",
+"when": "1510",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Titian_-_Portrait_of_a_man_with_a_quilted_sleeve.jpg",
+"year": 1510
+},
+{
+"id": "wdQ3937485",
+"voice": "m",
+"title": "Charles I at the Hunt",
+"by": "Anthony van Dyck",
+"when": "1635",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_de_Charles_1er,_roi_d'Angleterre,_à_la_chasse_-_Antoon_van_Dyck_-_Musée_du_Louvre_Peintures_INV_1236_;_MR_666.jpg",
+"year": 1635
+},
+{
+"id": "wdQ4373334",
+"voice": "f",
+"title": "Christina of Denmark, Duchess of Milan",
+"by": "Hans Holbein the Younger",
+"when": "1538",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Hans_the_Younger_Holbein_-_Christina_of_Denmark,_Duchess_of_Milan_-_Google_Art_Project.jpg",
+"year": 1538
+},
+{
+"id": "wdQ867678",
+"voice": "f",
+"title": "Antea",
+"by": "Parmigianino",
+"when": "1535",
+"at": "Museo di Capodimonte",
+"page": "https://commons.wikimedia.org/wiki/File:Antea_-_Parmigianino_-_Museo_di_Capodimonte_Q_108.jpg",
+"year": 1535
+},
+{
+"id": "wdQ9248655",
+"voice": "f",
+"title": "Girl with chrysanthemums",
+"by": "Olga Boznańska",
+"when": "1894",
+"at": "National Museum in Kraków",
+"page": "https://commons.wikimedia.org/wiki/File:Olga_Boznańska_-_Girl_with_Chrysanthemums_-_MNK_II-b-1032_-_National_Museum_Kraków.jpg",
+"year": 1894
+},
+{
+"id": "wdQ3625842",
+"voice": "m",
+"title": "Portrait of Cosimo I de' Medici",
+"by": "Bronzino",
+"when": "1544",
+"at": "Uffizi, Florence",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Cosimo_I_de'_Medici_in_armour,_by_Agnolo_Bronzino_(Uffizi_Gallery,_Florence).jpg",
+"year": 1544
+},
+{
+"id": "wdQ3630743",
+"voice": "m",
+"title": "Self-Portrait at the Age of 63",
+"by": "Rembrandt",
+"when": "1669",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_135.jpg",
+"year": 1669
+},
+{
+"id": "wdQ3399411",
+"voice": "f",
+"title": "Portrait of a Young woman with a Winged Bonnet",
+"by": "Rogier van der Weyden",
+"when": "1440",
+"at": "Gemäldegalerie",
+"page": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_(1399_-_1464)_-_Portrait_of_a_Young_Woman_with_a_White_Headdress_-_545D_-_Gemäldegalerie.jpg",
+"year": 1440
+},
+{
+"id": "wdQ3937410",
+"voice": "m",
+"title": "Portrait of a Man",
+"by": "Titian",
+"when": "1515",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Man_MET_DT2774.jpg",
+"year": 1515
+},
+{
+"id": "wdQ2635552",
+"voice": "m",
+"title": "Portrait of Cardinal Alessandro Farnese",
+"by": "Raphael",
+"when": "1509",
+"at": "Museo di Capodimonte",
+"page": "https://commons.wikimedia.org/wiki/File:Rafael_-_Alessandro_Farnese.jpg",
+"year": 1509
+},
+{
+"id": "wdQ2459266",
+"voice": "m",
+"title": "Portrait of a Kleptomaniac",
+"by": "Théodore Géricault",
+"when": "1820",
+"at": "Museum of Fine Arts Ghent (MSK)",
+"page": "https://commons.wikimedia.org/wiki/File:Théodore_Géricault_-_Portrait_of_a_Kleptomaniac_-_1908-F_-_Museum_of_Fine_Arts_Ghent_(MSK).jpg",
+"year": 1820
+},
+{
+"id": "wdQ6251620",
+"voice": "f",
+"title": "The Bathers",
+"by": "Pierre-Auguste Renoir",
+"when": "1918",
+"at": "Musée d'Orsay",
+"page": "https://commons.wikimedia.org/wiki/File:Pierre_Auguste_Renoir_-_The_Bathers_-_Google_Art_Project.jpg",
+"year": 1918
+},
+{
+"id": "wdQ2609585",
+"voice": "m",
+"title": "Portrait of Charles V",
+"by": "Titian",
+"when": "1548",
+"at": "Bavarian State Painting Collections",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Charles_V,_Holy_Roman_Emperor,_seated_(1500–1558),_formerly_attributed_to_Titian_(Alte_Pinakothek,_Munich).jpg",
+"year": 1548
+},
+{
+"id": "wdQ3231193",
+"voice": "c",
+"title": "Boy blowing bubbles",
+"by": "Édouard Manet",
+"when": "1867",
+"at": "Calouste Gulbenkian Museum",
+"page": "https://commons.wikimedia.org/wiki/File:Boy_Blowing_Bubbles_Edouard_Manet.jpg",
+"year": 1867
+},
+{
+"id": "wdQ4008601",
+"voice": "f",
+"title": "Vanity",
+"by": "Titian",
+"when": "1515",
+"at": "Bavarian State Painting Collections",
+"page": "https://commons.wikimedia.org/wiki/File:Tiziano_Vecellio,_gen._Tizian_-_Die_Eitelkeit_der_Welt_-_483_-_Bavarian_State_Painting_Collections.jpg",
+"year": 1515
+},
+{
+"id": "wdQ973260",
+"voice": "m",
+"title": "Philip II in Armour",
+"by": "Titian",
+"when": "1551",
+"at": "Prado, Madrid",
+"page": "https://commons.wikimedia.org/wiki/File:Philip_II.jpg",
+"year": 1551
+},
+{
+"id": "wdQ8187529c",
+"voice": "m",
+"title": "A Studio at Les Batignolles",
+"by": "Henri Fantin-Latour",
+"when": "1870",
+"at": "Musée d'Orsay",
+"page": "https://commons.wikimedia.org/wiki/File:Henri_Fantin-Latour_-_A_Studio_at_Les_Batignolles_-_Google_Art_Project.jpg",
+"year": 1870
+},
+{
+"id": "wdQ5712837",
+"voice": "m",
+"title": "Self-Portrait (?)",
+"by": "El Greco",
+"when": "1595",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:El_Greco_-_Portrait_of_a_Man_-_WGA10554.jpg",
+"year": 1595
+},
+{
+"id": "wdQ1195610",
+"voice": "m",
+"title": "The Man with the Golden Helmet",
+"by": "http://www.wikidata.org/.well-known/genid/d0552731ecc5454ffb740868eb039983",
+"when": "1650",
+"at": "Gemäldegalerie",
+"page": "https://commons.wikimedia.org/wiki/File:Anonymous_-_The_Man_with_the_Golden_Helmet_-_811A_-_Gemäldegalerie.jpg",
+"year": 1650
+},
+{
+"id": "wdQ3607621",
+"voice": "f",
+"title": "Portrait of a Halberdier, Francesco Guardi?",
+"by": "Pontormo",
+"when": "1529",
+"at": "J. Paul Getty Museum",
+"page": "https://commons.wikimedia.org/wiki/File:Pontormo_(Jacopo_Carucci)_(Italian,_Florentine)_-_Portrait_of_a_Halberdier_(Francesco_Guardi?)_-_Google_Art_Project.jpg",
+"year": 1529
+},
+{
+"id": "wdQ3292681",
+"voice": "f",
+"title": "Portrait de Madame de Senonnes",
+"by": "Jean-Auguste-Dominique Ingres",
+"when": "1814",
+"at": "Nantes Museum of Arts",
+"page": "https://commons.wikimedia.org/wiki/File:(Nantes)_Portrait_de_Madame_de_Senonnes_par_Ingres_-_Musée_d'Arts_de_Nantes.jpg",
+"year": 1814
+},
+{
+"id": "wdQ3399514",
+"voice": "m",
+"title": "Portrait of Pope Pius VII",
+"by": "Jacques-Louis David",
+"when": "1805",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_018.jpg",
+"year": 1805
+},
+{
+"id": "wdQ472037",
+"voice": "f",
+"title": "By the Seashore",
+"by": "Pierre-Auguste Renoir",
+"when": "1883",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Femme_assise_au_bord_de_la_mer.jpg",
+"year": 1883
+},
+{
+"id": "wdQ2444277",
+"voice": "m",
+"title": "Portrait of Pietro Bembo",
+"by": "Raphael",
+"when": "1504",
+"at": "Museum of Fine Arts",
+"page": "https://commons.wikimedia.org/wiki/File:Raffaello_Santi_-_Portrait_of_Pietro_Bembo_-_Google_Art_Project.jpg",
+"year": 1504
+},
+{
+"id": "wdQ2607072",
+"voice": "m",
+"title": "Portrait of Perugino",
+"by": "Raphael",
+"when": "1504",
+"at": "Uffizi, Florence",
+"page": "https://commons.wikimedia.org/wiki/File:Rafael_-_Retrato_de_Pietro_Perugino.jpg",
+"year": 1504
+},
+{
+"id": "wdQ2269047",
+"voice": "f",
+"title": "L'Italienne",
+"by": "Vincent van Gogh",
+"when": "1887",
+"at": "Musée d'Orsay",
+"page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Italian_Woman_-_Google_Art_Project.jpg",
+"year": 1887
+},
+{
+"id": "wdQ2629715",
+"voice": "m",
+"title": "Portrait of a Man",
+"by": "Raphael",
+"when": "1503",
+"at": "Galleria Borghese",
+"page": "https://commons.wikimedia.org/wiki/File:Raphael_Portrait_of_a_man_cat14.jpg",
+"year": 1503
+},
+{
+"id": "wdQ19912693",
+"voice": "f",
+"title": "Madame Auguste Cuoq (Mathilde Desportes, 1827–1910)",
+"by": "Gustave Courbet",
+"when": "1852",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:Madame_Auguste_Cuoq_(Mathilde_Desportes,_1827–1910)_MET_DT1960.jpg",
+"year": 1852
+},
+{
+"id": "wdQ18655609",
+"voice": "m",
+"title": "Self-portrait with breastplate",
+"by": "Rembrandt",
+"when": "1629",
+"at": "Germanisches Nationalmuseum",
+"page": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Zelfportret_met_halsberg_(ca.1629).jpg",
+"year": 1629
+},
+{
+"id": "wdQ3937422",
+"voice": "m",
+"title": "Man with a Roman coin",
+"by": "Hans Memling",
+"when": "1473",
+"at": "Royal Museum of Fine Arts Antwerp",
+"page": "https://commons.wikimedia.org/wiki/File:Hans_Memling_-_Bernardo_Bembo,_staatsman_en_ambassadeur_van_Venetië_-_Royal_Museum_of_Fine_Arts_Antwerp.jpg",
+"year": 1473
+},
+{
+"id": "wdQ428274",
+"voice": "m",
+"title": "Portrait of Tommaso Inghirami, called Fedra",
+"by": "Raphael",
+"when": "1510",
+"at": "Galleria Palatina",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Tommaso_Inghirami_(by_Raphael)_-_type_2.jpg",
+"year": 1510
+},
+{
+"id": "wdQ3937546",
+"voice": "m",
+"title": "Portrait of Giovanni di Nicolao Arnolfini",
+"by": "Jan van Eyck",
+"when": "1438",
+"at": "Gemäldegalerie",
+"page": "https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_(um_1390-1400_-_1441)_-_Portrait_of_a_man_(from_the_Arnolfini_family^)_Around_1440_-_523A_-_Gemäldegalerie.jpg",
+"year": 1438
+},
+{
+"id": "wdQ55429769",
+"voice": "f",
+"title": "Self-Portrait as Saint Catherine of Alexandria",
+"by": "Artemisia Gentileschi",
+"when": "1616",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Self-Portrait_as_Saint_Catherine_of_Alexandria_(Gentileschi).jpg",
+"year": 1616
+},
+{
+"id": "wdQ1422666",
+"voice": "f",
+"title": "Vairumati",
+"by": "Paul Gauguin",
+"when": "1897",
+"at": "Musée d'Orsay",
+"page": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_135.jpg",
+"year": 1897
+},
+{
+"id": "wdQ3399422",
+"voice": "f",
+"title": "Portrait of Marchesa Brigida Spinola-Doria",
+"by": "Peter Paul Rubens",
+"when": "1606",
+"at": "National Gallery of Art, Washington",
+"page": "https://commons.wikimedia.org/wiki/File:Marchesa_Brigida_Spinola-Doria.jpg",
+"year": 1606
+},
+{
+"id": "wdQ3630748",
+"voice": "f",
+"title": "Self-Portrait as a Female Martyr",
+"by": "Artemisia Gentileschi",
+"when": "1615",
+"at": "",
+"page": "https://commons.wikimedia.org/wiki/File:Artemisia_Gentileschi_Selfportrait_Martyr.jpg",
+"year": 1615
+},
+{
+"id": "wdQ729194",
+"voice": "m",
+"title": "Portrait of Sebastián de Morra",
+"by": "Diego Velázquez",
+"when": "1644",
+"at": "Prado, Madrid",
+"page": "https://commons.wikimedia.org/wiki/File:Diego_Velázquez_–_El_bufón_el_Primo_(Museo_del_Prado,_1644).jpg",
+"year": 1644
+},
+{
+"id": "wdQ4827756",
+"voice": "f",
+"title": "Avarice",
+"by": "Albrecht Durer",
+"when": "1507",
+"at": "Kunsthistorisches Museum, Vienna",
+"page": "https://commons.wikimedia.org/wiki/File:Albrecht_Dürer_004b.jpg",
+"year": 1507
+},
+{
+"id": "wdQ390713",
+"voice": "m",
+"title": "Buffoon with books, formerly known as portrait of \"el Primo\"",
+"by": "Diego Velázquez",
+"when": "1640",
+"at": "Prado, Madrid",
+"page": "https://commons.wikimedia.org/wiki/File:Velázquez_-_El_bufón_don_Diego_de_Acedo,_el_Primo_(Museo_del_Prado,_c._1644).jpg",
+"year": 1640
+},
+{
+"id": "wdQ19863257",
+"voice": "m",
+"title": "Portrait of Gregor Baci",
+"by": "http://www.wikidata.org/.well-known/genid/01c23b1c1e12bbe81addc43592d8442f",
+"when": "1550",
+"at": "Kunsthistorisches Museum, Vienna",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Gregor_Baci.jpg",
+"year": 1550
+},
+{
+"id": "wdQ945164b",
+"voice": "m",
+"title": "Portrait of Alof de Wignacourt and his Page",
+"by": "Caravaggio",
+"when": "1600",
+"at": "Louvre, Paris",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_d'Alof_de_Wignacourt_-_Le_Caravage_-_Musée_du_Louvre_Peintures_INV_57_;_MR_103.jpg",
+"year": 1600
+},
+{
+"id": "wdQ3937473",
+"voice": "m",
+"title": "Portrait of Bartolomeo Panciatichi",
+"by": "Bronzino",
+"when": "1540",
+"at": "Uffizi, Florence",
+"page": "https://commons.wikimedia.org/wiki/File:Painting_-_Portrait_of_Bartolomeo_Panciatichi_by_Bronzino.jpg",
+"year": 1540
+},
+{
+"id": "wdQ9162690",
+"voice": "m",
+"title": "Portrait of the Artist with the Yellow Christ",
+"by": "Paul Gauguin",
+"when": "1890",
+"at": "Musée d'Orsay",
+"page": "https://commons.wikimedia.org/wiki/File:Gauguin_-_Self-Portrait_with_the_Yellow_Christ_(1890-91).jpg",
+"year": 1890
+},
+{
+"id": "wdQ3013751",
+"voice": "m",
+"title": "Portrait of Guidobaldo da Montefeltro",
+"by": "Raphael",
+"when": "1506",
+"at": "Uffizi, Florence",
+"page": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_Guidobaldo_da_Montefeltro_-_WGA18653.jpg",
+"year": 1506
+},
+{
+"id": "wdQ2105277",
+"voice": "f",
+"title": "Marsilio Cassotti and His Bride Faustina",
+"by": "Lorenzo Lotto",
+"when": "1523",
+"at": "Prado, Madrid",
+"page": "https://commons.wikimedia.org/wiki/File:Micer_Marsilio_Cassotti_y_su_esposa_Faustina_(Lorenzo_Lotto).jpg",
+"year": 1523
+},
+{
+"id": "wdQ3713925",
+"voice": "f",
+"title": "Girl with a Fan",
+"by": "Pierre-Auguste Renoir",
+"when": "1885",
+"at": "Hermitage, Saint Petersburg",
+"page": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_035.jpg",
+"year": 1885
+},
+{
+"id": "wdQ945250",
+"voice": "m",
+"title": "Portrait of Francesco delle Opere",
+"by": "Pietro Perugino",
+"when": "1494",
+"at": "Uffizi, Florence",
+"page": "https://commons.wikimedia.org/wiki/File:Perugino_-_Ritratto_di_Francesco_delle_Opere_-_Google_Art_Project.jpg",
+"year": 1494
+},
+{
+"id": "wdQ3937591",
+"voice": "f",
+"title": "Portrait of Laura da Pola",
+"by": "Lorenzo Lotto",
+"when": "1543",
+"at": "Pinacoteca di Brera",
+"page": "https://commons.wikimedia.org/wiki/File:Lorenzo_Lotto_040.jpg",
+"year": 1543
+},
+{
+"id": "wdQ3937397",
+"voice": "m",
+"title": "Portrait of a Man",
+"by": "Antonello da Messina",
+"when": "1475",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Antonello_da_Messina_-_Portrait_of_a_Man_-_National_Gallery_London.jpg",
+"year": 1475
+},
+{
+"id": "wdQ3937735",
+"voice": "f",
+"title": "Portrait of a Venetian Woman",
+"by": "Albrecht Durer",
+"when": "1505",
+"at": "Kunsthistorisches Museum, Vienna",
+"page": "https://commons.wikimedia.org/wiki/File:Albrecht_Dürer_-_Brustbild_einer_jungen_Venezianerin_-_GG_6440_-_Kunsthistorisches_Museum.jpg",
+"year": 1505
+},
+{
+"id": "wdQ2909911",
+"voice": "m",
+"title": "Bonaparte, First Consul",
+"by": "Jean-Auguste-Dominique Ingres",
+"when": "1803",
+"at": "La Boverie, Liège",
+"page": "https://commons.wikimedia.org/wiki/File:(Montauban)_Napoléon_Bonaparte_en_1e_consul_-_Jean-Auguste-Dominique_Ingres.jpg",
+"year": 1803
+},
+{
+"id": "wdQ3937578",
+"voice": "m",
+"title": "Portrait of Jakob Muffel",
+"by": "Albrecht Durer",
+"when": "1526",
+"at": "Gemäldegalerie",
+"page": "https://commons.wikimedia.org/wiki/File:Albrecht_Dürer_-_Jakob_Muffel_-_Google_Art_Project.jpg",
+"year": 1526
+},
+{
+"id": "wdQ2130035",
+"voice": "m",
+"title": "Portrait of Johann Kleberger",
+"by": "Albrecht Durer",
+"when": "1526",
+"at": "Kunsthistorisches Museum, Vienna",
+"page": "https://commons.wikimedia.org/wiki/File:Albrecht_Dürer_081b.jpg",
+"year": 1526
+},
+{
+"id": "wdQ1061759",
+"voice": "m",
+"title": "Chandos portrait",
+"by": "John Taylor",
+"when": "1611",
+"at": "National Portrait Gallery",
+"page": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg",
+"year": 1611
+},
+{
+"id": "wdQ4290303",
+"voice": "f",
+"title": "The Princess from the Land of Porcelain",
+"by": "James McNeill Whistler",
+"when": "1864",
+"at": "Freer Gallery of Art",
+"page": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_La_Princesse_du_pays_de_la_porcelaine_-_brighter.jpg",
+"year": 1864
+},
+{
+"id": "wdQ2105277b",
+"voice": "f",
+"title": "Marsilio Cassotti and His Bride Faustina",
+"by": "Lorenzo Lotto",
+"when": "1523",
+"at": "Prado, Madrid",
+"page": "https://commons.wikimedia.org/wiki/File:Micer_Marsilio_Cassotti_y_su_esposa_Faustina_(Lorenzo_Lotto).jpg",
+"year": 1523
+},
+{
+"id": "wdQ3937431",
+"voice": "m",
+"title": "Portrait of Cardinal Ludovico Trevisan",
+"by": "Andrea Mantegna",
+"when": "1457",
+"at": "Gemäldegalerie",
+"page": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_-_Cardinal_Lodovico_Trevisano_-_Google_Art_Project.jpg",
+"year": 1457
+},
+{
+"id": "wdQ7232280",
+"voice": "f",
+"title": "Portrait of Isabella of Portugal",
+"by": "Titian",
+"when": "1548",
+"at": "Prado, Madrid",
+"page": "https://commons.wikimedia.org/wiki/File:Isabella_of_Portugal_by_Titian.jpg",
+"year": 1548
+},
+{
+"id": "wdQ3937719",
+"voice": "m",
+"title": "Portrait of a Young Man with a Lamp",
+"by": "Lorenzo Lotto",
+"when": "1508",
+"at": "Kunsthistorisches Museum, Vienna",
+"page": "https://commons.wikimedia.org/wiki/File:Lorenzo_Lotto,_Kunsthistorisches_Museum_Wien,_Gemäldegalerie_-_Bildnis_eines_Jünglings_vor_weißem_Vorhang_-_GG_214_-_Kunsthistorisches_Museum.jpg",
+"year": 1508
+},
+{
+"id": "wdQ3399378",
+"voice": "f",
+"title": "Portrait of Adèle Besson",
+"by": "Pierre-Auguste Renoir",
+"when": "1918",
+"at": "Musée des Beaux-Arts et d'Archéologie de Besançon",
+"page": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Adèle_Besson.jpg",
+"year": 1918
+},
+{
+"id": "wdQ17324371",
+"voice": "m",
+"title": "Portrait of Abraham de Potter",
+"by": "Carel Fabritius",
+"when": "1649",
+"at": "Rijksmuseum",
+"page": "https://commons.wikimedia.org/wiki/File:Carel_Fabritius_005.jpg",
+"year": 1649
+},
+{
+"id": "wdQ9285794b",
+"voice": "m",
+"title": "Polish Hamlet. Portrait of Aleksander Wielopolski",
+"by": "Jacek Malczewski",
+"when": "1903",
+"at": "National Museum in Warsaw",
+"page": "https://commons.wikimedia.org/wiki/File:Jacek_Malczewski,_Hamlet_Polski_-_Portret_Aleksandra_Wielopolskiego.jpg",
+"year": 1903
+},
+{
+"id": "wdQ605863",
+"voice": "m",
+"title": "Portrait of a gentleman in his studio",
+"by": "Lorenzo Lotto",
+"when": "1530",
+"at": "Gallerie dell'Accademia",
+"page": "https://commons.wikimedia.org/wiki/File:Accademia_-_Ritratto_di_giovane_gentiluomo_nel_suo_studio_-_Lorenzo_Lotto_cat.912.jpg",
+"year": 1530
+},
+{
+"id": "wdQ5561848",
+"voice": "m",
+"title": "The Tailor",
+"by": "Giovanni Battista Moroni",
+"when": "1567",
+"at": "National Gallery, London",
+"page": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Moroni_-_The_Tailor_('Il_Tagliapanni')_-_Google_Art_Project.jpg",
+"year": 1567
+},
+{
+"id": "wdQ11824907",
+"voice": "m",
+"title": "Portrait of Diego de Covarrubias y Leiva",
+"by": "El Greco",
+"when": "1600",
+"at": "El Greco Museum",
+"page": "https://commons.wikimedia.org/wiki/File:El_Greco_-_Portrait_of_Diego_de_Covarrubias_y_Leiva_-_Google_Art_Project.jpg",
+"year": 1600
+},
+{
+"id": "wdQ2944272",
+"voice": "f",
+"title": "La Tirana",
+"by": "Francisco Goya",
+"when": "1799",
+"at": "Royal Academy of Fine Arts of San Fernando",
+"page": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_-_La_Tirana_-_Google_Art_Project.jpg",
+"year": 1799
+},
+{
+"id": "wdQ738242",
+"voice": "m",
+"title": "Portrait of Jakob Fugger the Rich",
+"by": "Albrecht Durer",
+"when": "1520",
+"at": "Bavarian State Painting Collections",
+"page": "https://commons.wikimedia.org/wiki/File:Albrecht_Dürer_080.jpg",
+"year": 1520
+},
+{
+"id": "wdQ732821",
+"voice": "m",
+"title": "Portrait of Luca Pacioli",
+"by": "Jacopo de' Barbari",
+"when": "1497",
+"at": "Museo di Capodimonte",
+"page": "https://commons.wikimedia.org/wiki/File:Jacopo_de_Barbari_(attributed)_-_Portrait_of_Fra_Luca_Pacioli_-_edited.jpg",
+"year": 1497
+},
+{
+"id": "wdQ2842448",
+"voice": "m",
+"title": "Portrait of Dr. Francisco de Pisa",
+"by": "El Greco",
+"when": "1612",
+"at": "Kimbell Art Museum",
+"page": "https://commons.wikimedia.org/wiki/File:El_Greco_(Domenikos_Theotokopoulos)_-_Portrait_of_Dr._Francisco_de_Pisa_-_Google_Art_Project.jpg",
+"year": 1612
+},
+{
+"id": "wdQ469722b",
+"voice": "f",
+"title": "Severan Tondo",
+"by": "http://www.wikidata.org/.well-known/genid/947896e8c2ebd19938d3dd70b49fa10a",
+"when": "200",
+"at": "Antikensammlung Berlin",
+"page": "https://commons.wikimedia.org/wiki/File:Carole_Raddato_(13543792233).jpg",
+"year": 200
+},
+{
+"id": "wdQ3784753",
+"voice": "m",
+"title": "Cardinal Fernando Niño de Guevara",
+"by": "El Greco",
+"when": "1600",
+"at": "The Met, New York",
+"page": "https://commons.wikimedia.org/wiki/File:Cardinal_Fernando_Niño_de_Guevara_(1541–1609)_MET_DT854.jpg",
+"year": 1600
+},
+{
+"id": "wdQ3399492",
+"voice": "m",
+"title": "Portrait of Cardinal Bibbiena",
+"by": "Raphael",
+"when": "1516",
+"at": "Galleria Palatina",
+"page": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_(Urbino_1483_–_Roma_1520)_-_Ritratto_del_Cardinale_Bibbiena_-_158_-_Galleria_Palatina.jpg",
+"year": 1516
+},
+{
+"id": "wdQ4660495",
+"voice": "f",
+"title": "A Vision of Fiammetta",
+"by": "Dante Gabriel Rossetti",
+"when": "1878",
+"at": "",
+"page": "https://commons.wikimedia.org/wiki/File:A_Vision_of_Fiammetta_by_Dante_Gabriel_Rossetti.jpg",
+"year": 1878
+},
+{
+"id": "wdQ7142987",
+"voice": "m",
+"title": "Pasteur's portrait by Edelfelt",
+"by": "Albert Edelfelt",
+"when": "1885",
+"at": "Musée d'Orsay",
+"page": "https://commons.wikimedia.org/wiki/File:Portrait_de_Louis_Pasteur_Albert_Edelfelt.jpg",
+"year": 1885
+},
+{
+"id": "wdQ3399413",
+"voice": "m",
+"title": "Portrait of Baudouin de Lannoy",
+"by": "Jan van Eyck",
+"when": "1435",
+"at": "Gemäldegalerie",
+"page": "https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_(um_1390-1400_-_1441)_-_Baudouin_de_Lannoy_-_525G_-_Gemäldegalerie.jpg",
+"year": 1435
+},
+{
+"id": "wdQ4252531",
+"voice": "m",
+"title": "Portrait of Cardinal Pietro Bembo",
+"by": "Titian",
+"when": "1539",
+"at": "National Gallery of Art, Washington",
+"page": "https://commons.wikimedia.org/wiki/File:Titian_–_Cardinal_Pietro_Bembo_–_Google_Art_Project.jpg",
+"year": 1539
+},
+{
+"id": "wdQ9364415",
+"voice": "m",
+"title": "Scholar at his desk",
+"by": "Rembrandt",
+"when": "1641",
+"at": "National Museum in Warsaw",
+"page": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_158.jpg",
+"year": 1641
+},
+{
+"id": "wdQ3937498",
+"voice": "m",
+"title": "Claude Monet",
+"by": "Pierre-Auguste Renoir",
+"when": "1875",
+"at": "Musée d'Orsay",
+"page": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Claude_Monet.jpg",
+"year": 1875
+},
+{
+"id": "met817504",
+"voice": "c",
+"title": "Portrait of a Boy",
+"by": "Louis Léopold Boilly",
+"when": "ca. 1805",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/817504",
+"year": 1810
+},
+{
+"id": "met436928b",
+"voice": "f",
+"title": "Girls at a Window",
+"by": "Raimundo de Madrazo y Garreta",
+"when": "ca. 1875",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436928",
+"year": 1875
+},
+{
+"id": "met547857",
+"voice": "m",
+"title": "Portrait of a man with a mole on his nose",
+"by": "",
+"when": "130–150 CE",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/547857",
+"year": 150
+},
+{
+"id": "met435642b",
+"voice": "f",
+"title": "Madonna and Child with Saints",
+"by": "Giovanni Bellini",
+"when": "ca. 1505–10",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435642",
+"year": 1515
+},
+{
+"id": "met547861",
+"voice": "f",
+"title": "Portrait of a young woman with a gilded wreath",
+"by": "",
+"when": "120–140 CE",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/547861",
+"year": 140
+},
+{
+"id": "met436215",
+"voice": "f",
+"title": "Madame Sophie de France (1734–1782)",
+"by": "François Hubert Drouais",
+"when": "1762",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436215",
+"year": 1762
+},
+{
+"id": "met547859",
+"voice": "m",
+"title": "Portrait of an elderly lady with a gold wreath",
+"by": "",
+"when": "100–125 CE",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/547859",
+"year": 125
+},
+{
+"id": "met853449",
+"voice": "f",
+"title": "Portrait of Sor Juana de Nuestra Señora de Guadalupe",
+"by": "Domingo Ortiz",
+"when": "1797",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/853449",
+"year": 1797
+},
+{
+"id": "met48939",
+"voice": "m",
+"title": "Portrait of a Gentleman",
+"by": "Unidentified artist",
+"when": "16th or 17th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/48939",
+"year": 1699
+},
+{
+"id": "cma145925",
+"voice": "f",
+"title": "Funerary Portrait of a Young Girl",
+"by": "Egypt, Roman Empire, late Tiberian",
+"when": "c. 25–37 CE",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1971.137",
+"year": 37
+},
+{
+"id": "met436667",
+"voice": "f",
+"title": "Portrait of a Young Woman",
+"by": "Hans Holbein the Younger",
+"when": "ca. 1540–45",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436667",
+"year": 1545
+},
+{
+"id": "met547768",
+"voice": "m",
+"title": "Portrait of a Youth with a Surgical Cut in one Eye",
+"by": "",
+"when": "190–210 CE",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/547768",
+"year": 210
+},
+{
+"id": "nga993b",
+"voice": "f",
+"title": "The Red Cross Knight",
+"by": "John Singleton Copley",
+"when": "1793",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/993",
+"year": 1793
+},
+{
+"id": "met436819",
+"voice": "f",
+"title": "Mäda Primavesi (1903–2000)",
+"by": "Gustav Klimt",
+"when": "1912–13",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436819",
+"year": 1913
+},
+{
+"id": "cma374816",
+"voice": "m",
+"title": "Portrait of a Government Official",
+"by": "Chae Yongshin",
+"when": "1921",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/2020.259",
+"year": 1921
+},
+{
+"id": "nga89",
+"voice": "m",
+"title": "Portrait of a Young Man",
+"by": "Follower of Diego Velázquez",
+"when": "c. 1650",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/89",
+"year": 1650
+},
+{
+"id": "nga87",
+"voice": "m",
+"title": "Pope Innocent X",
+"by": "Circle of Diego Velázquez",
+"when": "c. 1650",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/87",
+"year": 1650
+},
+{
+"id": "met906167",
+"voice": "f",
+"title": "Portrait of a Mughal Woman",
+"by": "Francesco Renaldi",
+"when": "1787",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/906167",
+"year": 1787
+},
+{
+"id": "met547951",
+"voice": "c",
+"title": "Portrait of the Boy Eutyches",
+"by": "",
+"when": "100–150 CE",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/547951",
+"year": 150
+},
+{
+"id": "cma145924",
+"voice": "f",
+"title": "Funerary Portrait of a Woman",
+"by": "Egypt, Roman Empire, Antonine",
+"when": "c. 138–92 CE",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1971.136",
+"year": 192
+},
+{
+"id": "met547860",
+"voice": "f",
+"title": "Portrait of a young woman in red",
+"by": "",
+"when": "90–120 CE",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/547860",
+"year": 120
+},
+{
+"id": "met547858",
+"voice": "m",
+"title": "Portrait of a thin-faced man",
+"by": "",
+"when": "140–170 CE",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/547858",
+"year": 170
+},
+{
+"id": "met53528",
+"voice": "f",
+"title": "Portrait of Yongzheng Empress (1723–1735)",
+"by": "Unidentified artist",
+"when": "19th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/53528",
+"year": 1899
+},
+{
+"id": "met436664",
+"voice": "f",
+"title": "Lady Guildford (Mary Wotton, 1499–1558)",
+"by": "Hans Holbein the Younger",
+"when": "1527",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436664",
+"year": 1527
+},
+{
+"id": "cma144689",
+"voice": "m",
+"title": "Portraits of the Qianlong Emperor and His Twelve Consorts",
+"by": "Giuseppe Castiglione",
+"when": "1736–70s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1969.31",
+"year": 1779
+},
+{
+"id": "met547856",
+"voice": "m",
+"title": "Portrait of a thin-faced, bearded man",
+"by": "",
+"when": "160–180 CE",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/547856",
+"year": 180
+},
+{
+"id": "cma155822",
+"voice": "m",
+"title": "Nathaniel Olds",
+"by": "Jeptha Homer Wade",
+"when": "1837",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1991.134.2",
+"year": 1837
+},
+{
+"id": "met489102",
+"voice": "f",
+"title": "Girl in a Sailor's Blouse",
+"by": "Amedeo Modigliani",
+"when": "1918",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/489102",
+"year": 1918
+},
+{
+"id": "met835145",
+"voice": "m",
+"title": "A Young Prince",
+"by": "",
+"when": "ca. 1820",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/835145",
+"year": 1845
+},
+{
+"id": "met51780",
+"voice": "f",
+"title": "Portrait of a Lady",
+"by": "Jiang Jun",
+"when": "19th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/51780",
+"year": 1899
+},
+{
+"id": "cma160858",
+"voice": "m",
+"title": "Portraits of Cho Hyun-myeong and Cho Jae-ho",
+"by": "Korea, Joseon dynasty (1392–1910)",
+"when": "early 1800s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1999.15",
+"year": 1840
+},
+{
+"id": "met51783",
+"voice": "m",
+"title": "Portrait of a Man",
+"by": "Jiang Yun",
+"when": "19th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/51783",
+"year": 1899
+},
+{
+"id": "met437207",
+"voice": "f",
+"title": "Portrait of a Woman",
+"by": "Netherlandish Painter",
+"when": "1550",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437207",
+"year": 1550
+},
+{
+"id": "met828497",
+"voice": "m",
+"title": "An Old Man with a Dog",
+"by": "Giacomo Ceruti",
+"when": "1740s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/828497",
+"year": 1749
+},
+{
+"id": "nga95",
+"voice": "f",
+"title": "Señora Sabasa Garcia",
+"by": "Francisco Goya",
+"when": "c. 1806/1811",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/95",
+"year": 1811
+},
+{
+"id": "met441371",
+"voice": "m",
+"title": "Study of a Man, Bust-Length, in Moorish Costume",
+"by": "William James Müller",
+"when": "ca. 1841–45",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/441371",
+"year": 1845
+},
+{
+"id": "met437465",
+"voice": "f",
+"title": "Portrait of a Man",
+"by": "Hyacinthe Rigaud",
+"when": "1693",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437465",
+"year": 1693
+},
+{
+"id": "met438032",
+"voice": "m",
+"title": "Study for \"Portrait of an Indian\"",
+"by": "Anne Louis Girodet-Trioson",
+"when": "ca. 1807",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/438032",
+"year": 1812
+},
+{
+"id": "met740620",
+"voice": "m",
+"title": "A Portrait of a Statesman",
+"by": "Yahya Ghaffari",
+"when": "dated 1294 AH/1877 CE",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/740620",
+"year": 1878
+},
+{
+"id": "met53530",
+"voice": "f",
+"title": "Portrait of Qianlong Emperor's Eldest Daughter Feng Cheng",
+"by": "Unidentified artist",
+"when": "1911",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/53530",
+"year": 1911
+},
+{
+"id": "met854220",
+"voice": "m",
+"title": "Portrait of a man in court robes with fur surcoat",
+"by": "Unidentified artist",
+"when": "late 18th–early 19th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/854220",
+"year": 1833
+},
+{
+"id": "met437033",
+"voice": "f",
+"title": "Virgin and Child",
+"by": "Follower of Rogier van der Weyden",
+"when": "ca. 1480–90",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437033",
+"year": 1490
+},
+{
+"id": "met437390",
+"voice": "f",
+"title": "Portrait of a Woman",
+"by": "Rembrandt",
+"when": "1633",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437390",
+"year": 1633
+},
+{
+"id": "met485551",
+"voice": "m",
+"title": "Self-Portrait",
+"by": "Umberto Boccioni",
+"when": "1905",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/485551",
+"year": 1905
+},
+{
+"id": "met53533",
+"voice": "f",
+"title": "Portrait of a Qianlong Empress",
+"by": "Unidentified artist",
+"when": "19th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/53533",
+"year": 1899
+},
+{
+"id": "met437488",
+"voice": "m",
+"title": "Portrait of a Man in a Chaperon",
+"by": "Netherlandish Painter",
+"when": "1450",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437488",
+"year": 1450
+},
+{
+"id": "met232209",
+"voice": "f",
+"title": "The Virgin of Sorrows",
+"by": "Spanish Colonial",
+"when": "18th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/232209",
+"year": 1799
+},
+{
+"id": "met769297",
+"voice": "m",
+"title": "Pope Clement X (1590–1676)",
+"by": "Giovanni Battista Gaulli",
+"when": "ca. 1670–71",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/769297",
+"year": 1671
+},
+{
+"id": "nga99",
+"voice": "f",
+"title": "Mrs. Richard Brinsley Sheridan",
+"by": "Thomas Gainsborough",
+"when": "1785-1787",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/99",
+"year": 1787
+},
+{
+"id": "met78157",
+"voice": "m",
+"title": "Portrait of Keinan Eibun",
+"by": "Japan",
+"when": "1449",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/78157",
+"year": 1449
+},
+{
+"id": "met856295",
+"voice": "m",
+"title": "Bust-Length Study of a Man",
+"by": "François-Auguste Biard",
+"when": "1848",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/856295",
+"year": 1848
+},
+{
+"id": "met436661",
+"voice": "m",
+"title": "William Roper (1493/94–1578)",
+"by": "Hans Holbein the Younger",
+"when": "1535–36",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436661",
+"year": 1536
+},
+{
+"id": "cma149943",
+"voice": "m",
+"title": "Portrait of Ōzora Buzaemon",
+"by": "Watanabe Kazan",
+"when": "1827",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1980.177",
+"year": 1827
+},
+{
+"id": "met436649",
+"voice": "m",
+"title": "Portrait of a Young Man, Probably Robert Devereux (1566–1601), Second Earl of Essex",
+"by": "Nicholas Hilliard",
+"when": "1588",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436649",
+"year": 1588
+},
+{
+"id": "cma170786",
+"voice": "m",
+"title": "A Mughal Prince, Perhaps Danyal, Holding a Sprig of Flowers",
+"by": "Mughal India, court of Akbar (reigned 1556–1605)",
+"when": "c. 1580–90",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/2013.293",
+"year": 1595
+},
+{
+"id": "met51823",
+"voice": "m",
+"title": "Collection of Paintings showing Military Officials",
+"by": "Unidentified artist",
+"when": "1911",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/51823",
+"year": 1911
+},
+{
+"id": "cma124011",
+"voice": "m",
+"title": "Babar(?)",
+"by": "India, Mughal, 18th century",
+"when": "1700s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1944.497",
+"year": 1799
+},
+{
+"id": "cma535124",
+"voice": "m",
+"title": "Diptych with Twelve Apostles & St. Paul",
+"by": "Workshop or Circle of Wäldä Maryam",
+"when": "c. 1700",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/2023.4",
+"year": 1725
+},
+{
+"id": "cma152444",
+"voice": "f",
+"title": "A Beauty",
+"by": "Gion Seitoku",
+"when": "early 1800s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1985.271",
+"year": 1830
+},
+{
+"id": "met437264",
+"voice": "m",
+"title": "Sir Joshua Reynolds (1723–1792)",
+"by": "Thomas Peat",
+"when": "1792",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437264",
+"year": 1792
+},
+{
+"id": "met655744",
+"voice": "m",
+"title": "William Edward Dighton (1822–1853) in Middle Eastern Dress",
+"by": "Frederick Goodall",
+"when": "ca. 1852–53",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/655744",
+"year": 1857
+},
+{
+"id": "met436802",
+"voice": "m",
+"title": "Saints Michael and Francis",
+"by": "Juan de Flandes",
+"when": "ca. 1505–9",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436802",
+"year": 1509
+},
+{
+"id": "met459123",
+"voice": "c",
+"title": "Madame Roulin and Her Baby",
+"by": "Vincent van Gogh",
+"when": "1888",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/459123",
+"year": 1888
+},
+{
+"id": "cma148671",
+"voice": "m",
+"title": "Zhongli Quan Crossing the Ocean",
+"by": "Zhao Qi",
+"when": "1368–1644",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1976.13",
+"year": 1644
+},
+{
+"id": "cma153618",
+"voice": "m",
+"title": "Portraits of Two Lineage Masters of the Kagyu Order: Phagmo Drupa (1110–1170) and Tashipel (1142–1210)",
+"by": "Central Tibet",
+"when": "c. 1236–1310",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1987.146",
+"year": 1310
+},
+{
+"id": "met435581",
+"voice": "m",
+"title": "Portrait of a Young Man",
+"by": "Antonello da Messina",
+"when": "ca. 1470",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435581",
+"year": 1475
+},
+{
+"id": "met927417",
+"voice": "m",
+"title": "Untitled (Portrait of a Young Blonde Woman)",
+"by": "Erzsébet Korb",
+"when": "ca. 1921",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/927417",
+"year": 1926
+},
+{
+"id": "cma152455",
+"voice": "f",
+"title": "Figure of a Woman",
+"by": "Hakuin Ekaku",
+"when": "early to mid-1700s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1985.281",
+"year": 1768
+},
+{
+"id": "met437412",
+"voice": "f",
+"title": "Old Woman Cutting Her Nails",
+"by": "Rembrandt",
+"when": "ca. 1655–60",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437412",
+"year": 1660
+},
+{
+"id": "met457781",
+"voice": "f",
+"title": "Lady in Elizabethan Costume",
+"by": "",
+"when": "late 17th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/457781",
+"year": 1699
+},
+{
+"id": "met767842",
+"voice": "f",
+"title": "Prince Holding a Falcon",
+"by": "",
+"when": "ca 1820",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/767842",
+"year": 1845
+},
+{
+"id": "met51702",
+"voice": "m",
+"title": "Three Bust Portraits of Tang and Song Officials",
+"by": "Unidentified artist",
+"when": "1911",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/51702",
+"year": 1911
+},
+{
+"id": "cma161268",
+"voice": "m",
+"title": "Portrait of an Official",
+"by": "Korea, Joseon dynasty (1392–1910)",
+"when": "early 1800s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1999.45",
+"year": 1840
+},
+{
+"id": "cma162495",
+"voice": "m",
+"title": "English Babu (Native Indian Clerk) Holding a Hookah",
+"by": "Eastern India, Bengal, Kolkata, Kalighat",
+"when": "c. 1890",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/2003.145",
+"year": 1905
+},
+{
+"id": "met436990",
+"voice": "m",
+"title": "The Martyrdom of Saint Lawrence; (reverse) Giving Drink to the Thirsty",
+"by": "Master of the Acts of Mercy",
+"when": "1470",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436990",
+"year": 1470
+},
+{
+"id": "cma151939",
+"voice": "m",
+"title": "Man Seated in a European Chair Smoking a Margila Pipe, from a Kalighat album",
+"by": "Eastern India, Bengal, Kolkata, Kalighat",
+"when": "c. 1880",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1984.221",
+"year": 1885
+},
+{
+"id": "cma151007",
+"voice": "m",
+"title": "Portrait Study of Seigen",
+"by": "Japan, Kamakura period (1185–1333)",
+"when": "1300s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1982.55",
+"year": 1399
+},
+{
+"id": "met438434c",
+"voice": "f",
+"title": "The Virgin Adoring the Host",
+"by": "Jean Auguste Dominique Ingres",
+"when": "1852",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/438434",
+"year": 1852
+},
+{
+"id": "met435913",
+"voice": "m",
+"title": "Henry III (1551–1589), King of France",
+"by": "François Clouet",
+"when": "1599",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435913",
+"year": 1599
+},
+{
+"id": "cma144224",
+"voice": "f",
+"title": "Jewel Portrait of a Young Girl",
+"by": "India, Mughal, 17th century",
+"when": "c. 1660",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1968.71",
+"year": 1665
+},
+{
+"id": "met488927",
+"voice": "f",
+"title": "The Italian Woman",
+"by": "Amedeo Modigliani",
+"when": "ca. 1918–19",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/488927",
+"year": 1923
+},
+{
+"id": "met45238",
+"voice": "m",
+"title": "Portrait of Jion Daishi (Guiji)",
+"by": "Japan",
+"when": "14th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/45238",
+"year": 1333
+},
+{
+"id": "cma162425b",
+"voice": "f",
+"title": "Vaishnava Devotee with Two Women",
+"by": "Eastern India, Bengal, Kolkata, Kalighat",
+"when": "c. 1890",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/2003.101",
+"year": 1905
+},
+{
+"id": "met459088",
+"voice": "m",
+"title": "Saint Jerome as Scholar",
+"by": "El Greco",
+"when": "ca. 1610",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/459088",
+"year": 1614
+},
+{
+"id": "met45379",
+"voice": "m",
+"title": "Sketch for the Portrait of Tachihara Suiken",
+"by": "Watanabe Kazan",
+"when": "ca. 1823",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/45379",
+"year": 1833
+},
+{
+"id": "met656430",
+"voice": "m",
+"title": "Portrait of Yun Dongseom (1710–1795)",
+"by": "Unidentified artist",
+"when": "ca. 1790–1805",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/656430",
+"year": 1815
+},
+{
+"id": "met51704",
+"voice": "m",
+"title": "Portrait of a Member and Record of the Wang Family",
+"by": "Unidentified artist",
+"when": "1644",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/51704",
+"year": 1644
+},
+{
+"id": "met36193",
+"voice": "f",
+"title": "An Immortal Lady",
+"by": "Huang Shanshou",
+"when": "dated 1882",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/36193",
+"year": 1882
+},
+{
+"id": "nga994",
+"voice": "c",
+"title": "Soap Bubbles",
+"by": "Jean Siméon Chardin",
+"when": "probably 1733/1734",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/994",
+"year": 1734
+},
+{
+"id": "nga46470",
+"voice": "f",
+"title": "The Assumption of the Virgin",
+"by": "Nicolas Poussin",
+"when": "c. 1630/1632",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46470",
+"year": 1632
+},
+{
+"id": "nga61396",
+"voice": "m",
+"title": "The Corinthian Maid",
+"by": "Joseph Wright",
+"when": "1782-1784",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/61396",
+"year": 1784
+},
+{
+"id": "nga80803",
+"voice": "f",
+"title": "Silvio with the Wounded Dorinda",
+"by": "Louis Vallée",
+"when": "165(1)?",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/80803",
+"year": 1651
+},
+{
+"id": "met436244c",
+"voice": "c",
+"title": "Virgin and Child with Saint Anne",
+"by": "Albrecht Dürer",
+"when": "probably 1519",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436244",
+"year": 1519
+},
+{
+"id": "nga168756",
+"voice": "m",
+"title": "A Chief of Abyssinia",
+"by": "Henri Regnault",
+"when": "c. 1870",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/168756",
+"year": 1870
+},
+{
+"id": "met12602b",
+"voice": "c",
+"title": "Mrs. Francis Brinley and Her Son Francis",
+"by": "John Smibert",
+"when": "1729",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/12602",
+"year": 1729
+},
+{
+"id": "nga26",
+"voice": "f",
+"title": "The Alba Madonna",
+"by": "Raphael",
+"when": "c. 1510",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/26",
+"year": 1510
+},
+{
+"id": "nga46122c",
+"voice": "c",
+"title": "The Nativity",
+"by": "Juan de Flandes",
+"when": "c. 1508/1519",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46122",
+"year": 1519
+},
+{
+"id": "nga66433",
+"voice": "m",
+"title": "Claude Monet",
+"by": "Auguste Renoir",
+"when": "1872",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/66433",
+"year": 1872
+},
+{
+"id": "nga33757",
+"voice": "f",
+"title": "The Madonna of the Stars",
+"by": "Jacopo Tintoretto and Workshop ",
+"when": "c. 1575/1585",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/33757",
+"year": 1585
+},
+{
+"id": "nga111718b",
+"voice": "f",
+"title": "The Rebuke of Adam and Eve",
+"by": "Domenichino",
+"when": "1626",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/111718",
+"year": 1626
+},
+{
+"id": "met11274b",
+"voice": "c",
+"title": "Mrs. Jacob Hurd and Child",
+"by": "William Johnston",
+"when": "ca. 1762",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/11274",
+"year": 1762
+},
+{
+"id": "cma110566",
+"voice": "f",
+"title": "Allegorical Figure",
+"by": "Bernardo Strozzi",
+"when": "c. 1636",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1929.133",
+"year": 1641
+},
+{
+"id": "nga46060b",
+"voice": "m",
+"title": "Bacchus and Ariadne",
+"by": "Giovanni Battista Tiepolo",
+"when": "c. 1743/1745",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46060",
+"year": 1745
+},
+{
+"id": "met436685c",
+"voice": "c",
+"title": "Mrs. John Garden (Ann Garden, 1769–1842) and Her Children, John (1796–1854) and Ann Margaret (born 1793)",
+"by": "John Hoppner",
+"when": "1796 or 1797",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436685",
+"year": 1797
+},
+{
+"id": "cma140333",
+"voice": "c",
+"title": "Marguerite-Juliette Pierret",
+"by": "Eugène Delacroix",
+"when": "c. 1827",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1964.284",
+"year": 1832
+},
+{
+"id": "nga41675b",
+"voice": "c",
+"title": "Madonna and Child with Saint John the Baptist, Saint Peter, and Two Angels",
+"by": "Tuscan 13th Century",
+"when": "c. 1290",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41675",
+"year": 1290
+},
+{
+"id": "cma150086",
+"voice": "c",
+"title": "Portrait of a Young Man",
+"by": "France",
+"when": "not dated",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1980.290",
+"year": 1900
+},
+{
+"id": "nga32679",
+"voice": "c",
+"title": "Allegory of Painting",
+"by": "François Boucher",
+"when": "1765",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/32679",
+"year": 1765
+},
+{
+"id": "met436004",
+"voice": "f",
+"title": "The Woman in the Waves",
+"by": "Gustave Courbet",
+"when": "1868",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436004",
+"year": 1868
+},
+{
+"id": "met435765b",
+"voice": "c",
+"title": "Virgin and Child",
+"by": "Dieric Bouts",
+"when": "1475–99",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435765",
+"year": 1499
+},
+{
+"id": "met10837c",
+"voice": "c",
+"title": "The Alling Children",
+"by": "Oliver Tarbell Eddy",
+"when": "ca. 1839",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/10837",
+"year": 1839
+},
+{
+"id": "met436153",
+"voice": "f",
+"title": "Portrait of a Young Woman",
+"by": "Edgar Degas",
+"when": "ca. 1885",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436153",
+"year": 1890
+},
+{
+"id": "met436582",
+"voice": "f",
+"title": "Head of a Young Woman",
+"by": "Jean-Baptiste Greuze",
+"when": "possibly 1780s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436582",
+"year": 1789
+},
+{
+"id": "cma97149b",
+"voice": "c",
+"title": "Madonna and Child",
+"by": "Francesco Botticini",
+"when": "c. 1475–80",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1916.788",
+"year": 1480
+},
+{
+"id": "met436198",
+"voice": "f",
+"title": "Saint Cecilia",
+"by": "Abraham van Diepenbeeck",
+"when": "1675",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436198",
+"year": 1675
+},
+{
+"id": "met458994b",
+"voice": "c",
+"title": "Madonna and Child",
+"by": "Benvenuto di Giovanni",
+"when": "ca. 1475–85",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/458994",
+"year": 1490
+},
+{
+"id": "nga42393",
+"voice": "f",
+"title": "Madonna and Child",
+"by": "Lucas Cranach the Elder",
+"when": "probably c. 1535 or after",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/42393",
+"year": 1535
+},
+{
+"id": "nga32579b",
+"voice": "c",
+"title": "Soap Bubbles",
+"by": "Charles Amédée Philippe Van Loo",
+"when": "1764",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/32579",
+"year": 1764
+},
+{
+"id": "met437452c",
+"voice": "c",
+"title": "Lady Smith (Charlotte Delaval) and Her Children (George Henry, Louisa, and Charlotte)",
+"by": "Sir Joshua Reynolds",
+"when": "1787",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437452",
+"year": 1787
+},
+{
+"id": "nga46153",
+"voice": "m",
+"title": "Portrait of an Ecclesiastic",
+"by": "French 15th Century",
+"when": "c. 1480",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46153",
+"year": 1480
+},
+{
+"id": "met436643b",
+"voice": "m",
+"title": "The Calling of Saint Matthew",
+"by": "Jan Sanders van Hemessen",
+"when": "early 17th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436643",
+"year": 1639
+},
+{
+"id": "nga46682",
+"voice": "f",
+"title": "Odalisque",
+"by": "Auguste Renoir",
+"when": "1870",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46682",
+"year": 1870
+},
+{
+"id": "cma108806",
+"voice": "f",
+"title": "The Apple Gatherers",
+"by": "Karl Anderson",
+"when": "1912",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1926.485",
+"year": 1912
+},
+{
+"id": "nga61352",
+"voice": "c",
+"title": "Little Girl in White (Queenie Burnett)",
+"by": "George Bellows",
+"when": "1907",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/61352",
+"year": 1907
+},
+{
+"id": "met816514b",
+"voice": "c",
+"title": "Madonna and Child with the Infant Saint John the Baptist",
+"by": "Orsola Maddalena Caccia",
+"when": "ca. 1645",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/816514",
+"year": 1650
+},
+{
+"id": "nga43433b",
+"voice": "c",
+"title": "The Herbert Children",
+"by": "Lambert Sachs",
+"when": "1857",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/43433",
+"year": 1857
+},
+{
+"id": "cma136610",
+"voice": "m",
+"title": "Portrait of William Leete Stone",
+"by": "William Page",
+"when": "1839",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1961.171",
+"year": 1839
+},
+{
+"id": "nga52213",
+"voice": "c",
+"title": "Child with Blond Hair",
+"by": "Auguste Renoir",
+"when": "1895/1900",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/52213",
+"year": 1900
+},
+{
+"id": "nga259b",
+"voice": "c",
+"title": "Madonna and Child",
+"by": "Bartolomeo Vivarini",
+"when": "c. 1475",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/259",
+"year": 1475
+},
+{
+"id": "nga13b",
+"voice": "c",
+"title": "Madonna and Child with Donor",
+"by": "Lippo Memmi",
+"when": "1325/1330",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/13",
+"year": 1330
+},
+{
+"id": "nga41593",
+"voice": "c",
+"title": "Ranuccio Farnese",
+"by": "Titian",
+"when": "1541-1542",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41593",
+"year": 1542
+},
+{
+"id": "nga52204b",
+"voice": "c",
+"title": "Madame Monet and Her Son",
+"by": "Auguste Renoir",
+"when": "1874",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/52204",
+"year": 1874
+},
+{
+"id": "met436333",
+"voice": "c",
+"title": "Federico Gonzaga (1500–1540)",
+"by": "Francesco Francia",
+"when": "1510",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436333",
+"year": 1510
+},
+{
+"id": "cma143138b",
+"voice": "f",
+"title": "Rest on the Flight into Egypt",
+"by": "Guercino",
+"when": "1624",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1967.123",
+"year": 1624
+},
+{
+"id": "nga131994b",
+"voice": "c",
+"title": "Self-Portrait before a Painting of \"Amor Fedele\"",
+"by": "Giovanni Francesco Barbieri, called Guercino",
+"when": "1655",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/131994",
+"year": 1655
+},
+{
+"id": "met439337",
+"voice": "m",
+"title": "Portrait of a \"Mamelouk\"",
+"by": "Horace Vernet",
+"when": "1810",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/439337",
+"year": 1810
+},
+{
+"id": "nga46575",
+"voice": "m",
+"title": "The Artist's Son, Paul",
+"by": "Paul Cezanne",
+"when": "1886-1887",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46575",
+"year": 1887
+},
+{
+"id": "met10827",
+"voice": "m",
+"title": "The Thinker: Portrait of Louis N. Kenton",
+"by": "Thomas Eakins",
+"when": "1900",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/10827",
+"year": 1900
+},
+{
+"id": "cma117843",
+"voice": "c",
+"title": "Boy in a Blue Coat",
+"by": "George Bellows",
+"when": "1915",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1938.45",
+"year": 1915
+},
+{
+"id": "met436821",
+"voice": "c",
+"title": "Girl Building a House of Cards",
+"by": "Thomas Frye",
+"when": "mid-18th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436821",
+"year": 1762
+},
+{
+"id": "cma144966b",
+"voice": "f",
+"title": "Virgin and Child with the Young Saint John the Baptist",
+"by": "Sandro Botticelli",
+"when": "c. 1490",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1970.160",
+"year": 1495
+},
+{
+"id": "nga12200",
+"voice": "f",
+"title": "The Bath of Venus",
+"by": "François Boucher",
+"when": "1751",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/12200",
+"year": 1751
+},
+{
+"id": "nga46117",
+"voice": "m",
+"title": "Portrait of a Young Man",
+"by": "French 18th Century",
+"when": "possibly c. 1770",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46117",
+"year": 1770
+},
+{
+"id": "met436934",
+"voice": "c",
+"title": "Young Woman Peeling Apples",
+"by": "Nicolaes Maes",
+"when": "ca. 1655",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436934",
+"year": 1660
+},
+{
+"id": "nga52444c",
+"voice": "c",
+"title": "Family Group",
+"by": "William Glackens",
+"when": "1910/1911",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/52444",
+"year": 1911
+},
+{
+"id": "met437640",
+"voice": "m",
+"title": "Baron Alexander von Humboldt (1769–1859)",
+"by": "Julius Schrader",
+"when": "1859",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437640",
+"year": 1859
+},
+{
+"id": "nga195829",
+"voice": "c",
+"title": "Indian Girl in White Blanket",
+"by": "Robert Henri",
+"when": "1917",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/195829",
+"year": 1917
+},
+{
+"id": "met459134",
+"voice": "f",
+"title": "Madonna and Child",
+"by": "Lippo Memmi",
+"when": "ca. 1340",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/459134",
+"year": 1343
+},
+{
+"id": "met437831",
+"voice": "m",
+"title": "Jean Marc Nattier (1685–1766)",
+"by": "Louis Tocqué",
+"when": "ca. 1740",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437831",
+"year": 1745
+},
+{
+"id": "nga52959",
+"voice": "c",
+"title": "Boy with a Basket of Fruit",
+"by": "American 18th Century",
+"when": "c. 1790",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/52959",
+"year": 1790
+},
+{
+"id": "met459129b",
+"voice": "c",
+"title": "Madonna and Child",
+"by": "Ugolino da Siena",
+"when": "late 1310s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/459129",
+"year": 1325
+},
+{
+"id": "nga225441",
+"voice": "c",
+"title": "Moses ter Borch Holding a Kolf Stick",
+"by": "Attributed to Gesina ter Borch and Gerard ter Borch the Younger",
+"when": "c. 1655",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/225441",
+"year": 1655
+},
+{
+"id": "nga46147",
+"voice": "f",
+"title": "Saint Lucy and a Donor",
+"by": "Veronese Workshop",
+"when": "c. 1585/1595",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46147",
+"year": 1597
+},
+{
+"id": "nga228356",
+"voice": "m",
+"title": "Pierre Louis Alexandre",
+"by": "Karin Bergöö Larsson",
+"when": "1879 - 1880",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/228356",
+"year": 1880
+},
+{
+"id": "met747607",
+"voice": "f",
+"title": "Woman Playing a Guitar",
+"by": "Simon Vouet",
+"when": "ca. 1618",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/747607",
+"year": 1623
+},
+{
+"id": "met435864",
+"voice": "f",
+"title": "A Woman with a Dog",
+"by": "Giacomo Ceruti",
+"when": "1740s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435864",
+"year": 1749
+},
+{
+"id": "nga41695b",
+"voice": "c",
+"title": "Alessandro Alberti with a Page",
+"by": "North Italian 16th Century",
+"when": "possibly 1544/1545",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41695",
+"year": 1545
+},
+{
+"id": "cma103366",
+"voice": "f",
+"title": "Elizabeth Beltzhoover Mason",
+"by": "Gilbert Stuart",
+"when": "c. 1803–5",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1921.428",
+"year": 1810
+},
+{
+"id": "nga41651b",
+"voice": "c",
+"title": "Queen Henrietta Maria with Sir Jeffrey Hudson",
+"by": "Sir Anthony van Dyck",
+"when": "1633",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41651",
+"year": 1633
+},
+{
+"id": "cma117030",
+"voice": "m",
+"title": "Self-Portrait",
+"by": "Joseph Paelinck",
+"when": "c. 1812",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1937.575",
+"year": 1817
+},
+{
+"id": "met436539b",
+"voice": "c",
+"title": "Anna van Bergen (1492–1541) and Her Son Hendrik (born 1519) as the Virgin and Child",
+"by": "Jan Gossart",
+"when": "1527",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436539",
+"year": 1527
+},
+{
+"id": "met19376",
+"voice": "c",
+"title": "Portrait of a Boy",
+"by": "American",
+"when": "1840s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/19376",
+"year": 1849
+},
+{
+"id": "met436262",
+"voice": "f",
+"title": "Virgin and Child with Saint Catherine of Alexandria",
+"by": "Anthony van Dyck",
+"when": "ca. 1630",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436262",
+"year": 1635
+},
+{
+"id": "met13051",
+"voice": "f",
+"title": "Mrs. Marinus Willett and Her Son Marinus, Jr.",
+"by": "John Vanderlyn",
+"when": "ca. 1802",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/13051",
+"year": 1802
+},
+{
+"id": "nga41694",
+"voice": "m",
+"title": "A Procurator of Saint Mark's",
+"by": "Jacopo Tintoretto",
+"when": "c. 1575/1585",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41694",
+"year": 1580
+},
+{
+"id": "cma149290",
+"voice": "m",
+"title": "Study of a Shepherd",
+"by": "France",
+"when": "1700s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1978.125",
+"year": 1709
+},
+{
+"id": "met437531",
+"voice": "f",
+"title": "Portrait of a Woman, Probably Susanna Lunden (Susanna Fourment, 1599–1628)",
+"by": "Peter Paul Rubens",
+"when": "ca. 1625–27",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437531",
+"year": 1627
+},
+{
+"id": "nga56148c",
+"voice": "c",
+"title": "Saint Anne with the Virgin and the Christ Child",
+"by": "Master of Frankfurt",
+"when": "c. 1511/1515",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/56148",
+"year": 1515
+},
+{
+"id": "met436024",
+"voice": "f",
+"title": "Woman in a Riding Habit (L'Amazone)",
+"by": "Gustave Courbet",
+"when": "ca. 1855–59",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436024",
+"year": 1864
+},
+{
+"id": "met459046b",
+"voice": "m",
+"title": "Saints Bartholomew and Simon",
+"by": "Master of Saint Francis",
+"when": "ca. 1272",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/459046",
+"year": 1277
+},
+{
+"id": "met441183b",
+"voice": "f",
+"title": "François de Jullienne (1722–1754) and Marie Elisabeth de Jullienne (Marie Elisabeth de Séré de Rieux, 1724–1795)",
+"by": "Charles Antoine Coypel",
+"when": "1743",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/441183",
+"year": 1743
+},
+{
+"id": "nga43633",
+"voice": "c",
+"title": "Catherine Brower",
+"by": "MacKay",
+"when": "1791",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/43633",
+"year": 1791
+},
+{
+"id": "nga46587",
+"voice": "c",
+"title": "Portrait of a Young Girl",
+"by": "Gustave Courbet",
+"when": "1857",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46587",
+"year": 1857
+},
+{
+"id": "met435631",
+"voice": "m",
+"title": "George IV (1762–1830), When Prince of Wales",
+"by": "Sir William Beechey",
+"when": "1839",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435631",
+"year": 1839
+},
+{
+"id": "nga61368",
+"voice": "c",
+"title": "Little Girl in a Blue Armchair",
+"by": "Mary Cassatt",
+"when": "1878",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/61368",
+"year": 1878
+},
+{
+"id": "met437662",
+"voice": "c",
+"title": "William Archer Shee (1810–1899), the Artist's Son",
+"by": "Sir Martin Archer Shee",
+"when": "ca. 1820",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437662",
+"year": 1825
+},
+{
+"id": "met436258",
+"voice": "m",
+"title": "Self-Portrait",
+"by": "Anthony van Dyck",
+"when": "ca. 1620–21",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436258",
+"year": 1621
+},
+{
+"id": "met12673",
+"voice": "m",
+"title": "Man in a Green Coat",
+"by": "Gilbert Stuart",
+"when": "ca. 1779–85",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/12673",
+"year": 1785
+},
+{
+"id": "met439273",
+"voice": "f",
+"title": "Study of a Girl in Red",
+"by": "Benedetto Luti",
+"when": "1717",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/439273",
+"year": 1717
+},
+{
+"id": "nga570",
+"voice": "m",
+"title": "Portrait of a Gentleman",
+"by": "Joseph Wright",
+"when": "c. 1770-1773",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/570",
+"year": 1773
+},
+{
+"id": "met442749",
+"voice": "m",
+"title": "Saint Silvester Gozzolini",
+"by": "Segna di Buonaventura",
+"when": "1320s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/442749",
+"year": 1329
+},
+{
+"id": "nga41603c",
+"voice": "c",
+"title": "Peasant Interior",
+"by": "Louis Le Nain",
+"when": "c. 1645",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41603",
+"year": 1645
+},
+{
+"id": "met459063b",
+"voice": "f",
+"title": "Virgin and Child with Saint Joseph",
+"by": "Netherlandish Painter, second half of 16th century",
+"when": "second half 16th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/459063",
+"year": 1599
+},
+{
+"id": "nga46112b",
+"voice": "c",
+"title": "A Lady in Her Bath",
+"by": "François Clouet",
+"when": "c. 1571",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46112",
+"year": 1571
+},
+{
+"id": "cma99444",
+"voice": "c",
+"title": "Samuel Barber Clark",
+"by": "James Frothingham",
+"when": "c. 1810",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1919.1017",
+"year": 1815
+},
+{
+"id": "met435614b",
+"voice": "c",
+"title": "Madonna and Child with the Young Saint John the Baptist",
+"by": "Fra Bartolomeo",
+"when": "ca. 1497",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435614",
+"year": 1502
+},
+{
+"id": "nga259",
+"voice": "f",
+"title": "Madonna and Child",
+"by": "Bartolomeo Vivarini",
+"when": "c. 1475",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/259",
+"year": 1475
+},
+{
+"id": "nga46120",
+"voice": "m",
+"title": "Portrait of a Young Man",
+"by": "Attributed to Hans Holbein the Younger",
+"when": "c. 1520/1530",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46120",
+"year": 1530
+},
+{
+"id": "nga46160",
+"voice": "f",
+"title": "The Muses Urania and Calliope",
+"by": "Simon Vouet and Studio",
+"when": "c. 1634",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46160",
+"year": 1634
+},
+{
+"id": "nga46127b",
+"voice": "m",
+"title": "The Presentation in the Temple",
+"by": "Master of the Prado \"Adoration of the Magi\"",
+"when": "c. 1470/1480",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46127",
+"year": 1480
+},
+{
+"id": "nga41703b",
+"voice": "f",
+"title": "Saint Jerome with Saint Paula and Saint Eustochium",
+"by": "Francisco de Zurbarán and Workshop",
+"when": "c. 1640/1650",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41703",
+"year": 1650
+},
+{
+"id": "nga43440",
+"voice": "f",
+"title": "Eaton Family Memorial",
+"by": "Samuel Jordan",
+"when": "1831",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/43440",
+"year": 1831
+},
+{
+"id": "cma121946",
+"voice": "f",
+"title": "Portrait of Mrs. Leneve",
+"by": "Peter Lely",
+"when": "c. 1657",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1942.247",
+"year": 1662
+},
+{
+"id": "met435597",
+"voice": "m",
+"title": "Portrait of an Old Woman",
+"by": "Jacob Backer",
+"when": "1649",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435597",
+"year": 1649
+},
+{
+"id": "met437528b",
+"voice": "f",
+"title": "The Holy Family with Saints Francis and Anne and the Infant Saint John the Baptist",
+"by": "Peter Paul Rubens",
+"when": "early or mid-1630s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437528",
+"year": 1636
+},
+{
+"id": "nga46104",
+"voice": "c",
+"title": "The Infant Bacchus",
+"by": "Giovanni Bellini",
+"when": "probably 1505/1510",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46104",
+"year": 1510
+},
+{
+"id": "nga92996",
+"voice": "m",
+"title": "Self-Portrait",
+"by": "Henri Fantin-Latour",
+"when": "1861",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/92996",
+"year": 1861
+},
+{
+"id": "met13334",
+"voice": "m",
+"title": "Cadwallader Colden",
+"by": "John Wollaston",
+"when": "1749–52",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/13334",
+"year": 1752
+},
+{
+"id": "nga46637c",
+"voice": "c",
+"title": "The Old Musician",
+"by": "Edouard Manet",
+"when": "1862",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46637",
+"year": 1862
+},
+{
+"id": "cma97178b",
+"voice": "c",
+"title": "Madonna and Child in a Niche",
+"by": "Antonio del Ceraiolo",
+"when": "c. 1520s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1916.813",
+"year": 1529
+},
+{
+"id": "cma162623",
+"voice": "c",
+"title": "Portrait of King Louis XIII of France",
+"by": "Frans Pourbus",
+"when": "1611",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/2003.225",
+"year": 1611
+},
+{
+"id": "nga1174b",
+"voice": "c",
+"title": "The Hoppner Children",
+"by": "John Hoppner",
+"when": "1791",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1174",
+"year": 1791
+},
+{
+"id": "cma118792",
+"voice": "f",
+"title": "The Letter",
+"by": "Karl Hofer",
+"when": "1934",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1939.750",
+"year": 1934
+},
+{
+"id": "met438379",
+"voice": "f",
+"title": "Young Woman with a Red Necklace",
+"by": "Rembrandt",
+"when": "ca. 1645",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/438379",
+"year": 1650
+},
+{
+"id": "nga1227",
+"voice": "f",
+"title": "The Virgin as Intercessor",
+"by": "Sir Anthony van Dyck",
+"when": "1628/1629",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1227",
+"year": 1629
+},
+{
+"id": "met11207",
+"voice": "f",
+"title": "The Flower Girl",
+"by": "Charles Cromwell Ingham",
+"when": "1846",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/11207",
+"year": 1846
+},
+{
+"id": "met436630",
+"voice": "f",
+"title": "Portrait of a Woman",
+"by": "Adriaen Hanneman",
+"when": "ca. 1653",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436630",
+"year": 1658
+},
+{
+"id": "nga356b",
+"voice": "c",
+"title": "Madonna and Child",
+"by": "Pietro Perugino",
+"when": "c. 1500",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/356",
+"year": 1500
+},
+{
+"id": "nga46160b",
+"voice": "f",
+"title": "The Muses Urania and Calliope",
+"by": "Simon Vouet and Studio",
+"when": "c. 1634",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46160",
+"year": 1634
+},
+{
+"id": "cma147016",
+"voice": "f",
+"title": "Virgin and Child in a Landscape",
+"by": "Jan Gossaert",
+"when": "1531",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1972.47",
+"year": 1531
+},
+{
+"id": "met437448",
+"voice": "c",
+"title": "Georgiana Augusta Frederica Elliott (1782–1813), Later Lady Charles Bentinck",
+"by": "Sir Joshua Reynolds",
+"when": "1784",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437448",
+"year": 1784
+},
+{
+"id": "met459073b",
+"voice": "c",
+"title": "Virgin and Child with a Dragonfly",
+"by": "Master of Saint Giles",
+"when": "ca. 1500",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/459073",
+"year": 1505
+},
+{
+"id": "nga46559",
+"voice": "f",
+"title": "Nude with Red Hair",
+"by": "George Bellows",
+"when": "1920",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46559",
+"year": 1920
+},
+{
+"id": "nga81",
+"voice": "c",
+"title": "A Girl with a Broom",
+"by": "Rembrandt Workshop",
+"when": "probably begun 1646/1648 and completed 1651",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/81",
+"year": 1651
+},
+{
+"id": "met11712b",
+"voice": "c",
+"title": "Mrs. Samuel Mifflin and Her Granddaughter Rebecca Mifflin Francis",
+"by": "Charles Willson Peale",
+"when": "1777–80",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/11712",
+"year": 1780
+},
+{
+"id": "met437453",
+"voice": "f",
+"title": "Portrait of a Woman",
+"by": "Sir Joshua Reynolds",
+"when": "1792",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437453",
+"year": 1792
+},
+{
+"id": "nga33755",
+"voice": "f",
+"title": "Margarethe Vöhlin [obverse]",
+"by": "Bernhard Strigel",
+"when": "1527",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/33755",
+"year": 1527
+},
+{
+"id": "nga46551",
+"voice": "m",
+"title": "Monsieur Deleu",
+"by": "Amedeo Modigliani",
+"when": "1916",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46551",
+"year": 1916
+},
+{
+"id": "nga46043",
+"voice": "f",
+"title": "Girl with Birds",
+"by": "Circle of Jean-Baptiste Greuze",
+"when": "c. 1780/1782",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46043",
+"year": 1782
+},
+{
+"id": "met436255",
+"voice": "f",
+"title": "Portrait of a Woman, Called the Marchesa Durazzo",
+"by": "Anthony van Dyck",
+"when": "probably ca. 1622–25",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436255",
+"year": 1625
+},
+{
+"id": "nga1124",
+"voice": "m",
+"title": "John Quincy Adams",
+"by": "Thomas Sully",
+"when": "1824",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1124",
+"year": 1824
+},
+{
+"id": "met436549",
+"voice": "m",
+"title": "Don Bernardo de Iriarte (1735–1814)",
+"by": "Goya",
+"when": "1797",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436549",
+"year": 1797
+},
+{
+"id": "met435901c",
+"voice": "f",
+"title": "Madonna and Child with Saints Francis and Clare",
+"by": "Cima da Conegliano",
+"when": "ca. 1510",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435901",
+"year": 1515
+},
+{
+"id": "nga50654",
+"voice": "m",
+"title": "See-non-ty-a, an Iowa Medicine Man",
+"by": "George Catlin",
+"when": "1844/1845",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/50654",
+"year": 1845
+},
+{
+"id": "met437861",
+"voice": "c",
+"title": "Portrait of a Boy with a Falcon",
+"by": "Wallerant Vaillant",
+"when": "1677",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437861",
+"year": 1677
+},
+{
+"id": "nga46538",
+"voice": "m",
+"title": "Boy on the Rocks",
+"by": "Henri Rousseau",
+"when": "1895/1897",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46538",
+"year": 1897
+},
+{
+"id": "cma141476",
+"voice": "m",
+"title": "Portrait of Jean-Gabriel du Theil at the Signing of the Treaty of Vienna",
+"by": "Jacques André Joseph Aved",
+"when": "1738–40",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1964.89",
+"year": 1740
+},
+{
+"id": "nga12209",
+"voice": "f",
+"title": "Saint Lucy",
+"by": "Francisco de Zurbarán",
+"when": "c. 1625/1630",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/12209",
+"year": 1630
+},
+{
+"id": "cma95266",
+"voice": "m",
+"title": "Portrait of Charles I (1600–1649)",
+"by": "Anthony van Dyck",
+"when": "1600s or later",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1916.1039",
+"year": 1699
+},
+{
+"id": "cma97421",
+"voice": "m",
+"title": "\"Old Pat,\" The Independent Beggar",
+"by": "Samuel Lovett Waldo",
+"when": "c. 1819",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1916.998",
+"year": 1824
+},
+{
+"id": "nga301",
+"voice": "f",
+"title": "Allegory",
+"by": "Piero di Cosimo",
+"when": "probably c. 1500",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/301",
+"year": 1500
+},
+{
+"id": "cma97160",
+"voice": "f",
+"title": "Virgin and Child with Angels",
+"by": "Neri di Bicci",
+"when": "after 1460",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1916.798",
+"year": 1490
+},
+{
+"id": "cma159502",
+"voice": "c",
+"title": "A Calling",
+"by": "William Adolphe Bouguereau",
+"when": "1896",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1996.272",
+"year": 1896
+},
+{
+"id": "cma122341",
+"voice": "f",
+"title": "Portrait of the Marquise d'Aguirandes",
+"by": "François Hubert Drouais",
+"when": "1759",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1942.638",
+"year": 1759
+},
+{
+"id": "met436680",
+"voice": "c",
+"title": "The Annunciation of the Death of the Virgin",
+"by": "Samuel van Hoogstraten",
+"when": "ca. 1670",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436680",
+"year": 1675
+},
+{
+"id": "nga46066b",
+"voice": "f",
+"title": "The Holy Family with Saint Elizabeth and Saint John the Baptist",
+"by": "Sir David Wilkie",
+"when": "1841",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46066",
+"year": 1841
+},
+{
+"id": "met15181",
+"voice": "c",
+"title": "Portrait of a Child",
+"by": "American",
+"when": "ca. 1850",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/15181",
+"year": 1855
+},
+{
+"id": "nga32688",
+"voice": "f",
+"title": "Old Woman with a Muff",
+"by": "French 18th Century",
+"when": "second half 18th century",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/32688",
+"year": 1799
+},
+{
+"id": "met437146",
+"voice": "f",
+"title": "Portrait of a Woman",
+"by": "Francesco Montemezzano",
+"when": "1602",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437146",
+"year": 1602
+},
+{
+"id": "nga402",
+"voice": "f",
+"title": "Saint Peter [left panel]",
+"by": "Nardo di Cione",
+"when": "c. 1360",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/402",
+"year": 1360
+},
+{
+"id": "met437248",
+"voice": "f",
+"title": "Madonna and Child",
+"by": "Paolo di Giovanni Fei",
+"when": "1370s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437248",
+"year": 1379
+},
+{
+"id": "met436107",
+"voice": "m",
+"title": "General Étienne-Maurice Gérard (1773–1852)",
+"by": "Jacques Louis David",
+"when": "1816",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436107",
+"year": 1816
+},
+{
+"id": "met437464",
+"voice": "c",
+"title": "Louis XV (1710–1774) as a Child",
+"by": "Hyacinthe Rigaud",
+"when": "ca. 1716–24",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437464",
+"year": 1724
+},
+{
+"id": "nga43716",
+"voice": "f",
+"title": "The Nymph of the Spring",
+"by": "Lucas Cranach the Elder",
+"when": "after 1537",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/43716",
+"year": 1537
+},
+{
+"id": "nga41692",
+"voice": "c",
+"title": "Young Lady in a Tricorn Hat",
+"by": "Giovanni Battista Tiepolo",
+"when": "c. 1755/1760",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41692",
+"year": 1760
+},
+{
+"id": "cma122346b",
+"voice": "f",
+"title": "Portrait of Charlotte and Sarah Carteret-Hardy",
+"by": "Thomas Lawrence",
+"when": "1801",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1942.642",
+"year": 1801
+},
+{
+"id": "cma97154b",
+"voice": "f",
+"title": "Virgin and Child with John the Baptist and Angels",
+"by": "Pietro del Donzello",
+"when": "c. 1500",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1916.792",
+"year": 1505
+},
+{
+"id": "met436631",
+"voice": "m",
+"title": "Self-Portrait",
+"by": "George Henry Harlow",
+"when": "1819",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436631",
+"year": 1819
+},
+{
+"id": "met437444",
+"voice": "f",
+"title": "Anne Dashwood (1743–1830), Later Countess of Galloway",
+"by": "Sir Joshua Reynolds",
+"when": "1764",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437444",
+"year": 1764
+},
+{
+"id": "met437065",
+"voice": "m",
+"title": "Saint Paul",
+"by": "Lippo Memmi",
+"when": "ca. 1330",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437065",
+"year": 1335
+},
+{
+"id": "cma169651",
+"voice": "m",
+"title": "Portrait of a Musician",
+"by": "Andrea Appiani",
+"when": "c. 1800",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/2011.46",
+"year": 1805
+},
+{
+"id": "met437463",
+"voice": "m",
+"title": "Portrait of a General Officer",
+"by": "Hyacinthe Rigaud",
+"when": "ca. 1710",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437463",
+"year": 1715
+},
+{
+"id": "met436103b",
+"voice": "c",
+"title": "Virgin and Child",
+"by": "Gerard David",
+"when": "ca. 1520",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436103",
+"year": 1525
+},
+{
+"id": "nga1211",
+"voice": "f",
+"title": "The Dancer",
+"by": "Auguste Renoir",
+"when": "1874",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1211",
+"year": 1874
+},
+{
+"id": "met436334",
+"voice": "f",
+"title": "Madonna and Child",
+"by": "Francesco Francia",
+"when": "1490s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436334",
+"year": 1499
+},
+{
+"id": "met437064",
+"voice": "f",
+"title": "Saint Clare",
+"by": "Lippo Memmi",
+"when": "ca. 1330",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437064",
+"year": 1335
+},
+{
+"id": "nga1230b",
+"voice": "c",
+"title": "A Genoese Noblewoman and Her Son",
+"by": "Sir Anthony van Dyck",
+"when": "c. 1626",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1230",
+"year": 1626
+},
+{
+"id": "met458980b",
+"voice": "c",
+"title": "Madonna and Child",
+"by": "Sano di Pietro",
+"when": "ca. 1445–50",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/458980",
+"year": 1455
+},
+{
+"id": "met12072",
+"voice": "f",
+"title": "Egyptian Woman",
+"by": "John Singer Sargent",
+"when": "1890–91",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/12072",
+"year": 1891
+},
+{
+"id": "nga42473",
+"voice": "c",
+"title": "Little Girl with Pet Rabbit",
+"by": "Sturtevant J. Hamblin",
+"when": "c. 1845",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/42473",
+"year": 1845
+},
+{
+"id": "nga41",
+"voice": "f",
+"title": "Venus with a Mirror",
+"by": "Titian",
+"when": "c. 1555",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41",
+"year": 1555
+},
+{
+"id": "cma142018",
+"voice": "m",
+"title": "Frederic W. Lincoln, Jr.",
+"by": "James Harvey Young",
+"when": "1889",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1965.547",
+"year": 1889
+},
+{
+"id": "met437387",
+"voice": "m",
+"title": "Portrait of a Man",
+"by": "Rembrandt",
+"when": "1632",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437387",
+"year": 1632
+},
+{
+"id": "met11777",
+"voice": "m",
+"title": "Mr. and Mrs. Daniel T. MacFarlan",
+"by": "Theodore E. Pine",
+"when": "1858",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/11777",
+"year": 1858
+},
+{
+"id": "nga41653b",
+"voice": "m",
+"title": "Saint Jerome Penitent [right panel]",
+"by": "Jan Gossaert",
+"when": "c. 1509/1512",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41653",
+"year": 1512
+},
+{
+"id": "met438407",
+"voice": "m",
+"title": "Man Holding a Jug",
+"by": "Michiel Sweerts",
+"when": "ca. 1660",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/438407",
+"year": 1665
+},
+{
+"id": "nga56741",
+"voice": "c",
+"title": "Girl in Red with Flowers and a Distelfink",
+"by": "American 19th Century",
+"when": "c. 1830",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/56741",
+"year": 1830
+},
+{
+"id": "nga53140",
+"voice": "f",
+"title": "Lady with a Dog",
+"by": "Henri de Toulouse-Lautrec",
+"when": "1891",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/53140",
+"year": 1891
+},
+{
+"id": "nga55b",
+"voice": "c",
+"title": "Susanna Fourment and Her Daughter",
+"by": "Sir Anthony van Dyck",
+"when": "1621",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/55",
+"year": 1621
+},
+{
+"id": "nga166432b",
+"voice": "c",
+"title": "A Pastoral Visit",
+"by": "Richard Norris Brooke",
+"when": "1881",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/166432",
+"year": 1881
+},
+{
+"id": "nga1186",
+"voice": "f",
+"title": "Portrait of a Lady",
+"by": "Neroccio de' Landi",
+"when": "c. 1485",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1186",
+"year": 1485
+},
+{
+"id": "cma130162",
+"voice": "f",
+"title": "Portrait of a Woman",
+"by": "Giovanni Domenico Tiepolo",
+"when": "1762–70",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1952.541",
+"year": 1770
+},
+{
+"id": "nga53130",
+"voice": "f",
+"title": "Parau na te Varua ino (Words of the Devil)",
+"by": "Paul Gauguin",
+"when": "1892",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/53130",
+"year": 1892
+},
+{
+"id": "nga46188",
+"voice": "f",
+"title": "Saint Mary Salome and Her Family",
+"by": "Bernhard Strigel",
+"when": "c. 1520/1528",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46188",
+"year": 1528
+},
+{
+"id": "nga1099",
+"voice": "f",
+"title": "Portrait of a Lady",
+"by": "Joseph Highmore",
+"when": "c. 1730/1735",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1099",
+"year": 1735
+},
+{
+"id": "met10176",
+"voice": "f",
+"title": "Mrs. Samuel Cutts",
+"by": "Joseph Blackburn",
+"when": "ca. 1762–63",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/10176",
+"year": 1763
+},
+{
+"id": "cma143768",
+"voice": "f",
+"title": "Madonna and Child Enthroned",
+"by": "Master of San Lucchese",
+"when": "c. 1350",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1968.206",
+"year": 1355
+},
+{
+"id": "cma95063",
+"voice": "m",
+"title": "Martin Luther Hurlbut",
+"by": "John Neagle",
+"when": "1840",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1915.600",
+"year": 1840
+},
+{
+"id": "nga41603",
+"voice": "f",
+"title": "Peasant Interior",
+"by": "Louis Le Nain",
+"when": "c. 1645",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41603",
+"year": 1645
+},
+{
+"id": "nga59907",
+"voice": "f",
+"title": "Portrait of a Child",
+"by": "Attributed to Edward Hicks",
+"when": "c. 1840",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/59907",
+"year": 1840
+},
+{
+"id": "nga41610c",
+"voice": "m",
+"title": "The Singing Party",
+"by": "Attributed to Philip Mercier",
+"when": "c. 1732/1760",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41610",
+"year": 1760
+},
+{
+"id": "met435596",
+"voice": "f",
+"title": "Old Woman in an Armchair",
+"by": "Jacob Backer",
+"when": "1639",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435596",
+"year": 1639
+},
+{
+"id": "nga165887",
+"voice": "c",
+"title": "Eddy Cassatt (Edward Buchanan Cassatt)",
+"by": "Mary Cassatt",
+"when": "1875",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/165887",
+"year": 1875
+},
+{
+"id": "nga34144",
+"voice": "f",
+"title": "Frances Ludlum Morris (Mrs. Robert Morris) (?)",
+"by": "Frederick R. Spencer",
+"when": "1838",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/34144",
+"year": 1838
+},
+{
+"id": "nga50293",
+"voice": "m",
+"title": "Portrait of a Man",
+"by": "Corneille de Lyon",
+"when": "c. 1536/1540",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/50293",
+"year": 1540
+},
+{
+"id": "cma143206",
+"voice": "m",
+"title": "Portrait of Cardinal Guillaume Dubois",
+"by": "Hyacinthe Rigaud",
+"when": "1723",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1967.17",
+"year": 1723
+},
+{
+"id": "met437145",
+"voice": "f",
+"title": "Saint Justina of Padua",
+"by": "Bartolomeo Montagna",
+"when": "1490s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437145",
+"year": 1499
+},
+{
+"id": "cma140337",
+"voice": "f",
+"title": "Woman Reading",
+"by": "Nicolas-Bernard Lépicié",
+"when": "1769",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1964.288",
+"year": 1774
+},
+{
+"id": "met436964",
+"voice": "f",
+"title": "Young Lady in 1866",
+"by": "Edouard Manet",
+"when": "1866",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436964",
+"year": 1866
+},
+{
+"id": "nga61393",
+"voice": "m",
+"title": "Family Group",
+"by": "Francis Wheatley",
+"when": "c. 1775/1780",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/61393",
+"year": 1780
+},
+{
+"id": "cma141328",
+"voice": "m",
+"title": "Portrait of Count Jean-Antoine Chaptal",
+"by": "Antoine-Jean Gros",
+"when": "1824",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1964.54",
+"year": 1824
+},
+{
+"id": "met436550b",
+"voice": "c",
+"title": "Infanta María Luisa (1782–1824) and Her Son Carlos Luis (1799–1883)",
+"by": "Goya",
+"when": "1805",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436550",
+"year": 1805
+},
+{
+"id": "cma146446",
+"voice": "f",
+"title": "Portrait of a Woman",
+"by": "Edmond François Aman-Jean",
+"when": "c. 1891",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1972.120",
+"year": 1896
+},
+{
+"id": "nga123073",
+"voice": "m",
+"title": "Anna Maria van Schurman",
+"by": "Cornelis Jonson van Ceulen",
+"when": "1657",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/123073",
+"year": 1657
+},
+{
+"id": "nga46622",
+"voice": "f",
+"title": "The Basket of Flowers",
+"by": "Frederick Carl Frieseke",
+"when": "c. 1913/1917",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46622",
+"year": 1917
+},
+{
+"id": "nga46637b",
+"voice": "c",
+"title": "The Old Musician",
+"by": "Edouard Manet",
+"when": "1862",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46637",
+"year": 1862
+},
+{
+"id": "nga34079",
+"voice": "f",
+"title": "Portrait of a Lady",
+"by": "Possibly British 18th Century",
+"when": "c. 1730/1750",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/34079",
+"year": 1750
+},
+{
+"id": "nga1231",
+"voice": "f",
+"title": "Marchesa Elena Grimaldi Cattaneo",
+"by": "Sir Anthony van Dyck",
+"when": "1623",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1231",
+"year": 1623
+},
+{
+"id": "nga52267",
+"voice": "c",
+"title": "María Teresa de Borbón y Vallabriga, later Condesa de Chinchón",
+"by": "Francisco Goya",
+"when": "1783",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/52267",
+"year": 1783
+},
+{
+"id": "met438819",
+"voice": "m",
+"title": "Young Man in the Costume of a Majo",
+"by": "Edouard Manet",
+"when": "1863",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/438819",
+"year": 1863
+},
+{
+"id": "met435766",
+"voice": "f",
+"title": "Virgin and Child",
+"by": "Dieric Bouts",
+"when": "1475–99",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435766",
+"year": 1499
+},
+{
+"id": "nga112",
+"voice": "f",
+"title": "Mrs. Davies Davenport",
+"by": "George Romney",
+"when": "1782-1784",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/112",
+"year": 1784
+},
+{
+"id": "nga177795",
+"voice": "m",
+"title": "Man with a Sheet of Music",
+"by": "Rembrandt van Rijn",
+"when": "1633",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/177795",
+"year": 1633
+},
+{
+"id": "nga105",
+"voice": "m",
+"title": "George IV as Prince of Wales",
+"by": "Gainsborough Dupont",
+"when": "1781",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/105",
+"year": 1781
+},
+{
+"id": "met435722",
+"voice": "m",
+"title": "Portrait of a Man in Armor with Two Pages",
+"by": "Paris Bordon",
+"when": "1571",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435722",
+"year": 1571
+},
+{
+"id": "nga11b",
+"voice": "c",
+"title": "Madonna and Child with Angels and Cherubim",
+"by": "Matteo di Giovanni",
+"when": "c. 1460/1465",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/11",
+"year": 1465
+},
+{
+"id": "met435670",
+"voice": "f",
+"title": "A Young Woman and a Cavalier",
+"by": "Cornelis Bisschop",
+"when": "early 1660s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435670",
+"year": 1663
+},
+{
+"id": "nga204092",
+"voice": "f",
+"title": "Portrait of a Woman Aged Sixty-Eight",
+"by": "Maarten de Vos",
+"when": "1569",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/204092",
+"year": 1569
+},
+{
+"id": "nga41579",
+"voice": "m",
+"title": "Alexander Hamilton",
+"by": "John Trumbull",
+"when": "c. 1792",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/41579",
+"year": 1792
+},
+{
+"id": "met438378",
+"voice": "f",
+"title": "Portrait of a Woman with a Balance",
+"by": "Thomas de Keyser",
+"when": "ca. 1625–26",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/438378",
+"year": 1626
+},
+{
+"id": "nga22",
+"voice": "m",
+"title": "Portrait of a Youth",
+"by": "Filippino Lippi",
+"when": "c. 1485",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/22",
+"year": 1485
+},
+{
+"id": "met438740",
+"voice": "f",
+"title": "Portrait of a Woman",
+"by": "Nicolaes Maes",
+"when": "1657",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/438740",
+"year": 1657
+},
+{
+"id": "met11239",
+"voice": "f",
+"title": "Mrs. Adrian Baucker Holmes",
+"by": "Charles Wesley Jarvis",
+"when": "ca. 1850",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/11239",
+"year": 1850
+},
+{
+"id": "met437778",
+"voice": "f",
+"title": "Judith with the Head of Holofernes",
+"by": "David Teniers the Younger",
+"when": "1650s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437778",
+"year": 1659
+},
+{
+"id": "met748947",
+"voice": "f",
+"title": "Ellen Maurice (1578–1626)",
+"by": "Marcus Gheeraerts the Younger",
+"when": "1597",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/748947",
+"year": 1597
+},
+{
+"id": "nga220",
+"voice": "m",
+"title": "Ugolino Martelli",
+"by": "Florentine 16th Century",
+"when": "mid 16th century",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/220",
+"year": 1574
+},
+{
+"id": "cma125251",
+"voice": "m",
+"title": "Portrait of a Prelate",
+"by": "Girolamo da Carpi",
+"when": "mid-1500s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1947.210",
+"year": 1556
+},
+{
+"id": "met435736",
+"voice": "f",
+"title": "Portrait of a Woman",
+"by": "Etienne Bouchardy",
+"when": "1832",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/435736",
+"year": 1832
+},
+{
+"id": "met437402",
+"voice": "f",
+"title": "Woman with a Pink",
+"by": "Rembrandt",
+"when": "early 1660s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437402",
+"year": 1663
+},
+{
+"id": "cma97166",
+"voice": "f",
+"title": "Virgin and Child with Angels",
+"by": "Fra Filippo Lippi",
+"when": "c. 1460",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1916.802",
+"year": 1465
+},
+{
+"id": "met437359",
+"voice": "m",
+"title": "John Gray (1731–1811) of Newholm",
+"by": "Sir Henry Raeburn",
+"when": "1823",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437359",
+"year": 1823
+},
+{
+"id": "met436335b",
+"voice": "m",
+"title": "Madonna and Child with Saints Francis and Jerome",
+"by": "Francesco Francia",
+"when": "1500–10",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436335",
+"year": 1510
+},
+{
+"id": "met458972",
+"voice": "m",
+"title": "Madonna and Child with Saints Jerome and Agnes",
+"by": "Giovanni di Paolo",
+"when": "ca. 1465–70",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/458972",
+"year": 1475
+},
+{
+"id": "met438132b",
+"voice": "c",
+"title": "Julie Le Brun (1780–1819) Looking in a Mirror",
+"by": "Elisabeth Louise Vigée Le Brun",
+"when": "1787",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/438132",
+"year": 1787
+},
+{
+"id": "cma160885",
+"voice": "m",
+"title": "Portrait of Tieleman Roosterman",
+"by": "Frans Hals",
+"when": "1634",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1999.173",
+"year": 1634
+},
+{
+"id": "met11764b",
+"voice": "c",
+"title": "Mrs. Mayer and Daughter",
+"by": "Ammi Phillips",
+"when": "1835–40",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/11764",
+"year": 1840
+},
+{
+"id": "nga42408",
+"voice": "c",
+"title": "Charles H. Sisson",
+"by": "Joseph Goodhue Chandler",
+"when": "1850",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/42408",
+"year": 1850
+},
+{
+"id": "cma149029",
+"voice": "m",
+"title": "Self-Portrait in Rome",
+"by": "Horace Vernet",
+"when": "1832",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1977.171",
+"year": 1832
+},
+{
+"id": "nga52350",
+"voice": "f",
+"title": "Ailsa Mellon Bruce",
+"by": "Philip  Alexius de László",
+"when": "1926",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/52350",
+"year": 1926
+},
+{
+"id": "cma109971",
+"voice": "f",
+"title": "Head of a Girl",
+"by": "United States",
+"when": "before 1929",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1928.579",
+"year": 1929
+},
+{
+"id": "met437778b",
+"voice": "f",
+"title": "Judith with the Head of Holofernes",
+"by": "David Teniers the Younger",
+"when": "1650s",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437778",
+"year": 1659
+},
+{
+"id": "nga66418",
+"voice": "m",
+"title": "Self-Portrait Dedicated to Carrière",
+"by": "Paul Gauguin",
+"when": "1888 or 1889",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/66418",
+"year": 1889
+},
+{
+"id": "met436669",
+"voice": "f",
+"title": "Lady Rich (Elizabeth Jenks, died 1558)",
+"by": "Hans Holbein the Younger",
+"when": "ca. 1540",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436669",
+"year": 1545
+},
+{
+"id": "met10136",
+"voice": "f",
+"title": "Mrs. Benjamin Simons",
+"by": "Henry Benbridge",
+"when": "ca. 1771–76",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/10136",
+"year": 1776
+},
+{
+"id": "nga43444",
+"voice": "f",
+"title": "Liberty",
+"by": "American 19th Century",
+"when": "c. 1800/1820",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/43444",
+"year": 1820
+},
+{
+"id": "met10138",
+"voice": "m",
+"title": "Portrait of a Gentleman",
+"by": "Henry Benbridge",
+"when": "ca. 1770–72",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/10138",
+"year": 1772
+},
+{
+"id": "nga52457b",
+"voice": "c",
+"title": "Deborah Kip, Wife of Sir Balthasar Gerbier, and Her Children",
+"by": "Sir Peter Paul Rubens",
+"when": "1629/1630, reworked probably mid 1640s",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/52457",
+"year": 1647
+},
+{
+"id": "met437290",
+"voice": "f",
+"title": "Madonna and Child with Angels",
+"by": "Pietro di Domenico da Montepulciano",
+"when": "1420",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437290",
+"year": 1420
+},
+{
+"id": "met437492c",
+"voice": "f",
+"title": "The Holy Family with Saint Paul and a Donor",
+"by": "Rogier van der Weyden",
+"when": "1469",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437492",
+"year": 1469
+},
+{
+"id": "met10981b",
+"voice": "c",
+"title": "Mrs. William Gordon Ver Planck and Her Son Samuel Hopkins Ver Planck",
+"by": "American",
+"when": "ca. 1828",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/10981",
+"year": 1828
+},
+{
+"id": "nga34956b",
+"voice": "m",
+"title": "The Return of the Prodigal Son",
+"by": "Bartolomé Esteban Murillo",
+"when": "1667/1670",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/34956",
+"year": 1670
+},
+{
+"id": "nga59900",
+"voice": "f",
+"title": "Woman Holding a Book",
+"by": "Erastus Salisbury Field",
+"when": "c. 1835",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/59900",
+"year": 1835
+},
+{
+"id": "nga46102",
+"voice": "f",
+"title": "Madonna and Child Enthroned with Saint Peter and Saint Paul",
+"by": "Domenico di Bartolo",
+"when": "c. 1430",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46102",
+"year": 1430
+},
+{
+"id": "cma97636",
+"voice": "f",
+"title": "Mrs. Goss (The Woman in Fur)",
+"by": "Caroline L. Ransom",
+"when": "c. 1850s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1917.279",
+"year": 1859
+},
+{
+"id": "met436704",
+"voice": "m",
+"title": "Edmond Cavé (1794–1852)",
+"by": "Jean Auguste Dominique Ingres",
+"when": "1844",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436704",
+"year": 1844
+},
+{
+"id": "nga46154",
+"voice": "m",
+"title": "Prince Hercule-François, Duc d'Alençon",
+"by": "French 16th Century",
+"when": "1572",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46154",
+"year": 1572
+},
+{
+"id": "met437361",
+"voice": "f",
+"title": "Mrs. Richard Alexander Oswald (Louisa Johnston, ?born about 1760, died 1797)",
+"by": "Sir Henry Raeburn",
+"when": "ca. 1794",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437361",
+"year": 1798
+},
+{
+"id": "cma163350",
+"voice": "m",
+"title": "Self-Portrait",
+"by": "François LePage",
+"when": "1824",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/2004.17",
+"year": 1824
+},
+{
+"id": "nga992",
+"voice": "m",
+"title": "Baron Graham",
+"by": "John Singleton Copley",
+"when": "1804",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/992",
+"year": 1804
+},
+{
+"id": "met437239b",
+"voice": "c",
+"title": "The Grandchildren of Sir William Heathcote, 3rd Baronet",
+"by": "William Owen",
+"when": "1825",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437239",
+"year": 1825
+},
+{
+"id": "nga1133",
+"voice": "m",
+"title": "Benjamin West",
+"by": "after Benjamin West",
+"when": "c. 1776",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1133",
+"year": 1776
+},
+{
+"id": "nga1155",
+"voice": "f",
+"title": "The Saint Anne Altarpiece: Saint Anne with the Virgin and Child [middle panel]",
+"by": "Gerard David and Workshop",
+"when": "c. 1500/1520",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1155",
+"year": 1520
+},
+{
+"id": "nga46148b",
+"voice": "c",
+"title": "Madonna and Child",
+"by": "Domenico Ghirlandaio",
+"when": "c. 1470/1475",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46148",
+"year": 1475
+},
+{
+"id": "fm2",
+"voice": "m",
+"title": "American Gothic",
+"by": "Grant Wood",
+"when": "1930",
+"at": "Art Institute of Chicago",
+"page": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
+"year": 1930
+},
+{
+"id": "nga56",
+"voice": "f",
+"title": "Marchesa Balbi",
+"by": "Sir Anthony van Dyck",
+"when": "c. 1623",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/56",
+"year": 1623
+},
+{
+"id": "nga53585",
+"voice": "c",
+"title": "The Leland Sisters",
+"by": "Thomas Sully",
+"when": "c. 1830",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/53585",
+"year": 1830
+},
+{
+"id": "met436190",
+"voice": "m",
+"title": "Louis-Félix Amiel (1802–1864)",
+"by": "Eugène Devéria",
+"when": "1837",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436190",
+"year": 1837
+},
+{
+"id": "nga172073",
+"voice": "f",
+"title": "Madame du Barry",
+"by": "Élisabeth Louise Vigée Le Brun",
+"when": "1782",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/172073",
+"year": 1782
+},
+{
+"id": "nga34122",
+"voice": "m",
+"title": "Mr. Van Vechten",
+"by": "The Schuyler Limner",
+"when": "1719",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/34122",
+"year": 1719
+},
+{
+"id": "fm2b",
+"voice": "f",
+"title": "American Gothic",
+"by": "Grant Wood",
+"when": "1930",
+"at": "Art Institute of Chicago",
+"page": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
+"year": 1930
+},
+{
+"id": "met459074",
+"voice": "m",
+"title": "Portrait of a Man with His Hand on His Chest",
+"by": "Corneille de Lyon",
+"when": "ca. 1540–45",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/459074",
+"year": 1545
+},
+{
+"id": "nga43451",
+"voice": "f",
+"title": "Wife of Man with Vial",
+"by": "Erastus Salisbury Field",
+"when": "c. 1827",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/43451",
+"year": 1827
+},
+{
+"id": "met436217",
+"voice": "c",
+"title": "Boy with a Black Spaniel",
+"by": "François Hubert Drouais",
+"when": "ca. 1767",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436217",
+"year": 1772
+},
+{
+"id": "nga52389",
+"voice": "m",
+"title": "Antony Valabrègue",
+"by": "Paul Cezanne",
+"when": "1866",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/52389",
+"year": 1866
+},
+{
+"id": "cma99306",
+"voice": "m",
+"title": "Old Man and Woman",
+"by": "David Teniers",
+"when": "1700s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1918.865",
+"year": 1800
+},
+{
+"id": "cma124676",
+"voice": "m",
+"title": "Portrait of a Man",
+"by": "England (Anglo-Dutch), 17th century",
+"when": "c. 1610",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1946.161",
+"year": 1615
+},
+{
+"id": "met436711",
+"voice": "f",
+"title": "Portrait of a Woman",
+"by": "Jean-Baptiste Isabey",
+"when": "ca. 1795",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436711",
+"year": 1800
+},
+{
+"id": "nga110b",
+"voice": "c",
+"title": "John Tait and His Grandson",
+"by": "Sir Henry Raeburn",
+"when": "c. 1793, with additions c. 1800",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/110",
+"year": 1800
+},
+{
+"id": "nga32691",
+"voice": "f",
+"title": "Madame Le Fèvre de Caumartin as Hebe",
+"by": "Jean-Marc Nattier",
+"when": "1753",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/32691",
+"year": 1753
+},
+{
+"id": "cma108978",
+"voice": "m",
+"title": "John Childe",
+"by": "Chester Harding",
+"when": "c. 1835",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1927.144",
+"year": 1840
+},
+{
+"id": "cma122166",
+"voice": "c",
+"title": "A Boy in a Red-Lined Cloak",
+"by": "Jean-Honoré Fragonard",
+"when": "1780s",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1942.49",
+"year": 1789
+},
+{
+"id": "cma96328",
+"voice": "m",
+"title": "Portrait of Benjamin West",
+"by": "Thomas Lawrence",
+"when": "1818 or later",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1916.2059",
+"year": 1830
+},
+{
+"id": "nga177131",
+"voice": "m",
+"title": "Simon Pease",
+"by": "Robert Feke",
+"when": "c. 1749",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/177131",
+"year": 1749
+},
+{
+"id": "nga1215",
+"voice": "f",
+"title": "Miss Nelly O'Brien",
+"by": "after Sir Joshua Reynolds",
+"when": "early to mid nineteenth century",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1215",
+"year": 1850
+},
+{
+"id": "met437385",
+"voice": "m",
+"title": "Man in a Turban",
+"by": "Rembrandt",
+"when": "1632",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/437385",
+"year": 1632
+},
+{
+"id": "nga1232",
+"voice": "c",
+"title": "Filippo Cattaneo",
+"by": "Sir Anthony van Dyck",
+"when": "1623",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1232",
+"year": 1623
+},
+{
+"id": "met436741",
+"voice": "m",
+"title": "Portrait of a Man in a Fur-Trimmed Coat",
+"by": "Italian (Lombard) Painter",
+"when": "1545",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436741",
+"year": 1545
+},
+{
+"id": "cma97155b",
+"voice": "f",
+"title": "Portrait of a Couple",
+"by": "Northern Italy, late 16th century",
+"when": "c. 1580–88",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1916.793",
+"year": 1588
+},
+{
+"id": "met436298",
+"voice": "f",
+"title": "Portrait of a Woman",
+"by": "Joshua Wilson Faulkner",
+"when": "1820",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436298",
+"year": 1820
+},
+{
+"id": "nga1167",
+"voice": "m",
+"title": "Portrait of a Man",
+"by": "Frans Hals",
+"when": "1648/1650",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1167",
+"year": 1650
+},
+{
+"id": "nga397",
+"voice": "f",
+"title": "Madonna and Child",
+"by": "Giotto",
+"when": "c. 1310/1315",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/397",
+"year": 1315
+},
+{
+"id": "nga1098",
+"voice": "m",
+"title": "William Gedney Bunce",
+"by": "Frank Duveneck",
+"when": "c. 1877-1878",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/1098",
+"year": 1878
+},
+{
+"id": "nga46191b",
+"voice": "f",
+"title": "Three Figures Dressed for a Masquerade",
+"by": "Louis-Joseph Le Lorrain",
+"when": "c. 1740s",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46191",
+"year": 1740
+},
+{
+"id": "nga46610",
+"voice": "m",
+"title": "Isaac de Peyster (?)",
+"by": "Frans van Doornik",
+"when": "1731",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46610",
+"year": 1731
+},
+{
+"id": "cma148961",
+"voice": "f",
+"title": "Princess Marie d'Orléans in Her Studio",
+"by": "Ary Scheffer",
+"when": "c. 1838",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1977.119",
+"year": 1843
+},
+{
+"id": "nga177073",
+"voice": "m",
+"title": "Self-Portrait",
+"by": "Thomas Sully",
+"when": "1850",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/177073",
+"year": 1850
+},
+{
+"id": "nga52444b",
+"voice": "f",
+"title": "Family Group",
+"by": "William Glackens",
+"when": "1910/1911",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/52444",
+"year": 1911
+},
+{
+"id": "met459082",
+"voice": "m",
+"title": "Portrait of Gerard de Lairesse",
+"by": "Rembrandt",
+"when": "1665–67",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/459082",
+"year": 1669
+},
+{
+"id": "nga131994",
+"voice": "m",
+"title": "Self-Portrait before a Painting of \"Amor Fedele\"",
+"by": "Giovanni Francesco Barbieri, called Guercino",
+"when": "1655",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/131994",
+"year": 1655
+},
+{
+"id": "nga46593",
+"voice": "f",
+"title": "Portrait of a Young Woman in White",
+"by": "Circle of Jacques-Louis David",
+"when": "c. 1798",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46593",
+"year": 1798
+},
+{
+"id": "nga59928",
+"voice": "f",
+"title": "Catalyntje Post",
+"by": "American 18th Century",
+"when": "c. 1747",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/59928",
+"year": 1747
+},
+{
+"id": "nga33750",
+"voice": "c",
+"title": "A Prince of Saxony",
+"by": "Lucas Cranach the Elder",
+"when": "c. 1517",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/33750",
+"year": 1517
+},
+{
+"id": "nga46125",
+"voice": "m",
+"title": "Portrait of a Young Man and His Tutor",
+"by": "Nicolas de Largillierre",
+"when": "1685",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46125",
+"year": 1685
+},
+{
+"id": "nga46140",
+"voice": "m",
+"title": "Bishop Alvise Grimani",
+"by": "Bernardo Strozzi",
+"when": "1633 or after",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46140",
+"year": 1633
+},
+{
+"id": "nga166457c",
+"voice": "c",
+"title": "Grace Allison McCurdy (Mrs. Hugh McCurdy) and Her Daughters, Mary Jane and Letitia Grace",
+"by": "Joshua Johnson",
+"when": "c. 1806",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/166457",
+"year": 1806
+},
+{
+"id": "cma150053",
+"voice": "f",
+"title": "Head of an Italian Woman",
+"by": "Jean-Léon Gérôme",
+"when": "c. 1847",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1980.264",
+"year": 1860
+},
+{
+"id": "nga166453",
+"voice": "m",
+"title": "Abraham Lincoln",
+"by": "George Peter Alexander Healy",
+"when": "1860",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/166453",
+"year": 1860
+},
+{
+"id": "nga231331",
+"voice": "m",
+"title": "Edouard Delessert",
+"by": "Jean-Léon Gérôme",
+"when": "1864",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/231331",
+"year": 1864
+},
+{
+"id": "nga71868",
+"voice": "m",
+"title": "Saint Anthony Abbot and Saint Bernardino of Siena",
+"by": "Jacopo Bellini",
+"when": "1459",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/71868",
+"year": 1459
+},
+{
+"id": "nga46482",
+"voice": "f",
+"title": "Portrait of a Lady",
+"by": "Mary Cassatt",
+"when": "c. 1887",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46482",
+"year": 1887
+},
+{
+"id": "met458997",
+"voice": "f",
+"title": "Madonna and Child with Saints Mary Magdalen and Sebastian",
+"by": "Icilio Federico Ioni",
+"when": "15th century style, made in the late 19th to early 20th century",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/458997",
+"year": 1946
+},
+{
+"id": "nga52622b",
+"voice": "f",
+"title": "Ill-Matched Lovers",
+"by": "Quentin Massys",
+"when": "c. 1520/1525",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/52622",
+"year": 1525
+},
+{
+"id": "met10531",
+"voice": "f",
+"title": "Mrs. John Winthrop",
+"by": "John Singleton Copley",
+"when": "1773",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/10531",
+"year": 1773
+},
+{
+"id": "nga42456",
+"voice": "f",
+"title": "Alsa Slade",
+"by": "Ammi Phillips",
+"when": "1816",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/42456",
+"year": 1816
+},
+{
+"id": "cma144756",
+"voice": "f",
+"title": "Madame Lerolle",
+"by": "Henri Fantin-Latour",
+"when": "1882",
+"at": "Cleveland Museum of Art",
+"page": "https://clevelandart.org/art/1969.54",
+"year": 1882
+},
+{
+"id": "nga177072c",
+"voice": "m",
+"title": "Nearing the Issue at the Cockpit",
+"by": "Horace Bonham",
+"when": "1879",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/177072",
+"year": 1879
+},
+{
+"id": "nga56148b",
+"voice": "f",
+"title": "Saint Anne with the Virgin and the Christ Child",
+"by": "Master of Frankfurt",
+"when": "c. 1511/1515",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/56148",
+"year": 1515
+},
+{
+"id": "nga46476",
+"voice": "m",
+"title": "Simon Hayem",
+"by": "Jules Bastien-Lepage",
+"when": "1875",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/46476",
+"year": 1875
+},
+{
+"id": "met438617",
+"voice": "c",
+"title": "The Children of Martin Anton Heckscher: Johann Gustav Wilhelm Moritz (1797–1865), Carl Martin Adolph (1796–1850), and Leopold (born 1792)",
+"by": "Johann Heinrich Wilhelm Tischbein",
+"when": "1803",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/438617",
+"year": 1803
+},
+{
+"id": "met12073",
+"voice": "f",
+"title": "Egyptian Woman with Earrings",
+"by": "John Singer Sargent",
+"when": "1890–91",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/12073",
+"year": 1891
+},
+{
+"id": "nga43679",
+"voice": "m",
+"title": "Hugo Reisinger",
+"by": "Anders Zorn",
+"when": "1907",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/43679",
+"year": 1907
+},
+{
+"id": "nga258",
+"voice": "f",
+"title": "Saint Catherine",
+"by": "Lorenzo Lotto",
+"when": "1522",
+"at": "National Gallery of Art, Washington",
+"page": "https://www.nga.gov/artworks/258",
+"year": 1522
+},
+{
+"id": "met436351",
+"voice": "m",
+"title": "Louis XV (1710–1774), King of France",
+"by": "French Painter",
+"when": "1755",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/436351",
+"year": 1755
+},
+{
+"id": "met11626",
+"voice": "f",
+"title": "Mrs. Gideon Tucker",
+"by": "William Sidney Mount",
+"when": "1830",
+"at": "The Met, New York",
+"page": "https://www.metmuseum.org/art/collection/search/11626",
+"year": 1830
+}
+]

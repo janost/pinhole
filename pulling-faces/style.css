@@ -1,0 +1,27 @@
+html, body { margin: 0; height: 100%; background: #090807; overflow: hidden; overscroll-behavior: none; }
+canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; cursor: grab; opacity: 0; transition: opacity .3s; -webkit-user-select: none; user-select: none; }
+.open canvas { opacity: 1; }
+canvas:active { cursor: grabbing; }
+/* Museum labels: board, a hard edge, a soft shadow. */
+.card { position: fixed; margin: 0; padding: .7em .95em .75em; background: #f4f0e6; color: #1d1a16; font: 14px/1.35 Georgia, "Times New Roman", serif; box-shadow: 0 1px 0 #fffdf6 inset, 1px 2px 0 #b9b2a0, 0 6px 18px #0009; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.open .card.on, .card:not([hidden])#sorry { opacity: 1; }
+#sign { left: 50%; bottom: max(5.5vh, 2.2rem); transform: translateX(-50%); font-size: 19px; padding: .55em 1.1em .6em; white-space: nowrap; transition: opacity .8s; }
+body:not(.open) #sign { animation: late 0s 1.2s both; }
+@keyframes late { from { opacity: 0; } to { opacity: 1; } }
+.open #sign.on { transition-delay: 1.2s; }
+#who { left: max(1.3rem, env(safe-area-inset-left)); bottom: max(1.3rem, env(safe-area-inset-bottom)); max-width: min(19rem, 56vw); }
+#who.on { pointer-events: auto; }
+#who a { color: inherit; text-decoration: none; display: block; }
+#who a:focus-visible { outline: 2px solid #b8893a; outline-offset: .5em; }
+#who b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: normal; font-style: italic; }
+#who span { display: block; }
+#who small { display: block; margin-top: .3em; font-size: 11.5px; color: #746c5d; }
+#who a:hover b { text-decoration: underline; text-underline-offset: .15em; }
+#sorry { left: 50%; top: 45%; transform: translate(-50%, -50%); font-size: 18px; width: max-content; max-width: 80vw; }
+nav { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: flex; gap: .3rem; }
+button { width: 44px; height: 44px; padding: 10px; border: 0; background: none; color: #f4f0e6; opacity: .55; cursor: pointer; transition: opacity .2s; -webkit-tap-highlight-color: transparent; }
+button:hover, button:focus-visible { opacity: 1; }
+button:focus-visible { outline: 2px solid #f4f0e6; outline-offset: -4px; }
+svg { width: 24px; height: 24px; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 1px 2px #000b); }
+[aria-pressed=true] .off, [aria-pressed=false] .on { display: none; }
+@media (max-width: 600px) { #sign { bottom: 8.5rem; font-size: 17px; white-space: normal; width: max-content; max-width: 84vw; text-align: center; box-sizing: border-box; } .card { font-size: 13px; } }
