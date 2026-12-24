@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Losing the light</title>
+<meta name="description" content="You are the light. Somebody is trying to paint you.">
+<meta name="theme-color" content="#dbd1bd">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d4f8f'/><g fill='none' stroke-linecap='round' stroke-width='3'><path stroke='%23ffd83d' d='M12 13.500a4.500 4.500 0 1 1 4 6.500 4.500 4.500 0 0 1-4-6.500z' fill='%23fff3b0'/><path stroke='%23f2b62c' d='M8 11a10 10 0 0 1 15-2M25 13a10 10 0 0 1-4 11M17 26.500A10 10 0 0 1 7 20'/></g></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="js/main.js">
+</head>
+<body>
+<canvas tabindex="0" role="img" aria-label="An oil painting that is still being painted. The light in it is where you point, and thousands of brush strokes follow it: over sunflowers, a skull, a wet street, the sea, hay, water lilies, snow, and the painter."></canvas>
+<div id="label">
+  <h1>Losing the light</h1>
+  <p>Oil on screen, still wet</p>
+  <p>You are the light. <span class="mouse">Click for another canvas.</span><span class="touch">Drag to move, tap for another canvas.</span></p>
+</div>
+<button id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Sound (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+<p class="message" id="sorry">The canvas is up, but this browser has no paint. It needs WebGL 2.</p>
+<p class="message" id="lost">The graphics card has dropped the canvas. Reload the page for a clean one.</p>
+<noscript><p class="message" style="display:block">The painter needs JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

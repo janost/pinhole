@@ -1,0 +1,21 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #dbd1bd; overscroll-behavior: none; }
+body { font: 15px/1.4 Georgia, "Times New Roman", serif; color: #2b2620; -webkit-tap-highlight-color: transparent; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: none; outline: none; }
+
+/* The card next to the painting. It goes away once the light has been moved about a little. */
+#label { position: fixed; left: max(1.6rem, env(safe-area-inset-left)); bottom: max(1.6rem, env(safe-area-inset-bottom)); max-width: min(21rem, calc(100vw - 3.2rem)); padding: .85rem 1.1rem .95rem; background: #fbf8f1; box-shadow: 0 1px 1px #0003, 0 4px 14px #0003; pointer-events: none; transition: opacity 1.2s, transform 1.2s; }
+#label h1 { margin: 0; font-size: 1.12rem; font-style: italic; font-weight: 400; }
+#label p { margin: 0; } #label p + p { margin-top: .55rem; }
+.read #label { opacity: 0; transform: translateY(.6rem); }
+.touch { display: none; } @media (hover: none) { .mouse { display: none; } .touch { display: inline; } }
+
+#sound { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); width: 2.75rem; height: 2.75rem; padding: .7rem; border: 0; border-radius: 50%; color: #2b2620; background: #fbf8f1; opacity: 0; pointer-events: none; cursor: pointer; transition: opacity .5s; }
+.sounding #sound { opacity: .75; pointer-events: auto; } .sounding.settled #sound { opacity: 0; } #sound:is(:hover, :focus-visible) { opacity: 1 !important; } #sound:focus-visible { outline: 2px solid #2b2620; outline-offset: 2px; }
+@media (hover: none) { .sounding.settled #sound { opacity: .45; } }
+#sound svg { display: block; width: 100%; height: 100%; } [aria-pressed=true] .off, [aria-pressed=false] .on { display: none; }
+
+.message { display: none; position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: min(24rem, calc(100vw - 3rem)); padding: 1rem 1.3rem; background: #fbf8f1; box-shadow: 0 4px 14px #0003; }
+.sorry #sorry, .lost #lost { display: block; } :is(.sorry, .lost) :is(#label, #sound) { display: none; }
+@media (prefers-reduced-motion: reduce) { #label { transition: opacity .3s; transform: none !important; } }
