@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do you mind?</title>
+<meta name="description" content="Every nerve cell of one real fruit fly, firing. He can see you.">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2306070c'/><path d='M16 26c-5-4-8-8-8-13a8 8 0 0 1 16 0c0 5-3 9-8 13z' fill='none' stroke='%237fe8ff' stroke-width='2'/><circle cx='16' cy='12' r='3' fill='%23ff9de2'/></svg>">
+<style>
+  html, body { margin: 0; height: 100%; background: #020205; overflow: hidden; overscroll-behavior: none; }
+  canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; cursor: none; outline: none; }
+  .type { position: fixed; margin: 0; color: #cfd6e6; font: 14px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; pointer-events: none; opacity: 0; transition: opacity 1.6s; }
+  .type.on { opacity: 1; }
+  #note { inset: auto 1rem 12vh; text-align: center; color: #e8dcc6; }
+  #hint { left: 0; right: 0; bottom: max(3.2vh, 1.4rem); margin: 0 auto; width: fit-content; max-width: min(46rem, calc(100vw - 3rem)); text-align: center; text-wrap: balance; text-shadow: 0 0 14px #020205, 0 0 4px #020205; }
+  #hint b { font-weight: 600; color: #ffd9a0; }
+  #tag { white-space: pre-line; color: #ffe9c4; font-size: 13px; line-height: 1.4; text-shadow: 0 0 10px #020205, 0 0 3px #020205; transition: opacity .3s; }
+  #tag::first-line { font-size: 19px; font-weight: 600; }
+  #who { position: fixed; right: .9rem; top: .7rem; margin: 0; font: 11px/1.5 ui-sans-serif, system-ui, sans-serif; color: #8d97ad; text-align: right; }
+  #ears { position: fixed; left: .9rem; top: .7rem; padding: .3rem; background: none; border: 0; font: 11px/1.5 ui-sans-serif, system-ui, sans-serif; color: #8d97ad; cursor: pointer; } #ears[aria-pressed=true] { color: #ffd9a0; }
+  #who summary { cursor: pointer; list-style: none; padding: .3rem; } #who summary::-webkit-details-marker { display: none; }
+  #who div { box-sizing: border-box; width: min(23rem, calc(100vw - 3rem)); padding: .8rem 1rem; background: #090b14ee; border: 1px solid #232a3e; border-radius: 6px; color: #b9c2d6; text-align: left; }
+  #who[open] div { max-height: calc(100vh - 5rem); overflow: auto; } #who b { color: #e8dcc6; font-weight: 600; }
+  #who p { margin: 0 0 .7em; } #who p:last-child { margin: 0; } #who a { color: #ffd9a0; }
+  @media (max-width: 640px) { .type { font-size: 13px; } }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="A male fruit fly made of glass, with his whole nervous system glowing inside him. A light follows the pointer; when it moves, his eyes catch it, his nerve cells fire from the eye through the brain and down the nerve cord, and his head turns to it."></canvas>
+<p id="note" class="type on" role="status">Fetching a fly</p>
+<p id="hint" class="type"></p>
+<p id="tag" class="type" role="status"></p>
+<button id="ears" type="button" aria-pressed="false">sound off</button>
+<details id="who"><summary>about him</summary><div>
+<p>He was a real fruit fly. Every nerve cell in his brain and nerve cord was traced: about 180 metres of thread. All 166,694 cells are here, and who is connected to whom. Of the thread itself you see the main branches, a third of its length.</p>
+<p><b>Left out:</b> connections of fewer than five synapses. That drops 28% of his synapses.</p>
+<p><b>My guesses, not measurements:</b> how hard the cells push each other, which I turned up until a light in his eye reaches his legs; which way each part of his eye looks; how far a joint moves when its muscle cell fires; and the rule that he turns his head to where his eye cells say the light is.</p>
+<p>The body is a model of a female fly, resized to hold his brain.</p>
+<p>Drag to turn him, scroll to come closer, click a hair or a leg to touch him, press space to blow on him. On a phone, turn him with two fingers.</p>
+<p>Nerve cells and wiring: <a href="https://male-cns.janelia.org/">Male CNS connectome</a>, FlyEM, Janelia, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplified and repacked. Body: <a href="https://github.com/TuragaLab/flybody">flybody</a>, <a href="flybody-LICENSE.txt">Apache 2.0</a>. How a cell works: after Shiu et al., Nature 634, 2024.</p>
+</div></details>
+<noscript><p class="type on" style="inset:40% 2rem auto">This is a nervous system running in the browser, so it needs JavaScript and WebGL2.</p></noscript>
+<script src="js/gl.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
