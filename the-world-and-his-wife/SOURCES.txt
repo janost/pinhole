@@ -1,0 +1,40 @@
+The world and his wife: what it is made of
+
+The Earth
+  Land and sea: NASA Blue Marble Next Generation with topography and bathymetry, July 2004 (R. Stockli, NASA Earth Observatory).
+  City lights: NASA Black Marble 2016, grey (NASA Earth Observatory / Suomi NPP VIIRS, Miguel Roman, NASA GSFC).
+  Mountains: GEBCO_08 relief as published by the NASA Earth Observatory.
+  Clouds: north of the tropics the Blue Marble cloud map of 2002 (NASA Goddard, R. Stockli), south of there one real day, 10 January 2021,
+  taken out of the VIIRS true colour picture in NASA GIBS. The two are blended between 13 and 2 degrees south, and there are no clouds
+  south of 71 degrees, where white cloud cannot be told from white ice. In the piece the clouds drift and swirl by a rule of mine, not by the weather.
+
+The Moon
+  Colour: LROC WAC mosaic, and heights: LOLA, both from the CGI Moon Kit (NASA's Scientific Visualization Studio, Ernie Wright).
+
+The sky
+  Deep Star Maps, NASA SVS 3895 (Ernie Wright). data/stars.bin is the 5,200 brightest spots on that map, without the six
+  degrees round each celestial pole; maps/sky.webp is the Milky Way with the stars taken out.
+
+  NASA material is not under copyright in the United States and free to use, with credit; NASA endorses nothing here:
+  https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+The dancers
+  Both bodies start from the MakeHuman base mesh and its targets, CC0 1.0: https://github.com/makehumancommunity/makehuman
+  The clothes, the hair, the dance and the skirt (a cloth simulation) are new.
+
+The town
+  data/towns.json is from the IANA time zone database, which is in the public domain: https://www.iana.org/time-zones
+  The page looks up the time zone of the clock it runs on. It does not ask where you are and sends nothing anywhere.
+
+The music
+  Erik Satie, Gymnopedie no. 1 (1888), public domain. Notes from the Mutopia edition by Evin Robertson, public domain.
+  Played by js/sound.js, at 72 beats a minute, with strings added.
+
+What is true and what is not
+  Each planet is wrapped once round its dancer, the right way round, but skin is not a ball, so sizes and shapes are stretched.
+  Coat tails, buttons, pearls and creases repeat the place they lie on. The two are
+  not to scale, and neither are the Sun, the distances or the height of the mountains. The near side of the Moon is the side that faces him.
+  The Moon does go red in the Earth's shadow, from all its sunrises and sunsets.
+
+workshop/ has the scripts that made the files in data/ and maps/, in this order: maps.py sky.py towns.py sculpt.py dance.py assemble.py
+skirt.py (with skirt.c) globe.py orient.py place.py air.py export.py. They expect the downloads named above in one folder.

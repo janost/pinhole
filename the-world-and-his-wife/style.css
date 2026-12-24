@@ -1,0 +1,12 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: none; outline: 0; }
+#wait { position: fixed; left: 20%; top: 35%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #fffaf0; box-shadow: 0 0 24px 8px #ffe9c0a0; animation: wait 2.6s ease-in-out infinite alternate; transition: opacity .8s; pointer-events: none; }
+@keyframes wait { from { transform: scale(.5); } }
+.on #wait, .off #wait { opacity: 0; animation: none; }
+@media (prefers-reduced-motion: reduce) { #wait { animation: none; } }
+button { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 50%; background: none; color: #cfe0ff; opacity: 0; cursor: pointer; transition: opacity .6s; -webkit-tap-highlight-color: transparent; }
+.on button { opacity: .55; } button:hover, button:focus-visible { opacity: 1; } button:focus-visible { outline: 2px solid currentColor; }
+button svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+button[aria-pressed=true] .no { display: none; }
+p { position: fixed; inset: auto 0 12vh; margin: 0; padding: 0 24px; text-align: center; color: #cfe0ff; font: 18px/1.5 Georgia, "Times New Roman", serif; }
+[hidden] { display: none; } .off button { display: none; }
