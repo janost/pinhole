@@ -1,0 +1,12 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1c1147; color: #fff1cf; font: 18px/1.4 "Fira Sans", system-ui, sans-serif; overscroll-behavior: none; }
+canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
+canvas.bare { cursor: none !important; }
+#hush { position: fixed; right: 12px; bottom: 12px; width: 44px; height: 44px; padding: 11px; border: 0; border-radius: 50%; background: #0006; color: #fff; opacity: .55; cursor: pointer; transition: opacity .2s; }
+#hush:is(:hover, :focus-visible) { opacity: 1; }
+#hush:focus-visible { outline: 2px solid #fff; }
+#hush svg { display: block; fill: currentColor; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+#hush .w { fill: none; }
+#hush[aria-pressed=true] .w { display: none; }
+#sorry, #lost { position: fixed; inset: auto 0 8vh; margin: 0 auto; padding: .6em 1em; width: fit-content; max-width: 30em; box-sizing: border-box; border-radius: .5em; background: #000a; text-align: center; display: none; }
+.sorry #sorry, .lost #lost { display: block; }
+.sorry #hush { display: none; }

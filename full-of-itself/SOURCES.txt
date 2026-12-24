@@ -1,0 +1,12 @@
+Full of itself
+
+The words on the title bars are outlines from Fira Sans SemiBold, copyright The Mozilla Foundation, Telefonica S.A., Carrois Corporate GbR and
+bBox Type GmbH, under the SIL Open Font License 1.1 (FiraSans-OFL.txt). workshop/title.py turned them into a path.
+
+Everything else is made here. Nothing is loaded from anywhere else.
+
+Two ideas are older than this piece:
+- A picture made of a few small copies of itself: John Hutchinson, "Fractals and self similarity" (1981), and Michael Barnsley's collage theorem (1985).
+- A tune that is heard again in its own every second note: Tom Johnson, "Self-Similar Melodies" (1996). The tune here is a new one.
+
+workshop/walk.c is the source of js/walk.wasm. build.sh compiles it.
