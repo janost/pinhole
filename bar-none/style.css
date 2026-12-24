@@ -1,0 +1,24 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+#glass { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.held #glass { cursor: grabbing; }
+nav { position: fixed; right: max(.7rem, env(safe-area-inset-right)); bottom: max(.7rem, env(safe-area-inset-bottom)); display: flex; }
+button { width: 2.9rem; height: 2.9rem; padding: .7rem; border: 0; border-radius: 50%; background: none; color: #fff; opacity: .55; cursor: pointer; transition: opacity .2s, color .5s, background .5s; -webkit-tap-highlight-color: transparent; }
+button:is(:hover, :focus-visible) { opacity: 1; }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.bare nav { gap: .3rem; } .bare button { background: #e2dfd6; color: #111; opacity: 1; }
+svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+#turn g { transform: rotate(var(--at, 0deg)); transform-origin: 12px 12px; transition: transform 1.2s cubic-bezier(.3, 0, .2, 1); }
+#lift path { transition: opacity .3s; } #lift[aria-pressed=true] path { opacity: 0; }
+#sound .on, #sound[aria-pressed=true] .off { display: none; } #sound[aria-pressed=true] .on { display: inline; }
+#say { position: fixed; inset: auto 0 45%; margin: auto; width: fit-content; max-width: 26em; padding: 1em; color: #ddd; font: 1rem/1.5 Georgia, serif; text-align: center; }
+#say[hidden] { display: none; }
+#plates { display: none; }
+@media print {
+  @page { size: landscape; margin: 8mm; }
+  html, body { height: auto; background: #fff; overflow: visible; }
+  #glass, nav, #say { display: none; }
+  #plates { display: block; }
+  figure { margin: 0; break-after: page; break-inside: avoid; } figure:last-child { break-after: auto; }
+  #plates canvas { display: block; width: 256mm; height: auto; image-rendering: pixelated; }
+  figcaption { margin-top: 3mm; color: #000; font: 10pt/1.4 Georgia, serif; }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bar none</title>
+<meta name="description" content="A sheet of paper with nothing on it, and some bars. Everybody is in there.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6'/><path d='M7 5v22M16 5v22M25 5v22' stroke='%23ff8a2b' stroke-width='3.600' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="glass" aria-label="A sheet of paper with nothing on it" role="img"></canvas>
+<nav aria-label="The bars">
+<button id="turn" type="button" aria-label="Turn the bars"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.500"/><g><path d="M7 5.500v13M12 3.500v17M17 5.500v13"/></g></svg></button>
+<button id="lift" type="button" aria-label="Take the bars away" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="1"/><path d="M7 3v18M12 3v18M17 3v18"/></svg></button>
+<button id="sound" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16.500 9a4.500 4.500 0 0 1 0 6M19.500 6a9 9 0 0 1 0 12"/><path class="off" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
+<button id="print" type="button" aria-label="Print it on paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H3V9h18v8h-4M7 14h10v7H7z"/></svg></button>
+</nav>
+<section id="plates">
+<figure><canvas id="film" width="2" height="2"></canvas><figcaption>Print this page on paper and the next one on clear film, both at the same size. Lay the bars on top, line them up, and move them slowly to the right: <span id="whom"></span>.</figcaption></figure>
+<figure><canvas id="bars" width="2" height="2"></canvas><figcaption>The bars, for clear film.</figcaption></figure>
+</section>
+<p id="say" role="status" hidden></p>
+<noscript><p id="say">This piece is drawn with JavaScript and WebGL2.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

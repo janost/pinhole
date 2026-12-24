@@ -1,0 +1,14 @@
+The animals and the man
+  From the free game 0 A.D. by Wildfire Games, https://play0ad.com and http://www.wildfiregames.com/
+  Copyright (C) Wildfire Games. Creative Commons Attribution-ShareAlike 3.0, http://creativecommons.org/licenses/by-sa/3.0/
+  Their models, walks and painted skins: tiger, African bush elephant and calf, giraffe, hawk, crocodile, horse, polar bear, fin whale, deer,
+  sheep, rabbit, shark, and a citizen of Athens. cast/LICENSE.txt is the note that comes with their art.
+  Changes: the surfaces are subdivided and smoothed, the walks sampled to one loop, the skins turned to grey, and everything packed into small
+  binary files (workshop/bake.py). The whale got a new swimming motion. The files in cast/ stay under the same licence, CC BY-SA 3.0.
+  workshop/fetch.sh gets the originals.
+
+Everything else, sound included, is made by the code in js/.
+
+About the trick
+  Moving bars over a picture cut into strips has been a toy since the 1890s. Printing chance on one sheet and the key to it on another is visual
+  cryptography, after Moni Naor and Adi Shamir (1994). Smearing a walk over a single plate is Etienne-Jules Marey's, 1882.
