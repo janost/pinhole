@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Highly strung</title>
+<meta name="description" content="There is no cat. It is only string.">
+<meta name="theme-color" content="#000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7'/><path d='M5 27 8 4l7 9h2l7-9 3 23M3 19l26-3M3 16l26 3M8 4l19 23M24 4 5 27' fill='none' stroke='%23ffb01f' stroke-width='1.300'/></svg>">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  canvas:active { cursor: grabbing; }
+  canvas[hidden] { display: none; }
+  button { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 50%; background: #000a; color: #fff; cursor: pointer; opacity: .8; }
+  button:hover, button:focus-visible { opacity: 1; } button:focus-visible { outline: 2px solid #fff; }
+  button svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  button[aria-pressed=true] .off, button[aria-pressed=false] .on { display: none; }
+  p { position: fixed; inset: 0; display: grid; place-content: center; margin: 0; padding: 2em; color: #eee; font: 18px/1.5 Georgia, serif; text-align: center; } p[hidden] { display: none; }
+</style>
+</head>
+<body>
+<canvas role="img" aria-label="A cat, made of thousands of straight strings pinned to the edges of the window. Stroke it, pluck it or pull it. The letter keys play the strings."></canvas>
+<button type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+<p hidden></p>
+<noscript><p>There is no cat without JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
