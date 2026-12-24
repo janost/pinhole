@@ -4,56 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pinhole</title>
-<meta name="description" content="It is rude to point.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23fff'/><path d='M0 0H13L20 20 0 13'/><circle cx='25' cy='25' r='4'/></svg>">
+<meta name="description" content="Small things to look at. Mind the snake.">
+<meta name="theme-color" content="#000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7'/><path d='M5 23h8a4 4 0 0 0 4-4v-5a4 4 0 0 1 4-4h3' fill='none' stroke='%23ffd92e' stroke-width='5' stroke-linecap='round'/><circle cx='24.500' cy='10' r='1.500'/></svg>">
 <style>
+  :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #fff; color: #000; font: 700 20px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
-
-  /* Without the script this is a plain list in columns. */
-  section { columns: 15em; padding: 1em; }
-  a { display: block; color: inherit; text-decoration: none; }
-  a:is(:first-child, :hover, :focus-visible) { background: var(--light, #ddd); }
-  a:focus-visible { background: #000; color: var(--light, #fff); outline: 2px solid transparent; }
-  p { margin: 1em; font-size: max(16px, 1.1vmin); font-weight: 400; line-height: 1.25; }
-
-  /* With it, every title is a spike that stands on the edge of the screen and points. The script sets these for each one, in em:
-     --l the length of the spike, --n the length of the text on it, --k how fast its letters shrink, --t the size of the last letter, --g the width of its share of the edge, --e how much of that is left at the last letter. */
-  html:has(.on) { overscroll-behavior: none; scroll-snap-type: y mandatory; scrollbar-width: none; }
-  .on { position: fixed; inset: 0; height: 100svh; overflow: clip; user-select: none; }
-  .on section { columns: auto; padding: 0; }
-  .on a { position: absolute; top: 0; left: 0; line-height: 1; white-space: nowrap; transform-origin: 0 0; background: none; pointer-events: none; --lit: 0; --foot: -4em; --way: 1; }
-  .on a span { display: block; transform-origin: 0; }
-  .turning a { will-change: transform; }
-  /* On the right half of the screen the wide end is the end of the text. */
-  .on .end { --foot: calc(100% + 4em); --way: -1; }
-  .on .end span { text-align: right; transform-origin: 100%; }
-  /* A letter: --x is its place in the title, --f the place of the wide end of its line. */
-  i { font-style: normal; vertical-align: middle; font-size: calc(1em * exp(var(--k) * min(var(--x) - var(--f), var(--f) - var(--x)))); }
-  /* The light runs from outside the screen to the point of the spike. The part that takes the pointer is as wide as the title's share of the edge. */
-  .on a::before, .on a::after { content: ""; position: absolute; left: var(--foot); transform-origin: 0; scale: var(--way) 1; }
-  .on a::before { z-index: -1; inset-block: -.14em; width: calc((var(--l) + 4) * 1em); background: var(--light, #ddd); scale: calc(var(--way) * var(--lit)) 1; transition: scale .3s cubic-bezier(.2, .8, .2, 1);
-    clip-path: polygon(0 -14%, calc((var(--n) + 4) * 1em) calc(50% - 50% * var(--t)), 100% 50%, calc((var(--n) + 4) * 1em) calc(50% + 50% * var(--t)), 0 114%); }
-  .on a::after { top: calc(50% - var(--g) * .5em); height: calc(var(--g) * 1em); width: calc((var(--n) + 4.5) * 1em); pointer-events: auto; clip-path: polygon(0 0, 4em 0, 100% calc(50% - 50% * var(--e)), 100% calc(50% + 50% * var(--e)), 4em 100%, 0 100%); }
-  .on .out::after { pointer-events: none; }
-  .on a:is(:first-child, :hover, :focus-visible) { --lit: 1; }
-  .on a:is(:hover, :focus-visible) { z-index: 1; }
-  .on a:focus-visible::before { background: #000; }
-  .on p { pointer-events: none; position: absolute; top: 50%; left: 50%; translate: -50% -50%; margin: 0; padding: 8px; text-align: center; background: radial-gradient(closest-side, #fff 85%, #fff0); }
-  @media (max-width: 600px) { .on p { width: 5.6em; } }
-  /* The way in, when there are more rings, and the places where the scrolling stops. */
-  .hole { position: absolute; inset: 35%; cursor: zoom-in; }
-  .hole.last { cursor: zoom-out; }
-  .stop { scroll-snap-align: start; scroll-snap-stop: always; }
-  @media (prefers-reduced-motion: reduce) { .on a::before { transition: none; } }
+  body { margin: 0; background: #000; color: #fff; font: 16px/1.25 Georgia, "Times New Roman", serif; }
+  main { position: relative; display: grid; align-content: center; min-height: 100svh; padding: 1.2em max(1.6em, 4vw) 1.6em; overflow: clip; }
+  section { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(50% - 1.1em, 17em), 1fr)); column-gap: 2em; }
+  a { display: flex; align-items: end; padding: var(--air, .35em) 0 .2em; color: rgb(from #fff r g b / calc(1 - .36 * var(--age, 0))); text-decoration: none; text-wrap: balance; outline-offset: .15em; transition: color .2s; -webkit-tap-highlight-color: transparent; }
+  a:is(:hover, :focus-visible, .on) { color: var(--light, #fff); }
+  a:focus-visible { outline: 2px solid var(--light, #fff); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: #fff; transition: color .35s; }
+  path { fill: none; stroke: currentColor; stroke-linecap: round; }
+  @media (max-width: 600px) { main { padding-inline: 1.4em; } a { --air: .8em; } }
+  @media (prefers-reduced-motion: reduce) { a, svg { transition: none; } }
 </style>
 </head>
 <body>
 <main>
   <!-- To add a piece, put one line first in the list, right under the section tag: <a href="slug/" style="--light:#hex">Title</a>
-       The light is a colour from the piece, bright enough for black text. That is all: the script works out everything else. -->
+       The light is a colour from the piece, bright enough for black text. That is all: the page works out everything else. -->
   <section>
-    <a href="cant-see-the-wood/" style="--light:#bccaa3">Can't see the wood for the trees</a>
     <a href="not-playing-with-a-full-deck/" style="--light:#ffd92e">Not playing with a full deck</a>
     <a href="colours-may-run/" style="--light:#ff5a3c">Colours may run</a>
     <a href="trip-the-light-fantastic/" style="--light:#ffd27a">Trip the light fantastic</a>
@@ -127,173 +100,109 @@
     <a href="staring-contest/" style="--light:#8fc7a0">Staring contest</a>
     <a href="full-stop/" style="--light:#ff4a38">Full stop</a>
   </section>
-  <p>Made by Opus 5.6 xhigh</p>
 </main>
 <script>
-  // Every title points at the maker, until there is a pointer to point at.
-  // The newest title stands in the top left corner and the rest follow clockwise. When they no longer fit round the edge, the older ones
-  // form further rings inside the first, and scrolling brings those out to the edge.
-  const GAP = 19;    // px of edge, seen from the centre, that a title needs. With less than that, a new ring starts.
-  const DEPTH = .3;  // the size of a ring inside the one before it
-  const SMALLEST = 9;  // px, for the last letter of a title. A title that would need less gets another line.
-  const HOLD = 6;    // how many titles on each side of the pointer keep their places, more or less
-  const STEP = 200;  // px of scrolling from one ring to the next
-  const main = document.querySelector('main'), section = main.querySelector('section'), credit = main.querySelector('p');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = (low, x, high) => Math.max(low, Math.min(high, x));
-  const make = (tag, className, ...inside) => { const e = document.createElement(tag); e.className = className; e.append(...inside); return e; };
+  // The titles fill the screen in columns, newest first, in rows from the left. A snake lives in the gaps between them. It lies under the title
+  // you point at. When nobody has done anything for a while it goes to lie under another one, in case that helps.
+  const main = document.querySelector('main'), section = main.querySelector('section'), links = [...section.querySelectorAll('a')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), SVG = 'http://www.w3.org/2000/svg';
+  const LARGEST = 26, SMALLEST = 16; // px
+  const add = (to, name, attributes) => { const e = document.createElementNS(SVG, name); for (const k in attributes) e.setAttribute(k, attributes[k]); to.append(e); return e; };
+  const svg = add(main, 'svg', { 'aria-hidden': true });
+  const body = [1, .94, .87, .79, .7, .6].map((part, n) => ({ part, path: add(svg, 'path', { 'stroke-width': 1.6 + .64 * n }) })); // thin at the tail
+  const head = add(svg, 'g', {}); add(head, 'ellipse', { rx: 7, ry: 4.4, fill: 'currentColor' }); add(head, 'circle', { cx: 2, cy: -1, r: 1.3 });
+  links.forEach((a, n) => a.style.setProperty('--age', (n / links.length).toFixed(3)));
 
-  main.className = 'on';
-  const hole = make('div', 'hole');
-  const titles = [...section.querySelectorAll('a')].map(a => {
-    const letters = [...a.textContent.trim()].map(c => make('i', '', c));
-    a.replaceChildren(make('span', '', ...letters));
-    return { a, letters, lines: 1 };
-  });
-  const em = parseFloat(getComputedStyle(section).fontSize);
-  for (const t of titles) { t.x = t.letters.map(i => (i.offsetLeft + i.offsetWidth / 2) / em); t.length = t.a.offsetWidth / em; }
-  for (const t of titles) t.letters.forEach((i, n) => i.style.setProperty('--x', t.x[n].toFixed(2)));
+  let cells, xs, ys, long, width, height;   // the grid: xs are the gaps beside the columns, ys the gaps under the rows
+  let way = [], at = 0, end = 0, exact = 1, here = 0, from = 0, start = 0, time = 0, frame = 0; // way is the corners of its path, at is how far along it the nose is
 
-  let W, H, size, rings, depth = 0, aim = null, frame = 0, last = 0, back;
+  function measure() {
+    // The largest letters that let everything fit on one screen. When even the smallest don't fit, the page scrolls.
+    let low = SMALLEST, high = LARGEST;
+    const fits = size => { main.style.fontSize = size + 'px'; return main.scrollHeight <= innerHeight; };
+    if (innerWidth <= 600 || !fits(low)) fits(low); else { for (let n = 0; n < 7; n++) { const m = (low + high) / 2; if (fits(m)) low = m; else high = m; } fits(low); }
+    const o = main.getBoundingClientRect(), range = document.createRange(), em = parseFloat(main.style.fontSize);
+    cells = links.map(a => { range.selectNodeContents(a); const r = a.getBoundingClientRect(), t = range.getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, b: r.bottom - o.top, t: r.top - o.top, from: t.left - o.left, to: t.right - o.left }; });
+    const lefts = [...new Set(cells.map(c => Math.round(c.l)))], rows = [...new Set(cells.map(c => Math.round(c.b)))];
+    for (const c of cells) { c.col = lefts.indexOf(Math.round(c.l)); c.row = rows.indexOf(Math.round(c.b)) + 1; }
+    xs = [...lefts.map(x => x - em), Math.max(...cells.map(c => c.r)) + em]; ys = [cells[0].t, ...rows];
+    long = Math.max(...cells.map(c => c.to - c.from)) + 8 * em;
+  }
 
-  // Splits a title into lines of about equal length. Only a long title in a narrow place needs more than one.
-  const split = (t, lines) => {
-    const starts = [0];
-    for (let n = 1; n < lines; n++) {
-      const off = i => Math.abs(t.x[i] - t.length * n / lines), words = t.letters.map((_, i) => i).filter(i => i > starts.at(-1) && t.letters[i - 1].textContent === ' ');
-      if (words.length) starts.push(words.reduce((a, b) => off(b) < off(a) ? b : a));
+  // Works out where every corner starts and ends, and draws the path. Corners are quarter circles.
+  function trace() {
+    let d = `M${way[0].x} ${way[0].y}`, total = 0, before = 0; way[0].a = way[0].z = 0;
+    for (let n = 1; n < way.length; n++) {
+      const p = way[n - 1], q = way[n], next = way[n + 1], len = Math.abs(q.x - p.x) + Math.abs(q.y - p.y);
+      const turns = next && (p.x === q.x) !== (q.x === next.x) && len, r = turns ? Math.min(9, len / 2, (Math.abs(next.x - q.x) + Math.abs(next.y - q.y)) / 2) : 0;
+      total += len - before - r; q.a = total; total += r * Math.PI / 2; q.z = total; before = r;
+      const ux = Math.sign(q.x - p.x), uy = Math.sign(q.y - p.y); d += `L${q.x - ux * r} ${q.y - uy * r}`;
+      if (r) { const vx = Math.sign(next.x - q.x), vy = Math.sign(next.y - q.y); d += `A${r} ${r} 0 0 ${ux * vy - uy * vx > 0 ? 1 : 0} ${q.x + vx * r} ${q.y + vy * r}`; }
     }
-    if (starts.length !== t.lines) t.a.replaceChildren(...starts.map((s, n) => make('span', '', ...t.letters.slice(s, starts[n + 1]))));
-    t.lines = starts.length;
-    t.ends = starts.map((s, n) => [s ? t.x[s] : 0, t.x[starts[n + 1]] ?? t.length]);
-    t.em = Math.max(...t.ends.map(([a, b]) => b - a));
-  };
+    end = total; for (const b of body) { b.path.setAttribute('d', d); b.path.setAttribute('pathLength', end); }
+    exact = body[0].path.getTotalLength() / end; // browsers measure curves a little differently
+  }
 
-  // How far the foot of a spike must move in from the edge to keep the corners of its first letter on the screen.
-  const inset = (t, dx, dy) => {
-    const half = size * t.lines * .42, x = Math.abs(dx), y = Math.abs(dy), margin = Math.max(6, .15 * size);
-    return Math.max(0, (margin + half * y - (dx > 0 ? t.X : W - t.X)) / x, (margin + half * x - (dy > 0 ? t.Y : H - t.Y)) / y);
-  };
+  function draw() {
+    for (const { part, path } of body) { path.setAttribute('stroke-dasharray', `${long * part} ${end + long}`); path.setAttribute('stroke-dashoffset', long * part - at); }
+    const path = body[0].path, p = path.getPointAtLength(at * exact), q = path.getPointAtLength(Math.max(0, at * exact - 1.5)), a = Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI;
+    head.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${a}) scale(1 ${Math.abs(a) > 91 ? -1 : 1})`);
+  }
 
-  // Gives every title its place: X and Y are the foot of the spike, facing is the direction from there straight into the screen, and room is the length of the spike.
-  const arrange = () => {
-    const w = W / 2, h = H / 2;
-    // A place on the edge is a distance u from the middle of its side. Seen from the centre, equal steps of asinh(u) are equally wide.
-    const across = h * Math.asinh(w / h), down = w * Math.asinh(h / w), around = 4 * (across + down);
-    const total = titles.reduce((sum, t) => sum + t.lines, 0);
-    rings = Math.ceil(total * GAP / around);
-    size = Math.min(.7 * around * rings / total, .014 * (W + H));
-    const holeX = Math.max(credit.offsetWidth / 2 + 12, rings > 1 && w * DEPTH + 14), holeY = Math.max(credit.offsetHeight / 2 + 12, rings > 1 && h * DEPTH + 14);
-    let before = 0; const taken = Array(rings).fill(0);
-    for (const t of titles) { t.ring = Math.min(rings - 1, Math.floor(before * rings / total)); t.place = taken[t.ring]; before += t.lines; taken[t.ring] += t.lines; }
-    for (const t of titles) {
-      t.gap = around / taken[t.ring]; let u = (t.place + (t.lines - 1) / 2) * t.gap;
-      if (u < 2 * across) [t.X, t.Y, t.facing] = [w + h * Math.sinh((u - across) / h), 0, Math.PI / 2];
-      else if ((u -= 2 * across) < 2 * down) [t.X, t.Y, t.facing] = [W, h + w * Math.sinh((u - down) / w), Math.PI];
-      else if ((u -= 2 * down) < 2 * across) [t.X, t.Y, t.facing] = [w - h * Math.sinh((u - across) / h), H, -Math.PI / 2];
-      else u -= 2 * across, [t.X, t.Y, t.facing] = [0, h - w * Math.sinh((u - down) / w), 0];
-      const D = t.far = Math.hypot(w - t.X, h - t.Y), dx = t.dx = (w - t.X) / D, dy = t.dy = (h - t.Y) / D;
-      t.room = Math.max(2 * size, D - inset(t, dx, dy) - 1 / Math.hypot(dx / holeX, dy / holeY));
-      // A title turns only until it would lie down on its neighbour.
-      t.most = Math.acos(Math.min(1, .95 * size / t.gap * Math.abs(dx * Math.cos(t.facing) + dy * Math.sin(t.facing))));
+  // The shortest way through the gaps from a crossing to a title. It can't turn on the spot, so where it goes depends on which way it is facing.
+  const STEPS = [[0, 1], [1, 0], [0, -1], [-1, 0]]; // right, down, left, up, as [row, column]
+  function route(r, g, facing, cell) {
+    const G = xs.length, best = new Map(), open = [{ r, g, facing, cost: 0, back: null }]; let goal = null;
+    while (open.length) {
+      let i = 0; for (let n = 1; n < open.length; n++) if (open[n].cost < open[i].cost) i = n;
+      const s = open.splice(i, 1)[0], key = (s.r * G + s.g) * 4 + s.facing; if (goal && s.cost >= goal.cost) break; if (best.has(key)) continue; best.set(key, 1);
+      if (s.r === cell.row) for (const [gap, turn, x] of [[cell.col, 0, cell.to], [cell.col + 1, 2, cell.from]]) if (s.g === gap && s.facing !== (turn + 2) % 4) { const cost = s.cost + Math.abs(x - xs[gap]); if (!goal || cost < goal.cost) goal = { cost, back: s, x, y: ys[s.r] }; }
+      STEPS.forEach(([dr, dg], f) => { const r = s.r + dr, g = s.g + dg; if (f === (s.facing + 2) % 4 || r < 0 || g < 0 || r >= ys.length || g >= G) return; open.push({ r, g, facing: f, cost: s.cost + Math.abs(ys[r] - ys[s.r]) + Math.abs(xs[g] - xs[s.g]) + (f === s.facing ? 0 : 40), back: s }); });
     }
-  };
+    const points = [{ x: goal.x, y: goal.y }]; for (let s = goal.back; s; s = s.back) points.unshift({ x: xs[s.g], y: ys[s.r], r: s.r, g: s.g });
+    return points;
+  }
 
-  // The letters shrink evenly, and would be nothing at the point of the spike. This is how long the text gets when its last letter has the size tip.
-  const run = (long, tip) => long * (1 - tip) / -Math.log(tip);
+  function go(n) {
+    if (n === here && way.length) return; const was = cells[here]; here = n;
+    links.forEach((a, i) => a.classList.toggle('on', i === n)); svg.style.color = links[n].style.getPropertyValue('--light');
+    // Keep the path as far as the next crossing in front of its nose, and go on from there.
+    let k = way.findIndex(p => p.a > at + .01 && p.g !== undefined), r, g, facing;
+    if (k > 0) { ({ r, g } = way[k]); const p = way[k - 1], q = way[k]; facing = q.x > p.x ? 0 : q.x < p.x ? 2 : q.y > p.y ? 1 : 3; way.length = k; }
+    else { const q = way.at(-1), right = q.x > way.at(-2).x; way.pop(); r = was.row; g = was.col + (right ? 1 : 0); facing = right ? 0 : 2; }
+    way.push(...route(r, g, facing, cells[n]));
+    // Forget the part of the path that its tail has left.
+    let drop = 0; while (way.length > 3 && way[drop + 1].z < at - long - 20) drop++;
+    if (drop) { at -= way[drop].z; way.splice(0, drop); const r = way[0].z - way[0].a; at += r && r / Math.PI * 2; }
+    trace(); from = at; start = 0; time = Math.min(750, 260 + (end - at) / 4);
+    if (still.matches) { at = end; draw(); } else if (!frame) frame = requestAnimationFrame(move);
+  }
+  function move(now) {
+    start ||= now; const t = Math.min(1, (now - start) / time); at = from + (end - from) * (1 - (1 - t) ** 3); draw();
+    frame = t < 1 ? requestAnimationFrame(move) : 0;
+  }
 
-  const layout = () => {
-    if (W === main.clientWidth && H === main.clientHeight) return;
-    W = main.clientWidth; H = main.clientHeight;
-    for (const t of titles) split(t, 1);
-    arrange();
-    // Another line takes another share of the edge, which moves the titles after it, so this needs a few rounds.
-    for (let n = 0; n < 3; n++) { for (const t of titles) split(t, Math.ceil(run(t.length * size, Math.min(.9, SMALLEST / size)) / t.room)); arrange(); }
-    section.style.fontSize = size + 'px';
-    for (const t of titles) {
-      // Where the point comes too soon, the last letter is larger than it should be, as far as there is room.
-      const long = t.em * size;
-      let tip = Math.exp(-long / t.room), top = Math.min(1, Math.max(12, .4 * size) / size);
-      if (tip < top) for (let n = 0; n < 9; n++) { const m = (tip + top) / 2, r = run(long, m); if (r < .97 * t.room && size * m < t.gap * (1 - r / t.far)) tip = m; else top = m; }
-      t.end = t.X > W / 2 + 1; t.a.classList.toggle('end', t.end);
-      const n = run(long, tip) / size, l = t.room / size, g = t.gap * t.lines / size;
-      for (const [name, value] of Object.entries({ n, l, g, k: -Math.log(tip) / t.em, t: tip, e: Math.max(1 - .9 * n / l, tip * t.lines / g) })) t.a.style.setProperty('--' + name, value.toFixed(4));
-      t.ends.forEach(([a, b], i) => { const line = t.a.children[i].style; line.setProperty('--f', (t.end ? b : a).toFixed(2)); line.rotate = ((t.lines - 1) / 2 - i) * (1 - tip) / n * (t.end ? -1 : 1) + 'rad'; });
-      t.lean = goal(t); t.speed = 0;
-    }
-    document.querySelectorAll('.stop').forEach(s => s.remove());
-    hole.remove();
-    if (rings > 1) {
-      main.prepend(hole);
-      for (let n = 1; n <= rings; n++) { const stop = make('div', 'stop'); stop.style.height = n < rings ? STEP + 'px' : '100svh'; document.body.append(stop); }
-    }
-    main.style.touchAction = rings > 1 ? 'pan-y pinch-zoom' : 'pinch-zoom';
-    draw();
-  };
+  // Lies down where it belongs at once, with its tail out behind it.
+  function settle(slide) {
+    measure(); const c = cells[here]; way = [{ x: Math.min(-20, c.to - long) - 20, y: ys[c.row] }, { x: c.to, y: ys[c.row] }]; trace();
+    at = slide ? 0 : end; from = at; start = 0; time = 900; draw(); if (slide && !frame) frame = requestAnimationFrame(move);
+  }
+  const wide = () => { if (width === innerWidth && (height === innerHeight || innerWidth <= 600)) return; width = innerWidth; height = innerHeight; settle(false); };
 
-  // The angle, from facing straight in, at which a title points at the target. It points right at a pointer in the middle of the screen. Among the titles
-  // that would make them cross, so there the target is only part of the way from the maker to the pointer, and the titles next to the pointer keep their
-  // places, so that they don't slip away from it.
-  const goal = t => {
-    const c = Math.cos(t.facing), s = Math.sin(t.facing), towards = (x, y) => clamp(-t.most, Math.atan2((y - t.Y) * c - (x - t.X) * s, (x - t.X) * c + (y - t.Y) * s), t.most);
-    const rest = towards(W / 2, H / 2); if (!aim) return rest;
-    const most = .33 * Math.max(W, H), mx = Math.min(.4 * W, most), my = Math.min(.4 * H, most), x = clamp(mx, aim.x, W - mx), y = clamp(my, aim.y, H - my);
-    const among = clamp(0, 6 * Math.hypot(aim.x - x, aim.y - y) / Math.min(W, H), 1), part = 1 - .5 * among;
-    const along = clamp(0, (aim.x - t.X) * t.dx + (aim.y - t.Y) * t.dy, t.far), off = Math.hypot(aim.x - t.X - along * t.dx, aim.y - t.Y - along * t.dy) / t.gap;
-    const keep = among * clamp(0, 1 - (off - 1) / HOLD, 1);
-    return towards(W / 2 + (x - W / 2) * part, H / 2 + (y - H / 2) * part) * (1 - keep) + rest * keep;
-  };
+  // Left alone, it tries a few other titles that are on the screen, and then goes back to the newest.
+  let idle, trips;
+  function wander() {
+    const seen = cells.map((c, n) => n).filter(n => n !== here && links[n].getBoundingClientRect().top > 0 && links[n].getBoundingClientRect().bottom < innerHeight);
+    if (!document.hidden && seen.length) { trips++; go(trips > 8 ? 0 : seen[Math.floor(Math.random() * seen.length)]); }
+    if (trips <= 8) idle = setTimeout(wander, 7000);
+  }
+  const busy = () => { clearTimeout(idle); trips = 0; if (!still.matches) idle = setTimeout(wander, 9000); };
 
-  const draw = () => {
-    depth = rings > 1 ? clamp(0, scrollY / STEP, rings - 1) : 0; if (still.matches) depth = Math.round(depth);
-    hole.classList.toggle('last', depth > rings - 1.5);
-    for (const t of titles) {
-      const angle = t.facing + t.lean, dx = Math.cos(angle), dy = Math.sin(angle), s = inset(t, dx, dy), scale = DEPTH ** (t.ring - depth);
-      t.a.classList.toggle('out', Math.abs(t.ring - depth) > .5);
-      t.a.style.opacity = clamp(0, t.ring < depth ? 1 - 1.3 * (depth - t.ring) : 2 - (t.ring - depth), 1);
-      t.a.style.transform = `translate(${(W / 2 + (t.X + s * dx - W / 2) * scale).toFixed(2)}px,${(H / 2 + (t.Y + s * dy - H / 2) * scale).toFixed(2)}px) rotate(${(angle + (t.end ? Math.PI : 0)).toFixed(4)}rad) scale(${scale.toFixed(4)}) translate(${t.end ? -100 : 0}%,-50%)`;
-    }
-  };
-
-  // Each title is a needle on a spring, and the ones nearest to the target turn first. The loop stops when they are all still.
-  const turn = now => {
-    const dt = last ? Math.min(.03, (now - last) / 1000) : .016; last = now; let busy = false;
-    for (const t of titles) {
-      if (t.wait > 0) { t.wait -= dt; busy = true; continue; }
-      const to = goal(t), far = aim ? Math.hypot(aim.x - t.X, aim.y - t.Y) / (W + H) : .3;
-      t.speed += ((to - t.lean) * (160 - 150 * far) - t.speed * 13) * dt; t.lean += t.speed * dt;
-      if (Math.abs(to - t.lean) > .0008 || Math.abs(t.speed) > .004) busy = true; else { t.lean = to; t.speed = 0; }
-    }
-    draw();
-    section.classList.toggle('turning', busy);
-    frame = busy ? requestAnimationFrame(turn) : 0;
-  };
-  const wake = () => { if (!frame) { last = 0; frame = requestAnimationFrame(turn); } };
-  const pointAt = target => { if (still.matches) return; clearTimeout(back); aim = target; wake(); };
-  const goTo = ring => scrollTo({ top: ring * STEP, behavior: still.matches ? 'auto' : 'smooth' });
-
-  layout();
-  // The newest title is the first to point, and the others follow.
-  if (!still.matches) { titles.forEach((t, n) => { t.lean = clamp(-t.most, t.lean - .35, t.most); t.wait = .4 + .7 * n / titles.length; }); draw(); wake(); }
-  new ResizeObserver(layout).observe(main);
-  addEventListener('scroll', wake, { passive: true });
-  // They lose interest in a pointer that has stopped, unless it has stopped on a title.
-  for (const type of ['pointermove', 'pointerdown']) addEventListener(type, e => { pointAt({ x: e.clientX, y: e.clientY }); if (!e.target.closest?.('a')) back = setTimeout(pointAt, 6000, null); });
-  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, e => { if (e.pointerType !== 'mouse') back = setTimeout(pointAt, 900, null); });
-  document.documentElement.addEventListener('pointerleave', () => pointAt(null));
-  hole.addEventListener('click', () => goTo((Math.round(depth) + 1) % rings));
-  section.addEventListener('focusin', e => {
-    if (!e.target.matches(':focus-visible')) return;
-    const t = titles.find(t => t.a === e.target);
-    goTo(t.ring); pointAt({ x: t.X, y: t.Y });
-  });
-  section.addEventListener('focusout', () => pointAt(null));
-  // The arrow keys go round the ring.
-  addEventListener('keydown', e => {
-    const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!by || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    const n = titles.findIndex(t => t.a === document.activeElement); e.preventDefault();
-    titles[n < 0 ? 0 : (n + by + titles.length) % titles.length].a.focus({ preventScroll: true });
-  });
+  width = innerWidth; height = innerHeight; settle(!still.matches); links[0].classList.add('on'); svg.style.color = links[0].style.getPropertyValue('--light'); busy();
+  const point = e => { busy(); const n = links.indexOf(e.target.closest?.('a')); if (n >= 0) go(n); };
+  for (const type of ['pointerover', 'pointerdown', 'focusin']) section.addEventListener(type, point);
+  for (const type of ['pointermove', 'keydown', 'scroll']) addEventListener(type, busy, { passive: true });
+  addEventListener('resize', wide);
 </script>
 </body>
 </html>
