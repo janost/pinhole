@@ -26,7 +26,9 @@ try {
     requestAnimationFrame(frame); now /= 1000; const gap = now - last; last = now; if (R.G.gl.isContextLost()) return; if (!ready) { try { if (!R.G.ready()) return; } catch (e) { fail(e); return; } ready = true; fit(); body.classList.add('ready'); show.begin(); return; }
     const dt = clamp(gap, .001, .05);
     if (gap < .25) { sum += gap; if (++n >= 40) { govern(sum / n); n = sum = 0; } }
-    const t = show.reduced ? 3 : 9; ptr[0] = ease(ptr[0], aim[0], t, dt); ptr[1] = ease(ptr[1], aim[1], t, dt); show.frame(now, dt, ptr, R.canvas.width / R.canvas.height);
+    const t = show.reduced ? 3 : 9; // The view follows the hand, but takes most of a second to cross the screen. Any faster and shaking the mouse makes the colours flash.
+    for (const i of [0, 1]) ptr[i] += clamp(ease(ptr[i], aim[i], t, dt) - ptr[i], -2.2 * dt, 2.2 * dt);
+    show.frame(now, dt, ptr, R.canvas.width / R.canvas.height);
   };
   requestAnimationFrame(frame); if (/bench/.test(location.hash)) window.__show = show;   // for the test bench
 } catch (e) { fail(e); }
