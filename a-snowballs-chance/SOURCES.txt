@@ -1,0 +1,25 @@
+A snowball's chance: what it is made of
+
+Picture
+  Hieronymus Bosch, The Garden of Earthly Delights, right wing (Hell), painted between 1480 and 1505. Museo del Prado, Madrid.
+  Scan: https://commons.wikimedia.org/wiki/File:The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg
+  Marked public domain there, because the painting is.
+  The figures are Bosch's own paint, in my light. These things are not his:
+  - Each figure is cut out. Where another one stood in front, I filled the gap with the colours round it.
+  - The ground behind the figures is new. What he painted there can't be seen, so I made it up from the paint next to it.
+  - Some figures stand in other places and at other sizes than in the painting. The knife handles come from his other knife.
+  - Everything white, and the whole winter picture, is mine.
+
+Music
+  In Hell: the notes painted on a man's behind, under the lute. I read their heights from the scan by eye, as well as I could.
+  The painting gives no rhythm that I can read and I could not make out the clef, so the rhythm and the mode are my choice.
+  In the frost: In dulci jubilo, 14th century, in the setting by Johann Sebastian Bach, BWV 368. Both are in the public domain.
+  I took the notes from the score in the Wikipedia article "In dulci jubilo", which names https://www.bach-chorales.com/BWV0368.htm as its source.
+  All sounds are calculated by js/sound.js. There are no recordings.
+
+Letters
+  Pirata One by Rodrigo Fuenzalida and Nicolas Massi, SIL Open Font License 1.1, see fonts/OFL.txt. Reduced to basic Latin.
+
+workshop/ has the scripts that made art/, in the order of their numbers. They expect the scan as src/garden.jpg.
+  The outlines were found with MobileSAM and the first filling of the ground was done with LaMa, both under the Apache License 2.0.
+  Neither is part of this page.
