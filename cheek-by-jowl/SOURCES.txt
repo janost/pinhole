@@ -1,0 +1,25 @@
+Cheek by jowl: sources
+
+The outlines started as silhouettes from PhyloPic (https://www.phylopic.org), all free of copyright: CC0 1.0 or Public Domain Mark 1.0.
+They were fitted to shapes that tile, then redrawn; everything inside the outlines, the movement and the music were made for this piece.
+
+cat          Felis lybica catus, Margot Michaud. CC0 1.0. https://www.phylopic.org/images/7595ad05-226a-4c84-9e13-8d7787a2e707
+goose        Anser albifrons, Andy Wilson. CC0 1.0. https://www.phylopic.org/images/6647bf96-4733-4bc4-91d8-d52d6f1e4ee0
+elephant     Loxodonta cyclotis, Evan Hockridge. CC0 1.0. https://www.phylopic.org/images/0489d246-d871-494d-987f-7c735a9a8bc0
+fish         Lepomis gibbosus, Carlos Cano-Barbacil. CC0 1.0. https://www.phylopic.org/images/1882dc2b-97aa-41ed-aa1b-546e90609026
+hen          Gallus gallus domesticus, Arcadia Science. CC0 1.0. https://www.phylopic.org/images/f16a316c-6580-4cc0-b6b5-fd2e895ba225
+horse        Equus ferus caballus, An Ignorant Atheist. CC0 1.0. https://www.phylopic.org/images/1ca0863c-9285-4a74-902a-313d2822f5e5
+turtle       Chelonia mydas, no name given. CC0 1.0. https://www.phylopic.org/images/6cebfd77-1ad5-449f-8440-c6f9f18f41d8
+hummingbird  Archilochus colubris, Andy Wilson. CC0 1.0. https://www.phylopic.org/images/618b6a9d-6aa6-4316-bf25-2a7a3f788e88
+camel        Camelus dromedarius, An Ignorant Atheist. CC0 1.0. https://www.phylopic.org/images/d3aa9186-85bf-466d-8810-79c690b2f38d
+snail        Tropidodiscus, Scott Hartman. CC0 1.0. https://www.phylopic.org/images/9da7781e-48eb-407d-a13f-d6de8954dde2
+kangaroo     Macropus, An Ignorant Atheist. CC0 1.0. https://www.phylopic.org/images/b62bab6e-99e9-4525-9b89-f5fb94742112
+owl          Tyto alba, Sharon Wegner-Larsen. CC0 1.0. https://www.phylopic.org/images/088bc660-44e4-4717-b5fc-13ee15ade62b
+octopus      Octopus bimaculatus, no name given. Public Domain Mark 1.0. https://www.phylopic.org/images/d115b40d-efe3-487e-bed1-4f6aace5c814
+human        Homo rudolfensis, T. Michael Keesey. CC0 1.0. https://www.phylopic.org/images/81926549-6d46-4b14-9e7d-bab0a0521716
+
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Public Domain Mark 1.0: https://creativecommons.org/publicdomain/mark/1.0/
+
+The way to find the tile nearest to a given shape follows H. Koizumi and K. Sugihara, Maximum eigenvalue problem for Escherization, Graphs and Combinatorics 27 (2011).
+No fonts, no libraries, no samples.

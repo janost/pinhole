@@ -1,0 +1,19 @@
+html, body { margin: 0; height: 100%; background: #150e19; overflow: hidden; overscroll-behavior: none; }
+canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; cursor: grab; outline: 0; }
+canvas:active { cursor: grabbing; }
+p { position: fixed; inset: 0; display: grid; place-content: center; margin: 0; padding: 2em; color: #f4ead5; font: 18px/1.4 Georgia, serif; text-align: center; pointer-events: none; }
+p[hidden] { display: none; }
+nav, #hush { position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); opacity: 0; transition: opacity .6s; }
+nav { left: 50%; translate: -50%; display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 99px; background: #150e19e6; }
+.on nav, .on #hush, nav:focus-within, #hush:focus-visible, nav:hover { opacity: 1; }
+button { all: unset; box-sizing: border-box; display: grid; place-content: center; width: 44px; height: 44px; border-radius: 99px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:hover { background: #ffffff1f; }
+button:focus-visible { outline: 2px solid #ffd45c; outline-offset: -3px; }
+button:disabled { opacity: .3; cursor: default; }
+button svg { width: 20px; height: 20px; fill: none; stroke: #f4ead5; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#pie { width: 40px; height: 40px; stroke: #150e19; stroke-width: 1.3; stroke-linejoin: round; }
+#pie path:nth-child(5n+1) { fill: #f26a2e; } #pie path:nth-child(5n+2) { fill: #f4ead5; } #pie path:nth-child(5n+3) { fill: #4ecdc4; } #pie path:nth-child(5n+4) { fill: #ffd45c; } #pie path:nth-child(5n) { fill: #ee4266; }
+#hush { right: 18px; background: #150e19e6; width: 50px; height: 50px; }
+#hush svg { width: 24px; height: 24px; stroke-width: 1.6; }
+#hush[aria-pressed=true] .w { opacity: .18; }
+#pie path { transition: fill-opacity .25s; fill-opacity: .8; } #pie path.now { fill-opacity: 1; stroke: #fff; transition: none; }
