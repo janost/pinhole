@@ -1,0 +1,5 @@
+Words: Moby-Dick; or, The Whale, by Herman Melville, 1851. Public domain.
+       Set from Project Gutenberg eBook 2701, without the Gutenberg header, the contents page and the transcriber's notes.
+Type:  Playfair 2 (The Playfair Project Authors), and for one word each of Greek and Hebrew on the first page
+       Literata (The Literata Project Authors) and Frank Ruhl Libre (The Frank Ruhl Libre Project Authors).
+       All three under the SIL Open Font License 1.1. The licences are in fonts/ and also cover type.png, which is drawn from these fonts.
