@@ -1,0 +1,11 @@
+Keep in touch
+
+The people are the MakeHuman base mesh with its skeleton, skin weights and shape targets (makehumancommunity/makehuman, "makehuman/data"), released under CC0 1.0. workshop/people.py turns them into people.bin.
+
+The dancing is real. It was recorded in the motion capture lab at Carnegie Mellon University:
+  The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+  Clips 05_05, 05_06, 05_08, 05_09, 05_10, 05_13, 05_17, 05_20, 49_08 and 55_01, from the BVH conversion by Bruce Hahne, who adds no restrictions of his own. CMU allows any use. workshop/moves.py turns them into moves.bin.
+
+The piano behind the wall plays the opening of Erik Satie's first Gymnopedie (1888, public domain). All sound is synthesised in the browser.
+
+The colours of the pins follow the temper colours of steel: straw, bronze, purple, blue. Steel needs 200 to 300 degrees Celsius for that. Here a hand will do.
