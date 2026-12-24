@@ -1,0 +1,206 @@
+# What may fall while the view is still close by
+101813.0  # Pendant
+101795.0  # Snuff Bottle
+101842.0  # Netsuke with Demon Bathing
+101845.0  # Tengu Travelling as a Priest
+102368.0  # Canopic Jar with Falcon's Head (lid)
+102378.0  # Canopic Jar with Jackal's Head (lid)
+102903.0  # Mask
+103671.0  # Wine Pot
+104711.0  # Elements from a Partial Suit of Armor
+105253.0  # Medal (reverse)
+105550.0  # Wall Tile–Rampant Lion
+105874.0  # Goblet
+106051.0  # Covered Bowl
+107461.0  # Portrait Head of a Woman, Probably the Empress Faustina Minor
+108527.0  # Portrait of a Woman
+108842.0  # Woman's Head with Crown
+109064.0  # Cock
+109277.1  # Pair of Armchairs (Fauteuils)
+109541.0  # Wine Ewer with Incised Bamboo Shoot Design
+111788.0  # Dish with Dragons, Pomegranates, and Peaches
+112308.0  # Monster Face: Door Ring Holder (Pushou)
+112851.0  # Woman's Costume (Earring)
+112966.0  # Knitted Hunting Jacket
+113549.0  # Quatrilobed Plaque
+113909.0  # Garnet
+115157.0  # Mask (Bwoom)
+115950.0  # Scarab Ring
+115970.0  # Demon
+117265.0  # Water Jar (Olla)
+118273.0  # Napkin Ring
+118289.0  # Vase
+119203.0  # Thimble and Container
+119461.0  # Chasse
+119530.0  # Title Robe
+119577.0  # Jar
+119799.0  # Amulet of Anubis
+119835.0  # Amulet of Bes
+119837.0  # Amulet of Bes
+119845.0  # Ibis
+120156.0  # Beaker
+121226.0  # Mask
+121267.0  # Portrait of a Woman at a Harpsichord
+121287.0  # Portrait of an Officer
+122165.0  # Fan
+122167.0  # Butterfield Sundial
+122317.0  # Incense Burner
+122352.0  # Stem Cup with Tibetan Characters and Buddhist Symbols
+123041.0  # Lobster Pendant
+123586.0  # Miniature Vase
+123659.0  # Flattened Ovoid Snuff Bottle with Stopper
+123681.0  # Bottle Cooler
+124130.0  # Pair of Saltcellars
+124743.0  # Bird Ornament
+125101.0  # Figural Pendant
+125130.0  # Slipper (one of a pair)
+125206.0  # Head Ornament
+125449.0  # Woman with a Cornucopia
+125724.0  # Figure of Budai or Hotei with Jar
+125800.0  # Three-Sectional Altar Group: Koro (lid)
+125890.0  # Heraldic Roundel
+125894.0  # Jeremiah
+125994.0  # Spouted Ewer with Handle
+126090.0  # Head for a Feline Incense Burner
+126732.0  # Casket
+127935.0  # Shell with Inlaid Feline
+128096.0  # Sapphire Blue Sugar Bowl
+128335.1  # Cup and Saucer
+128376.0  # The Story of Lucretia
+129222.0  # Ornament
+129227.0  # Ornament
+130111.0  # Seal with Reclining Qilin
+130115.0  # Jade Recumbent Deer
+130116.0  # Goose and Goslings
+130503.0  # Stand for a Covered Tureen
+131824.0  # Intaglio with Male Portrait Bust
+133165.0  # Noh Mask
+134753.0  # Haniwa Horse
+134945.0  # Feline Mortar and Pestle
+135548.0  # Our Lady of the Rosary
+135821.0  # Pendant with Saint John the Evangelist (reverse)
+135830.0  # Doorway from the Isaac Gillet House, Painesville, Ohio
+136414.1  # Pair of Fantastic Animals
+136460.0  # Tazza with a Frieze of Putti
+136523.0  # Flower Stand (Jardinière)
+136886.0  # Spindle Whorl
+137115.0  # Bottle
+138414.0  # Spindle Whorl
+138435.1  # Cup and Saucer
+138535.0  # Footed Bowl
+140006.0  # Container in the Form of a Unicorn
+140279.0  # Teapot with Birds and Flowers
+141164.0  # Comic Mask
+141165.0  # Statuette of a Reclining Woman
+141206.0  # Headdress
+141934.0  # Guardian Lion
+142452.0  # Plate with Crayfish and lid
+142637.0  # Clock
+142722.0  # Gold Easel and Photograph
+142744.0  # Bulldog
+142751.0  # Heart-shaped Frame
+142771.0  # Clock
+142772.0  # Clock
+142773.0  # Kremlin Tower Clock
+142796.0  # Button
+142810.0  # Covered Teapot
+142836.0  # Pendant with Chain
+143177.0  # Pair of Figure in Flower Ornaments
+143648.0  # Hair Ringlet with Ram Head
+143929.0  # Console Table Depicting Chronos, or Father Time
+144857.0  # Inlay for a Mirror or Box: Lady on a Bird
+144928.0  # Guanyin
+144954.0  # Dish with Incised Design of a Rider on a Mule
+145608.0  # Pitcher
+146107.0  # Face Mask (Tehe gla)
+146109.0  # Face Mask
+146722.0  # Lion Aquamanile
+146834.0  # Pitcher (Gong) with Dragon and Bird-Headed Handle
+146850.0  # Grotesque Male Head
+146930.0  # Face Mask
+146938.0  # Male Figure
+146984.0  # Figure from a Crèche: Joseph
+146997.0  # Figure from a Crèche: Standing Man
+147777.0  # Microscope
+148098.0  # Sugar Bowl
+148266.0  # Hedgehog
+149538.0  # Opera Glasses
+149646.0  # Amazon Taming a Horse
+150123.0  # Stylized Bird: Decorative Inlay for a Box
+150512.0  # Lion Plaque
+150866.0  # Head of Bodhisattva
+151742.0  # Jug
+151993.0  # Teapot
+153760.0  # Mandala Base
+154239.0  # Incense Box with Dragon Design
+154270.0  # Red-Figure Ram-Head Rhyton (Drinking Vessel): Symposiasts;…
+154523.0  # Armchair
+155485.0  # Monkey Head Pendant
+155510.0  # Headdress
+155827.0  # Footed Cup with Handle (Scheuer)
+156782.0  # Lion-shaped Sword-Grip Ornament (Menuki)
+159743.0  # Horse's Head
+160436.0  # Amulet of a Crouching Bear
+161400.0  # Man with Fish
+165310.0  # Tibetan Man's Robe, Chuba
+166308.0  # Martelé Coffee Pot
+166846.0  # Teapot
+167457.0  # Scent Bottle and Box in the Form of a Woman
+167598.0  # Almanac
+168438.0  # Mother-and-Child? Vessel
+169863.0  # Male Effigy Vessel
+171230.0  # Locket Panel (3 of 4)
+171268.0  # Mask (wan-balinga)
+172512.0  # Pectoral (Chest Ornament)
+172556.0  # Finial with Two Deer
+172962.0  # Pond Lily Table Lamp
+173021.0  # Woodbine Table Lamp
+286706.0  # Ram Mask (Bolo)
+287334.0  # Mask (munyangi or kindjinga)
+296862.0  # Oriental Poppy Table Lamp
+296863.0  # Daffodil Table Lamp
+296870.0  # Tulip Table Lamp
+300120.0  # "Pony" Wisteria Lamp
+338315.0  # Vase
+370537.0  # Jack-in-the-Pulpit Vase
+375053.0  # Pendant
+447737.0  # Tea Set with Chinese Landscapes
+519504.0  # Teapot with Bamboo
+679359.0  # Fauld (Kusazuri)
+93149.0  # Peacock Table Lamp
+93160.0  # Indian Basket Lamp
+93174.0  # Mushroom Night Lamp
+93970.0  # Bronze Mount from a "Shawabty Bundle": Head
+94012.0  # Shawabty of Payefadjer
+94055.0  # Pomegranate Vase
+94057.0  # Marsh Bowl
+94145.0  # Benu-bird
+94182.0  # Cornflower Inlay
+94187.0  # Mask
+94340.0  # Falcon Head Steering Oar Butt
+94341.0  # Lion Head, perhaps a Steering Oar Butt
+94384.0  # Eye of Horus Amulet
+94402.0  # Scarab
+94440.0  # Amulet of a Shrew
+94976.0  # Fragment from Black-Figure Neck-Amphora (Storage Vessel):…
+95309.0  # Ear Plug
+95644.0  # Ceremonial Robe
+95828.0  # Breastplate
+95832.0  # Gauntlet with Bell Shaped Cuff (Right)
+95873.0  # Armet à Rondelle
+95931.0  # Close Helmet in Maximilian Style
+96190.1  # Pair of Gauntlets
+96200.0  # Patron (Cartridge Box)
+96591.0  # Fan
+96598.0  # Scent Bottle and Box
+97967.0  # Dancers
+97967.1  # Dancers
+97985.0  # Seated Musician
+98100.0  # Lion
+98635.0  # Guitar
+98651.0  # Oud
+98655.0  # Vielle à roue
+98690.0  # Moon Lute (Yueqin)
+99215.0  # Incense Container (Kōgō) in the Shape of a Mandarin Duck
+99387.0  # Eagle-Shaped Fibula
+99560.0  # Cup and Saucer

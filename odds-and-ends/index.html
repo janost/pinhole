@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odds and ends</title>
+<meta name="description" content="Six thousand years of things, tipped out on the floor.">
+<meta name="theme-color" content="#ded9cc">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23ded9cc'/><g fill='%23222'><circle cx='16' cy='9' r='4'/><path d='M8 28c0-8 3-13 8-13s8 5 8 13z'/></g><g fill='%23c8922e'><circle cx='6' cy='28' r='3'/><circle cx='26' cy='28' r='3'/></g></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas aria-label="Thousands of museum objects fall into a heap, and the heap turns into a face"></canvas>
+<div id="tag" hidden></div>
+<section id="card" aria-live="polite">
+  <p id="who"></p><p id="by"></p>
+  <p class="small" id="sum"></p>
+  <p class="small">All of it is real, and in a museum. Scroll or pinch to see what anything is.</p>
+  <div><button id="next" type="button">Next</button><button id="yours" type="button" title="Pick a photo. It never leaves this page.">Your face</button></div>
+</section>
+<input id="file" type="file" accept="image/*" hidden>
+<button id="sound" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z"/><path class="wave" d="M15.500 8.500a5 5 0 0 1 0 7M18 6a8.500 8.500 0 0 1 0 12"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<p id="say" role="status" hidden></p>
+<noscript><p id="say">This piece is made with JavaScript and WebGL2.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

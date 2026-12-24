@@ -1,0 +1,21 @@
+# One of these is the very first to fall. The first of them opens the show.
+97797.0  # The Thinker
+142742.0  # Rabbit
+167549.0  # Scent Bottle and Snuff Box
+96922.0  # Bonbonniere
+94383.0  # Eye of Horus Amulet
+161922.0  # Headdress Ornament
+127704.0  # Owl
+150549.0  # Elephant
+153748.0  # Toad
+171077.0  # Savoyard Helmet (Todenkopf)
+151476.0  # Plate with Boiled Egg
+107993.0  # Armchair
+128186.0  # Alpaca Offering Container (Canopa)
+102934.0  # Turtle
+149554.0  # Pipe in the Form of an Owl
+95824.0  # Tilting Suit (composed)
+144280.0  # Apis Bull
+152007.0  # Hare
+379483.0  # Half-mask (Ho’o-ate) with Neck Guard (Nodowa)
+94651.0  # Inlay Eye (one of a pair)

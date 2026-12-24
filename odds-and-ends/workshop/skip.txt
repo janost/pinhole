@@ -1,0 +1,25 @@
+# Left out: what was cut badly, and two seals with a sign that means something else now
+119666.0  # Necklace
+109099.0  # Beaded Necklace
+111487.0  # Tile- Ship
+128174.0  # Necklace
+136924.0  # Brooch (Element of Garment Clasp)
+141224.0  # Cylinder Seal
+144162.0  # Decorative Plaque: Cow Nursing Its Calf
+144299.0  # Fragment of a Lacquer Tray
+144631.0  # Gold Weight (abrammuo): Geometric
+145632.0  # Cap
+145932.0  # Box
+94143.0  # Seal Amulet
+94082.0  # Cosmetic Vessel
+94551.0  # Silver Necklace
+97477.0  # Ornament with Bat Design
+98660.0  # Koto (Zither)
+93951.0  # Tray with Pond Scene
+454739.0  # Upper stele with hand for Krishna Lifting Mount Govardhan
+151622.0  # Cradle or Baby Carrier
+94109.0  # Mold in Two Parts
+94110.0  # Mold in Two Parts
+94833.0  # String of Beads
+153209.0  # Bracelet
+100579.0  # the back of a medal

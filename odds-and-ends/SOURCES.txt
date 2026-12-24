@@ -1,0 +1,24 @@
+The things
+  1,408 objects from the Cleveland Museum of Art, photographed by the museum. Every one of them is marked CC0 in its Open Access programme:
+  no known copyright, free to use for anything without asking. workshop/things.csv lists them all with their accession numbers.
+  https://www.clevelandart.org/open-access   https://creativecommons.org/publicdomain/zero/1.0/
+  Changes: cut out of their backdrop (workshop/photos.py), packed and made smaller (workshop/things.py). Titles and dates are the museum's, some shortened.
+
+The people
+  From the Cleveland Museum of Art, CC0:
+    gerome      Jean-Léon Gérôme, Head of an Italian Woman, about 1847
+    linen       Funerary Portrait of a Woman, Egypt, AD 138-192
+    official    Chae Yongshin, Portrait of a Government Official, 1921
+    modigliani  Amedeo Modigliani, Portrait of a Woman, about 1917-18
+  From the Metropolitan Museum of Art, New York, marked public domain and CC0 in its Open Access programme:
+    eutyches    Portrait of the Boy Eutyches, Egypt, AD 100-150 (547951)
+    bearded     Portrait of a thin-faced, bearded man, Egypt, AD 160-180 (547856)
+    vincent     Vincent van Gogh, Self-Portrait with a Straw Hat, 1887 (436532)
+    pareja      Diego Velázquez, Juan de Pareja, 1650 (437869)
+    oniji       Toshusai Sharaku, Kabuki Actor Otani Oniji III as Yakko Edobei, 1794 (37358)
+    vermeer     Johannes Vermeer, Study of a Young Woman, about 1665-67 (437879)
+    rembrandt   Rembrandt van Rijn, Self-Portrait, 1660 (437397)
+  https://www.metmuseum.org/about-the-met/policies-and-documents/open-access
+  Changes: cropped, lightened, continued past their edges (workshop/faces.py).
+
+The noise is calculated in js/sound.js. No recording was used.
